@@ -1,8 +1,8 @@
 # From the paper to the results
 
-[Setup and verification](README.md) · [Designs and seeds](EXPERIMENTS.md) · [Using the procedures](GUIDE.md) · [Supplement (PDF)](../supplement/testing_path_independence_supplement.pdf) · [References](../REFERENCES.md)
+[Setup and verification](README.md) · [Designs and seeds](EXPERIMENTS.md) · [Using the procedures](GUIDE.md) · [References](../REFERENCES.md)
 
-These are the table numbers in revision 14 of *Testing independence from one pair of paths*. The programs print the data used to typeset the tables. For instance, to check the first two tables of the paper and the decomposition of missed jumps, run
+These are the table numbers in revision 15 of *Testing independence from one pair of paths*. The programs print the data used to typeset the tables. For instance, to check the first two tables of the paper and the decomposition of missed jumps, run
 
 ```sh
 python3 -B reproduce.py --only experiments diagnostics moving_pairs
@@ -32,7 +32,7 @@ The unnumbered table in Section 4 summarises the analytical results. The adjacen
 | S6 · G.5 | Complete a Cartesian product and compare the result with a scale chosen from the jump magnitude. | [`design_experiments.py`](design_experiments.py) | [`design_results.txt`](design_results.txt) |
 | S7 · G.8 | Given compound Poisson marginals. The second program computes the limiting power at the two fixed zeros discussed in D.2. | [`pure_jump_scale.py`](pure_jump_scale.py)<br>[`diagnostics.py`](diagnostics.py) | [`pure_jump_scale_results.txt`](pure_jump_scale_results.txt)<br>[`diagnostics.txt`](diagnostics.txt) |
 | S8 · G.10–G.11 | Six jump vectors concealing five prescribed locations. The program verifies the interval bounds before the simulations. | [`six_jumps.py`](six_jumps.py) | [`six_jumps_results.txt`](six_jumps_results.txt) |
-| S9 · G.12 | Compare a single sign and both signs at H = 2 and H = 3. The second program gives the fixed-zero comparison. | [`margin_threshold.py`](margin_threshold.py)<br>[`diagnostics.py`](diagnostics.py) | [`margin_threshold_results.txt`](margin_threshold_results.txt)<br>[`diagnostics.txt`](diagnostics.txt) |
+| S9 · G.12 | Compare a single sign and both signs at M = 2 and M = 3 jump magnitudes (labelled H in the archived output). The second program gives the fixed-zero comparison. | [`margin_threshold.py`](margin_threshold.py)<br>[`diagnostics.py`](diagnostics.py) | [`margin_threshold_results.txt`](margin_threshold_results.txt)<br>[`diagnostics.txt`](diagnostics.txt) |
 | S10 · G.14 | Two speeds at which the pair of locations approaches zero. | [`shrinking_scales.py`](shrinking_scales.py) | [`shrinking_scales_results.txt`](shrinking_scales_results.txt) |
 | S11 · G.15 | For the noisy counters both the number and the positions of the frequencies change. The separate example of cancellation in G.15 is an analytical calculation. The paired difference in the saved file is two minus one. | [`one_point.py`](one_point.py) | [`one_point_results.txt`](one_point_results.txt) |
 | S12 · H.1 | Use the rank counts in the first file divided by 5,000. The limiting adjacent rank percentages are in the second file under “rank size %”. | [`diagnostics.py`](diagnostics.py)<br>[`fixed_stride.py`](fixed_stride.py) | [`diagnostics.txt`](diagnostics.txt)<br>[`fixed_stride_results.txt`](fixed_stride_results.txt) |
@@ -48,7 +48,7 @@ The unnumbered table in Section 4 summarises the analytical results. The adjacen
 | G.4 | Both relative signs for known marginals. | [`design_experiments.py`](design_experiments.py) | [`design_results.txt`](design_results.txt) |
 | G.6 | Interpolation at five locations. | [`interpolation_experiment.py`](interpolation_experiment.py) | [`interpolation_results.txt`](interpolation_results.txt) |
 | G.7 | Cartesian products of equal size with different separating properties. | [`grid_classification.py`](grid_classification.py) | [`grid_classification_results.txt`](grid_classification_results.txt) |
-| G.9 | Increasing frequencies for compound Poisson laws. | [`pure_jump_scale.py`](pure_jump_scale.py) | [`pure_jump_scale_results.txt`](pure_jump_scale_results.txt) |
+| G.9 | Brownian increments with r = 0 and 0.6, rows 34–35. Compare fixed and increasing frequencies. | [`pure_jump_scale.py`](pure_jump_scale.py) | [`pure_jump_scale_results.txt`](pure_jump_scale_results.txt) |
 | G.13 | Seven, eight and nine locations with one sign at each pair of magnitudes. | [`block_free.py`](block_free.py) | [`block_free_results.txt`](block_free_results.txt) |
 | G.16 and D.3 | The remaining record lengths, both single signs, the fixed pair and variance ratios. The second output includes the calculation holding the positive location fixed. | [`moving_pairs.py`](moving_pairs.py)<br>[`one_point.py`](one_point.py) | [`moving_pairs_results.txt`](moving_pairs_results.txt)<br>[`one_point_results.txt`](one_point_results.txt) |
 

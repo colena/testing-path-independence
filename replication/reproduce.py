@@ -127,18 +127,25 @@ def main():
     folder = Path(tempfile.mkdtemp(prefix="run-", dir=args.output.resolve()))
     print(f"Run directory: {folder}", flush=True)
     matches = 0
-    with (folder / "summary.log").open("x", encoding="utf-8") as summary:
-        print(env, file=summary)
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            futures = [pool.submit(run_one, name, folder) for name in stems]
-            for future in as_completed(futures):
-                passed, report = future.result()
-                matches += passed
-                print(report, file=summary, flush=True)
-                print(report, flush=True)
-        verdict = f"{matches}/{len(stems)} regenerated outputs match byte for byte."
-        print(verdict, file=summary)
-        print(verdict)
+    # Keep the short summary in memory while workers run. Write and
+    # verify it once all their result files have closed.
+    lines = [env]
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        futures = [pool.submit(run_one, name, folder) for name in stems]
+        for future in as_completed(futures):
+            passed, report = future.result()
+            matches += passed
+            lines.append(report)
+            print(report, flush=True)
+    verdict = f"{matches}/{len(stems)} regenerated outputs match byte for byte."
+    lines.append(verdict)
+    payload = ("\n".join(lines) + "\n").encode("utf-8")
+    summary = folder / "summary.log"
+    with summary.open("xb") as stream:
+        stream.write(payload)
+    if summary.read_bytes() != payload:
+        raise OSError(f"Could not verify the completed summary in {summary}")
+    print(verdict)
     return int(matches != len(stems))
 
 

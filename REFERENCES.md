@@ -44,49 +44,55 @@
 
 20. E. García-Portugués, P. Lafaye de Micheaux, S. G. Meintanis and T. Verdebout (2024). [Nonparametric tests of independence for circular data based on trigonometric moments](https://doi.org/10.5705/ss.202021.0416). *Statistica Sinica* **34**, 567–588.
 
-21. J. Hemerik and J. Goeman (2018). [Exact testing with random permutations](https://doi.org/10.1007/s11749-017-0571-1). *TEST* **27**, 811–825.
+21. C. W. J. Granger and P. Newbold (1974). [Spurious regressions in econometrics](https://doi.org/10.1016/0304-4076(74)90034-7). *Journal of Econometrics* **2**, 111–120.
 
-22. J. Jacod and P. Protter (2012). [*Discretization of Processes*](https://doi.org/10.1007/978-3-642-24127-7). Stochastic Modelling and Applied Probability **67**. Springer, Berlin.
+22. J. Hemerik and J. Goeman (2018). [Exact testing with random permutations](https://doi.org/10.1007/s11749-017-0571-1). *TEST* **27**, 811–825.
 
-23. J. Jacod and V. Todorov (2009). [Testing for common arrivals of jumps for discretely observed multidimensional processes](https://doi.org/10.1214/08-AOS624). *Annals of Statistics* **37**, 1792–1838.
+23. J. Jacod and P. Protter (2012). [*Discretization of Processes*](https://doi.org/10.1007/978-3-642-24127-7). Stochastic Modelling and Applied Probability **67**. Springer, Berlin.
 
-24. W. Jitkrittum, Z. Szabó and A. Gretton (2017). [An adaptive test of independence with analytic kernel embeddings](https://proceedings.mlr.press/v70/jitkrittum17a.html). *Proceedings of the 34th International Conference on Machine Learning*, PMLR **70**, 1742–1751.
+24. J. Jacod and V. Todorov (2009). [Testing for common arrivals of jumps for discretely observed multidimensional processes](https://doi.org/10.1214/08-AOS624). *Annals of Statistics* **37**, 1792–1838.
 
-25. J. Kallsen and P. Tankov (2006). [Characterization of dependence of multidimensional Lévy processes using Lévy copulas](https://doi.org/10.1016/j.jmva.2005.11.001). *Journal of Multivariate Analysis* **97**, 1551–1572.
+25. W. Jitkrittum, Z. Szabó and A. Gretton (2017). [An adaptive test of independence with analytic kernel embeddings](https://proceedings.mlr.press/v70/jitkrittum17a.html). *Proceedings of the 34th International Conference on Machine Learning*, PMLR **70**, 1742–1751.
 
-26. Y. Li and P. A. Mykland (2015). [Rounding errors and volatility estimation](https://doi.org/10.1093/jjfinec/nbu005). *Journal of Financial Econometrics* **13**, 478–504.
+26. J. Kallsen and P. Tankov (2006). [Characterization of dependence of multidimensional Lévy processes using Lévy copulas](https://doi.org/10.1016/j.jmva.2005.11.001). *Journal of Multivariate Analysis* **97**, 1551–1572.
 
-27. V. Maroufy, M. Rezapour, M. Zarepour and B. Afhami (in press). [On measure of association for heavy-tailed random variables](https://doi.org/10.5705/ss.202025.0370). *Statistica Sinica*, [accepted manuscript SS-2025-0370](https://www3.stat.sinica.edu.tw/ss_newpaper/SS-2025-0370_na.pdf).
+27. Y. Li and P. A. Mykland (2015). [Rounding errors and volatility estimation](https://doi.org/10.1093/jjfinec/nbu005). *Journal of Financial Econometrics* **13**, 478–504.
 
-28. K. Papagiannouli (2020). [Minimax rates for the covariance estimation of multi-dimensional Lévy processes with high-frequency data](https://doi.org/10.1214/20-EJS1753). *Electronic Journal of Statistics* **14**, 3525–3562.
+28. V. Maroufy, M. Rezapour, M. Zarepour and B. Afhami (in press). [On measure of association for heavy-tailed random variables](https://doi.org/10.5705/ss.202025.0370). *Statistica Sinica*, [accepted manuscript SS-2025-0370](https://www3.stat.sinica.edu.tw/ss_newpaper/SS-2025-0370_na.pdf).
 
-29. Q. Peng and R. Zhao (2018). [A general class of multifractional processes and stock price informativeness](https://doi.org/10.1016/j.chaos.2018.08.004). *Chaos, Solitons & Fractals* **115**, 248–267.
+29. K. Papagiannouli (2020). [Minimax rates for the covariance estimation of multi-dimensional Lévy processes with high-frequency data](https://doi.org/10.1214/20-EJS1753). *Electronic Journal of Statistics* **14**, 3525–3562.
 
-30. P. A. Pierre (1971). [Infinitely divisible distributions, conditions for independence, and central limit theorems](https://doi.org/10.1016/0022-247X(71)90060-6). *Journal of Mathematical Analysis and Applications* **33**, 341–354.
+30. Q. Peng and R. Zhao (2018). [A general class of multifractional processes and stock price informativeness](https://doi.org/10.1016/j.chaos.2018.08.004). *Chaos, Solitons & Fractals* **115**, 248–267.
 
-31. Y. Ren, Y. Xia, H. Zhang, J. Guan and S. Zhou (2024). [Efficiently learning significant Fourier feature pairs for statistical independence testing](https://proceedings.neurips.cc/paper_files/paper/2024/hash/b4f1b80392bd582c8835b62cfb0bd523-Abstract-Conference.html). *Advances in Neural Information Processing Systems* **37**, 99800–99835.
+31. P. C. B. Phillips (1986). [Understanding spurious regressions in econometrics](https://doi.org/10.1016/0304-4076(86)90001-1). *Journal of Econometrics* **33**, 311–340.
 
-32. D. Rindt, D. Sejdinovic and D. Steinsaltz (2021). [Consistency of permutation tests of independence using distance covariance, HSIC and dHSIC](https://doi.org/10.1002/sta4.364). *Stat* **10**, e364.
+32. P. A. Pierre (1971). [Infinitely divisible distributions, conditions for independence, and central limit theorems](https://doi.org/10.1016/0022-247X(71)90060-6). *Journal of Mathematical Analysis and Applications* **33**, 341–354.
 
-33. J. P. Romano and M. A. Tirlea (2027). [Least squares-based permutation tests in time series](https://doi.org/10.1016/j.jspi.2026.106465). *Journal of Statistical Planning and Inference* **247**, 106465. Preprint, [arXiv:2404.06238v3](https://arxiv.org/abs/2404.06238v3).
+33. Y. Ren, Y. Xia, H. Zhang, J. Guan and S. Zhou (2024). [Efficiently learning significant Fourier feature pairs for statistical independence testing](https://proceedings.neurips.cc/paper_files/paper/2024/hash/b4f1b80392bd582c8835b62cfb0bd523-Abstract-Conference.html). *Advances in Neural Information Processing Systems* **37**, 99800–99835.
 
-34. J. Rosiński and T. Żak (1996). [Simple conditions for mixing of infinitely divisible processes](https://doi.org/10.1016/0304-4149(95)00083-6). *Stochastic Processes and their Applications* **61**, 277–288.
+34. D. Rindt, D. Sejdinovic and D. Steinsaltz (2021). [Consistency of permutation tests of independence using distance covariance, HSIC and dHSIC](https://doi.org/10.1002/sta4.364). *Stat* **10**, e364.
 
-35. J. Rosiński and T. Żak (1997). [The equivalence of ergodicity and weak mixing for infinitely divisible processes](https://doi.org/10.1023/A:1022690230759). *Journal of Theoretical Probability* **10**, 73–86.
+35. J. P. Romano and M. A. Tirlea (2027). [Least squares-based permutation tests in time series](https://doi.org/10.1016/j.jspi.2026.106465). *Journal of Statistical Planning and Inference* **247**, 106465. Preprint, [arXiv:2404.06238v3](https://arxiv.org/abs/2404.06238v3).
 
-36. S. L. Sclove (1978). [Testing independence of variates in an infinitely divisible random vector](https://doi.org/10.1016/0047-259X(78)90068-4). *Journal of Multivariate Analysis* **8**, 479–485.
+36. J. Rosiński and T. Żak (1996). [Simple conditions for mixing of infinitely divisible processes](https://doi.org/10.1016/0304-4149(95)00083-6). *Stochastic Processes and their Applications* **61**, 277–288.
 
-37. S. L. Sclove (1983). [Some aspects of inference for multivariate infinitely divisible distributions](https://doi.org/10.1524/strm.1983.1.3.305). *Statistics & Decisions* **1**, 305–321.
+37. J. Rosiński and T. Żak (1997). [The equivalence of ergodicity and weak mixing for infinitely divisible processes](https://doi.org/10.1023/A:1022690230759). *Journal of Theoretical Probability* **10**, 73–86.
 
-38. Z. Szabó and B. K. Sriperumbudur (2018). [Characteristic and universal tensor product kernels](https://jmlr.org/papers/v18/17-492.html). *Journal of Machine Learning Research* **18**(233), 1–29.
+38. S. L. Sclove (1978). [Testing independence of variates in an infinitely divisible random vector](https://doi.org/10.1016/0047-259X(78)90068-4). *Journal of Multivariate Analysis* **8**, 479–485.
 
-39. J. L. van Velsen (2012). Parameter estimation of a Lévy copula of a discretely observed bivariate compound Poisson process with an application to operational risk modelling. Preprint, [arXiv:1212.0092](https://arxiv.org/abs/1212.0092).
+39. S. L. Sclove (1983). [Some aspects of inference for multivariate infinitely divisible distributions](https://doi.org/10.1524/strm.1983.1.3.305). *Statistics & Decisions* **1**, 305–321.
 
-40. G. U. Yule (1926). [Why do we sometimes get nonsense-correlations between time-series? A study in sampling and the nature of time-series](https://doi.org/10.1111/j.2397-2335.1926.tb01829.x). *Journal of the Royal Statistical Society* **89**, 1–64.
+40. Z. Szabó and B. K. Sriperumbudur (2018). [Characteristic and universal tensor product kernels](https://jmlr.org/papers/v18/17-492.html). *Journal of Machine Learning Research* **18**(233), 1–29.
 
-41. Q. Zhang, S. Filippi, A. Gretton and D. Sejdinovic (2018). [Large-scale kernel methods for independence testing](https://doi.org/10.1007/s11222-016-9721-7). *Statistics and Computing* **28**, 113–130.
+41. G. J. Székely, M. L. Rizzo and N. K. Bakirov (2007). [Measuring and testing dependence by correlation of distances](https://doi.org/10.1214/009053607000000505). *Annals of Statistics* **35**, 2769–2794.
 
-42. L. Zhu and Z. Xie (2026). Nonsense nonlinear correlations between independent random walks. Preprint, [arXiv:2611.16614](https://arxiv.org/abs/2611.16614).
+42. J. L. van Velsen (2012). Parameter estimation of a Lévy copula of a discretely observed bivariate compound Poisson process with an application to operational risk modelling. Preprint, [arXiv:1212.0092](https://arxiv.org/abs/1212.0092).
+
+43. G. U. Yule (1926). [Why do we sometimes get nonsense-correlations between time-series? A study in sampling and the nature of time-series](https://doi.org/10.1111/j.2397-2335.1926.tb01829.x). *Journal of the Royal Statistical Society* **89**, 1–64.
+
+44. Q. Zhang, S. Filippi, A. Gretton and D. Sejdinovic (2018). [Large-scale kernel methods for independence testing](https://doi.org/10.1007/s11222-016-9721-7). *Statistics and Computing* **28**, 113–130.
+
+45. L. Zhu and Z. Xie (2026). Nonsense nonlinear correlations between independent random walks. Preprint, [arXiv:2611.16614](https://arxiv.org/abs/2611.16614).
 
 ## Supplement
 
