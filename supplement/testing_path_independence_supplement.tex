@@ -52,7 +52,7 @@
 
 % The GitHub repository houses the supplement, experiment files and reference guide.
 \newcommand{\repoURL}{https://github.com/colena/testing-path-independence}
-\newcommand{\ghfile}[2]{\href{\repoURL/blob/b07e865b8973665df7da7fba413a4a4da41bd6e9/#1}{#2}}
+\newcommand{\ghfile}[2]{\href{\repoURL/blob/ce3bfc4d2ddb6d4b43ac0e4a2983eb79cc44b59a/#1}{#2}}
 \newcommand{\repfile}[2]{\ghfile{replication/#1}{#2}}
 
 \input{article-labels.tex}
@@ -1170,9 +1170,9 @@ tending to one we have \(p_m=W_{\rm tie}/(B+1)\le\alpha\).
 \end{proof}
 
 \paragraph{Holding the positive location fixed.}
-For \(\beta=1\) we obtained limiting power one. What if we stop
-moving the location? We fix \(a>0\) and let \(m\to\infty\) keeping
-only \((a,a)\).
+For \(\beta=1\) our power tends to one at the moving pair
+\((a_m,a_m)\), where \(a_m=m^{-1/8}\). What if we fix \(a>0\)
+and use only \((a,a)\) as \(m\to\infty\)?
 In the proof above \(p=p_0=0\). By \textup{(\ref*{eq:zerolimit})}, on dividing
 the limiting squared norms by \(v_0\) we have independent exponentials
 of means \(v/v_0\) for the original and one for each permutation.
@@ -3150,8 +3150,9 @@ same limit.
 \section{Questions left by the examples}\label{app:questions}
 
 \paragraph{The counters.}
-We know the loss of power through order \(n^{-2}\).
-Can we determine the exact optimum \(P_n^*\) at a given \(n\)?
+In Theorem~\ref*{th:gridloss} we found the loss of power through order
+\(n^{-2}\). For a given clock rate, can we determine \(P_n^*\)
+exactly when we take \(n+1\) equally spaced readings?
 The independent process on the axes in Section~\ref{app:bounds}
 reproduces the required relative masses only after we restrict
 its number of jumps per cell.

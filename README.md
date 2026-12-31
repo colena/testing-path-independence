@@ -1,6 +1,6 @@
 # Testing independence from one pair of paths
 
-**Elena Boguslavskaya · Paper II · Revision 17**
+**Elena Boguslavskaya · Paper II · Revision 18**
 
 [Supplement (PDF)](supplement/testing_path_independence_supplement.pdf) · [References](REFERENCES.md) · [Replication instructions](replication/README.md)
 
@@ -8,11 +8,13 @@ In Yule’s experiment, independent paths could have a large sample correlation.
 
 Here we give the supplementary proofs, experimental designs, code and saved results. In the supplement, unlettered theorem and equation numbers refer to the article. Bracketed citations refer to the supplement’s own bibliography.
 
-## What changed in Revision 17?
+## What changed in Revision 18?
 
-In [Proposition C.2](supplement/testing_path_independence_supplement.pdf#page=11) we now explain why a grid with two row magnitudes and four column magnitudes cannot decide independence from eight joint values. After cancelling the first row, we solve all four remaining equations together by the sine interpolation in Theorem 4.1 of the article. We then reflect the jumps to cancel the imaginary parts.
+At the end of Section 3.3 we ask how often we can detect a common clock from a fixed number of equally spaced readings while controlling false alarms for every independent Lévy pair. We give [bounds for a finite grid](supplement/testing_path_independence_supplement.pdf#page=3) and explain [what remains open](supplement/testing_path_independence_supplement.pdf#page=49).
 
-On page 30 of the article we return to the two counters. We distinguish what we can infer from an hour that ended with both counters at zero from what we can learn by repeating the experiment. The theorem statements, code, tables and archived results are unchanged.
+In Table 2 and the conclusion we clarify why moving the positive pair matters when the shared process and both noises are Cauchy. For the single-pair test with $m$ increments we use $(a_m,a_m)$ with $a_m=m^{-1/8}$. At 512 increments we rejected in 306 of 5,000 trials (6.12%). As we recalculate the pair for larger samples, the power tends to one. If we hold both frequencies fixed at $512^{-1/8}$, the limiting power is 6.651%. We derive both limits in [Supplement D.3](supplement/testing_path_independence_supplement.pdf#page=17).
+
+We reproduced the [finite-grid bounds](replication/counter_bounds_results.txt) and the [moving-frequency experiment](replication/moving_pairs_results.txt). The numerical results and programs are unchanged.
 
 ## Two results to look for
 
