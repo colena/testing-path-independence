@@ -1,17 +1,19 @@
 # Testing independence from one pair of paths
 
-**Elena Boguslavskaya**
+**Elena Boguslavskaya · Paper II · Revision 15**
 
 [Supplement (PDF)](supplement/testing_path_independence_supplement.pdf) · [References](REFERENCES.md) · [Replication instructions](replication/README.md)
 
-If two counters share a clock, how much can we learn by reading them more often? What changes if we observe them for longer? The article studies both sampling schemes for a single pair of paths. This repository contains the supplementary proofs, numerical experiments and Python implementation.
+In Yule’s experiment, independent paths could have a large sample correlation. Our two counters share every jump time, yet their cross-covariance vanishes at all times. Which products reveal this dependence? What can we learn by reading the counters more often, and what do we gain by watching them for longer?
+
+Here we give the supplementary proofs, experimental designs, code and saved results. In the supplement, unlettered theorem and equation numbers refer to the article. Bracketed citations refer to the supplement’s own bibliography.
 
 ## Find a result
 
 - The [table index](replication/TABLES.md) connects article Tables 1–3 and supplementary Tables S1–S16 to the programs and archived results.
 - The [experiment guide](replication/EXPERIMENTS.md) gives the designs, random seeds and additional comparisons.
 - The [usage guide](replication/GUIDE.md) explains how to choose a test and prepare observations. It includes worked examples and guidance on rounded data.
-- The [article bibliography](REFERENCES.md#article) lists 42 works and the [supplement bibliography](REFERENCES.md#supplement) lists 13. Four appear in both.
+- The [article bibliography](REFERENCES.md#article) lists 45 works and the [supplement bibliography](REFERENCES.md#supplement) lists 13. Four appear in both.
 
 ## Check the replication package
 

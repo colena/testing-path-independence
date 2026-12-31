@@ -52,7 +52,7 @@
 
 % The GitHub repository houses the supplement, experiment files and reference guide.
 \newcommand{\repoURL}{https://github.com/colena/testing-path-independence}
-\newcommand{\ghfile}[2]{\href{\repoURL/blob/main/#1}{#2}}
+\newcommand{\ghfile}[2]{\href{\repoURL/blob/e2488d5f4a7789bd4105da93edf3cd297ad44211/#1}{#2}}
 \newcommand{\repfile}[2]{\ghfile{replication/#1}{#2}}
 
 \input{article-labels.tex}
@@ -68,9 +68,10 @@
 \end{center}
 \noindent
 We use the paper's notation. Lettered sections and tables prefixed by S
-belong to this supplement. Plain numerical references point to the paper.
-For both bibliographies, code and data see
-\url{https://github.com/colena/testing-path-independence}.
+belong to this supplement. Unlettered theorem and equation numbers
+refer to the article. Bracketed citations use this supplement's bibliography.
+We link the \ghfile{REFERENCES.md}{two bibliographies} and the
+\repfile{TABLES.md}{table guide to the code and data} on GitHub.
 
 \medskip
 \noindent\textbf{Guide to the supplement}
@@ -133,14 +134,22 @@ the same mean \(x^2\) for every \(x\) explains the different corrections.
 How large a time covariance can we expect under independence? In Section~\ref*{sec:levels} we used
 \(A=\int_0^1(X_t-\bar X)(Y_t-\bar Y)\dd t\) and
 \(\bar X=\int_0^1 X_t\dd t\), with the same convention for \(Y\).
-Independence gives \(\E A=0\), so we measure its size by \(\E A^2\). We write
+Independence gives \(\E A=0\), so we measure its size by \(\E A^2\).
+By stochastic Fubini for bounded deterministic integrands we have
 \[
- X_t-\int_0^1 X_s\dd s
-   =\int_0^1\{\mathbf 1_{\{u\le t\}}-(1-u)\}\dd X_u
+ X_t-\bar X=\int_0^1 h_t(u)\dd X_u,\qquad
+ h_t(u)=\mathbf 1_{\{u\le t\}}-(1-u),
 \]
-and similarly for \(Y\). By the isometry we obtain
+and similarly for \(Y\). By independence we can integrate first
+against \(X\) and then against \(Y\). The kernel of this double
+integral for \(A\) is
 \[
- \E A^2=\int_0^1\!\!\int_0^1(u\wedge v-uv)^2\dd u\dd v=\frac1{90}.
+ \int_0^1 h_t(u)h_t(v)\dd t=1-\max(u,v)-(1-u)(1-v)=\min(u,v)-uv.
+\]
+Applying the It\^o isometry twice and using symmetry, we obtain
+\[
+ \E A^2=\int_0^1\!\!\int_0^1(\min(u,v)-uv)^2\dd u\dd v
+       =2\int_0^1(1-v)^2\int_0^v u^2\dd u\dd v=\frac1{90}.
 \]
 
 \subsection{A test based on the complete paths}
@@ -418,9 +427,11 @@ with \(g_j\) as in \textup{(\ref*{eq:jumpvector})}.
 \begin{proof}
 We dispose of the first equation by taking \(x=2\pi k/a_0\).
 Then \(g_0(x,y)=0\) for every \(y\). To separate the odd and even
-parts of the four remaining equations we write
+parts of the four remaining equations we put \(\alpha_j=a_j/a_0\)
+for \(1\le j\le4\) and write
 \[
- \alpha_j=a_j/a_0,\qquad b=(b_1,\ldots,b_4)^{\mathsf T},\qquad
+ \boldsymbol\alpha=(\alpha_1,\ldots,\alpha_4)^\top,\quad
+ b=(b_1,\ldots,b_4)^\top,\quad
  S(t)=\sin(bt),\qquad C(t)=\mathbf 1-\cos(bt).
 \]
 Here and below we apply the trigonometric functions and perform the multiplication \(\odot\) componentwise. Since \(k\ne0\) and \(\alpha_j\) is irrational, we can divide the \(j\)th equation by \(-s_j\sin(2\pi k\alpha_j)\). In this way we obtain
@@ -430,9 +441,9 @@ Here and below we apply the trigonometric functions and perform the multiplicati
 
 \emph{Step 1. The choice of a sequence of integers.}
 With equal masses at \(t\) and \(-t\) the sine term in \eqref{eq:reduced} has mean zero. We would like to make \(d(k)\) small in a direction we can control. We must respect the integer relations
-\(M=\{m\in\mathbb Z^4:m\cdot\alpha\in\mathbb Z\}\). If \(M\) had rank four, we could find an invertible integral matrix taking \(\alpha\) to an integral vector. Then \(\alpha\) would be rational. Consequently we can solve the homogeneous equations \(m\cdot v=0,\ m\in M\), for a nonzero \(v\in\mathbb Q^4\).
+\(M=\{m\in\mathbb Z^4:m\cdot\boldsymbol\alpha\in\mathbb Z\}\). If \(M\) had rank four, we could find an invertible integral matrix taking \(\boldsymbol\alpha\) to an integral vector. Then \(\boldsymbol\alpha\) would be rational. Consequently we can solve the homogeneous equations \(m\cdot v=0,\ m\in M\), for a nonzero \(v\in\mathbb Q^4\).
 
-By Kronecker's approximation theorem \citep{Kron} the closure of the set of points \(k\alpha\bmod 1\), \(k\in\mathbb Z\), consists of all \(z\bmod 1\) satisfying \(m\cdot z\in\mathbb Z\) for every \(m\in M\). In particular, we can approximate \(\varepsilon_n v/\pi\), where \(\varepsilon_n=1/n\), to within \(\varepsilon_n^2\) by some \(k_n\alpha\) modulo one. For sufficiently large \(n\) we have \(k_n\ne0\). On expanding the tangent at zero we obtain
+By Kronecker's approximation theorem \citep{Kron} the closure of the set of points \(k\boldsymbol\alpha\bmod 1\), \(k\in\mathbb Z\), consists of all \(z\bmod 1\) satisfying \(m\cdot z\in\mathbb Z\) for every \(m\in M\). In particular, we can approximate \(\varepsilon_n v/\pi\), where \(\varepsilon_n=1/n\), to within \(\varepsilon_n^2\) by some \(k_n\boldsymbol\alpha\) modulo one. For sufficiently large \(n\) we have \(k_n\ne0\). On expanding the tangent at zero we obtain
 \[
  d_n=d(k_n)/\varepsilon_n\ \longrightarrow\ d=(s_jv_j)_j\in\mathbb Q^4\setminus\{0\}.
 \]
@@ -515,7 +526,7 @@ Two such terms could cancel with positive coefficients only if their values of \
 \]
 Equality modulo one implies that the jumps coincide, since \(1,\sqrt3,\sqrt{10},\sqrt6,\sqrt5\) are distinct basis monomials in \(\mathbb Q(\sqrt2,\sqrt3,\sqrt5)\) and hence rationally independent.
 
-Axial jumps and deterministic drifts do not enter the mixed exponent. Further, \(e^{\delta z}=1\) for all \(\delta>0\) implies \(z=0\). We have therefore proved that two distinct off-axis jump vectors cannot in general give the desired agreement for every duration. For every five prescribed locations, the smallest uniform bound on the number of such vectors needed for agreement at all positive durations lies between three and six.
+Axial jumps and deterministic drifts do not enter the mixed exponent. Further, \(e^{\delta z}=1\) for all \(\delta>0\) implies \(z=0\). Thus this list requires at least three off-axis jump vectors for agreement at every positive duration. Other lists need fewer. At \((j,1)\), \(j=1,\ldots,5\), the single vector \((2\pi,1)\) suffices. Combining the example with Lemma~\ref{lem:three} and the preceding reduction, we see that the smallest bound that works uniformly over all lists of five locations lies between three and six.
 \end{example}
 
 \section{Marginal laws, Cartesian products and signs}\label{app:class}
@@ -584,6 +595,7 @@ we can make this distance by choosing the frequency. We put
 \end{equation}
 In particular \(2\pi\kappa(A)=\sup_u d_A(u)\). When the elements of \(A\) are integer speeds, \(\kappa(A)\) is the separation quantity occurring in the lonely runner problem, see \citet[Section~4]{PS} for consecutive speeds. Here we use this quantity for two sets of jump magnitudes and need no conjectural lower bound on \(\kappa\).
 
+\Needspace{5\baselineskip}
 \begin{theorem}[A criterion for one location]\label{th:one}
 Under the above assumptions, for any fixed step the value of \(F\) at \((u,v)\) determines independence for all L\'evy couplings of the two marginals if and only if
 \begin{equation}\label{eq:onecriterion}
@@ -872,7 +884,13 @@ permutations of Section~\ref*{sec:rule} we form the sums
           \mathbf D_{\sigma_j(i)}-\overline{\mathbf D}),\qquad 0\le j\le B .
 \]
 The bars denote sample means, which we subtract as in \textup{(\ref*{eq:F})}
-even though the population means vanish.
+even though the population means vanish. For the centred exponentials
+at the \(d\) locations in \(\mathcal E\), subtracting these means cancels
+the population centring. The two coordinates at \((u,v)\) are therefore
+the real and imaginary parts of \(\sqrt m\,\widehat F_m^{(j)}(u,v)\),
+where the superscript denotes the pairing \(\sigma_j\). Taking the
+squared Euclidean norm gives \(\|Z_j\|^2=mS_m^{(j)}(\mathcal E)\)
+by \textup{(\ref*{eq:longscore})}.
 
 \begin{lemma}\label{lem:joint}
 Let \(B,d\) be fixed. For a fixed law of \((\mathbf A,\mathbf D)\)
@@ -942,22 +960,24 @@ since \(b\le j^{-1}m^{-1/8}\).
 We compare the discrepancies for \(X,Y\) and for \(L,L'\) on the
 same probability space with the same permutations. For either sign
 write \(A,D\) for the population-centred exponentials of the two
-increments at \(b,\pm b\) and use a superscript \(0\) for \(L,L'\).
+increments at \(b,\pm b\). We use a superscript \(L\) for the pair
+\(L,L'\) alone. For a complex random variable \(W\) we write
+\(\|W\|_{L^2}=(\E|W|^2)^{1/2}\).
 Since \(|e^{\ii bx}-1|\le b|x|\) and the counters have finite second
 moments, we have
 \[
- \|A-A^0\|_2+\|D-D^0\|_2=O(b),\qquad
- \|AD-A^0D^0\|_2=O(b),
+ \|A-A^L\|_{L^2}+\|D-D^L\|_{L^2}=O(b),\qquad
+ \|AD-A^LD^L\|_{L^2}=O(b),
 \]
-where the last inequality follows from boundedness.
-The mean of \(A^0D^0\) is zero. The ratio of the joint characteristic
+where we use \(AD-A^LD^L=(A-A^L)D+A^L(D-D^L)\) and the bound two on each centred exponential.
+The mean of \(A^LD^L\) is zero. The ratio of the joint characteristic
 function to the product of its marginals for \(X,Y\) is
 \(\exp\{(1-\cos b)^2\}\), by independence and the calculation for
 the counters. Hence \(|\E AD|=O(b^4)\).
 Taking averages of the independent product differences and subtracting
 the products of the two sample means gives
 \[
- \widehat F_m(b,\pm b)-\widehat F_m^{\,0}(b,\pm b)
+ \widehat F_m(b,\pm b)-\widehat F_m^{\,L}(b,\pm b)
           =O(b^4)+\op(b/\sqrt m)+\op(1/m).
 \]
 Indeed, each sample mean of a population-centred exponential is
@@ -979,8 +999,9 @@ Finally, for \(L,L'\) we divide both centred exponentials at each point
 by \(\sqrt{q_j}\). They have second moment one and modulus at most
 \(Cj=m_j^{o(1)}\). By independence the two covariance matrices of
 Lemma~\ref{lem:joint} coincide and their trace is two, one for each
-sign. We choose a further subsequence on which this common matrix
-converges. The lemma gives independent, identically distributed
+sign. Since the matrix is positive semidefinite, this trace bounds
+every entry in absolute value. We can therefore choose a further
+subsequence on which the common matrix converges. The lemma gives independent, identically distributed
 Gaussian limits for the scaled vectors of discrepancies. The same
 limits therefore hold for \(X,Y\). Their squared norms have no atoms
 since the limiting trace is two. Multiplication of the scores by
@@ -1170,7 +1191,10 @@ How accurately must we approximate each column by a Gaussian one?
 For the squared products in \textup{(\ref*{eq:stat})} we need control
 of an average. For the linear sum we need a further factor \(\sqrt m\).
 We obtain it by controlling the error in every direction, then using
-the independence of the columns at \(r=0\).
+the independence of the columns at \(r=0\). Throughout this section
+we use \(\|\cdot\|\) or \(\|\cdot\|_2\) for the Euclidean norm of a vector,
+\(\|\cdot\|_{\rm op}\) for its induced matrix norm and \(\|\cdot\|_{\rm F}\)
+for the Frobenius norm.
 
 \begin{proof}[Proof of Lemma~\ref*{lem:rows}]
 We first check how spacing the triples affects the correlation
@@ -1229,11 +1253,19 @@ we obtain \(\E\|R\|_2^2=O(mn^{-2H})=o(1)\).
 
 How can we show \(\|\E ee^\top\|_{\rm op}=o(1)\) when \(d_i\) and
 \(\xi_i\) depend on the same normal vector? To control \(w^\top e\)
-for a deterministic unit vector \(w\), we introduce
-\(F=\sum_i w_i d_i k_i\). Denoting by \(D\) differentiation with respect
-to \(Z\) and using the Gram matrix of the \(k_i\), we have
+for a deterministic unit vector \(w\), we introduce the vector field
+\(\mathcal V=\sum_i w_i d_i k_i\). We write \(D\mathcal V\) for its
+Jacobian in \(Z\) and \(Dd_i\) for the gradient of \(d_i\).
+For each coordinate \(Z_q\), the Gram matrix of the \(k_i\) gives
 \[
-  \E(\|F\|^2+\|DF\|_{\rm F}^2)
+ \|\partial_q\mathcal V\|^2
+   =\Big\|\sum_i w_i(\partial_q d_i)k_i\Big\|^2
+   \le\|\Gamma\|_{\rm op}\sum_i w_i^2(\partial_q d_i)^2.
+\]
+We sum over \(q\), apply the same bound to \(\mathcal V\) itself
+and use \(\sum_i w_i^2=1\) to obtain
+\[
+ \E(\|\mathcal V\|^2+\|D\mathcal V\|_{\rm F}^2)
    \le\|\Gamma\|_{\rm op}\max_i \E(d_i^2+\|Dd_i\|^2)=o(1).
 \]
 Indeed, \(Dd_i=f_{xx}(t_i,G_{t_i})h_{t_i}-f_{xx}(t_*,G_{t_*})h_{t_*}\)
@@ -1241,20 +1273,21 @@ and \(\|h_t-h_s\|=|t-s|^H\). Since \(\max_i|t_i-t_*|\to0\), the last
 estimate follows by continuity of the paths and boundedness and
 continuity of the derivatives of the modified function.
 
-Since \(w^\top e=Z^\top F\), we subtract the Gaussian integration
-by parts correction and put \(\delta F=Z^\top F-\operatorname{div}F\). By the second-order
+Since \(w^\top e=Z^\top\mathcal V\), we use the Gaussian divergence
+\(\delta\mathcal V=Z^\top\mathcal V-\operatorname{tr}(D\mathcal V)\).
+By the second-order
 Stein identity \citep[Theorem~2.1]{BZ} we have
 \[
- \E(\delta F)^2=\E\{\|F\|^2+\operatorname{tr}[(DF)^2]\}
-       \le\E(\|F\|^2+\|DF\|_{\rm F}^2).
+ \E(\delta\mathcal V)^2=\E\{\|\mathcal V\|^2+\operatorname{tr}[(D\mathcal V)^2]\}
+       \le\E(\|\mathcal V\|^2+\|D\mathcal V\|_{\rm F}^2).
 \]
-For smooth \(F\) we obtain the identity by taking \(g=\delta F\) in
-\(\E[(\delta F)g]=\E[F^\top Dg]\), differentiating and applying the
+For smooth \(\mathcal V\) we obtain the identity by taking \(g=\delta\mathcal V\) in
+\(\E[(\delta\mathcal V)g]=\E[\mathcal V^\top Dg]\), differentiating and applying the
 same formula once more to the individual components. Approximation by
 mollification in each finite dimension gives the result for bounded
-\(C^1\) fields with bounded derivatives. Now, by the definition of \(F\),
+\(C^1\) fields with bounded derivatives. Now, by the definition of \(\mathcal V\),
 \[
- w^\top e=\delta F+\sum_i w_i\langle Dd_i,k_i\rangle .
+ w^\top e=\delta\mathcal V+\sum_i w_i\langle Dd_i,k_i\rangle .
 \]
 To estimate the last sum we take the second difference in one argument
 of \textup{(\ref*{eq:covG})}. For mesh \(1/n\) the second difference of
@@ -1343,6 +1376,7 @@ The latter tends to zero. Summing over the \(B+1\) permutations gives
 \subsection{The rate of detection}\label{app:rate}
 What limits the rate, the unknown transformations or our choice of times?
 We first suppose we can see the drivers themselves at the selected times.
+We denote their joint law by \(P_r\) and expectation under it by \(\E_r\).
 
 \begin{theorem}\label{th:rate}
 Assume \textup{(\ref*{eq:covG})}--\textup{(\ref*{eq:slope})}, keeping \(f,g,H\) fixed.
@@ -1388,7 +1422,7 @@ The first equality holds for all \(|r|<1\). For the second calculation the two v
 \]
 The Cauchy--Schwarz inequality gives \eqref{eq:gaussbound} and also
 \((1-\E_0\varphi)^2\le \E_r(L_r^{-2})(1-\E_r\varphi)\).
-Here \(d\le3m\), even if some of the triples overlap. The logarithms
+For the triples in \textup{(\ref*{eq:rows})} we have \(d\le3m\), even if some overlap. The logarithms
 of the two second moments are \(O(mr_n^2)\) as \(r_n\to0\), which
 proves (i).
 
@@ -1452,13 +1486,13 @@ To retain the contribution of the common correlation, we restrict
 \(f,g\) as in the proof of Lemma~\ref*{lem:rows} and set
 \[
  a_i^*=f_x(t_i,G^1_{t_i}),\qquad b_i^*=g_x(t_i,G^2_{t_i}),\qquad
- w_i=a_i^*b_i^*\eta_i,\qquad F=m^{-1/2}\sum_i w_i k_i .
+ w_i=a_i^*b_i^*\eta_i,\qquad \mathcal V=m^{-1/2}\sum_i w_i k_i .
 \]
 Since the slopes and their first derivatives are bounded and
 \(\|h^j_{t_i}\|\le1\), we have \(\max_i\E(w_i^2+\|Dw_i\|^2)=O(1)\).
 The Gram matrix bound and the second-order Stein identity give
 \[
- \E(\delta F)^2
+ \E(\delta\mathcal V)^2
  \le\frac{\|\Gamma\|_{\rm op}}m\sum_i\E(w_i^2+\|Dw_i\|^2)=O(1).
 \]
 The identity applies also to these fields of at most linear growth
@@ -1468,7 +1502,7 @@ Differentiating \(\eta_i\) gives \(\langle D\eta_i,k_i\rangle=r_n\).
 Consequently
 \[
  \frac1{\sqrt m}\sum_i a_i^*b_i^*(\xi_i\eta_i-r_n)
- =\delta F+\frac1{\sqrt m}\sum_i\eta_i
+ =\delta\mathcal V+\frac1{\sqrt m}\sum_i\eta_i
        \langle D(a_i^*b_i^*),k_i\rangle=\op(1).
 \]
 The last sum with its prefactor is \(\op(\sqrt m\,n^{-H})=\spb(1)\).
@@ -1569,7 +1603,10 @@ proof of Theorem~\ref{th:rate}.
 
 \begin{proof}[Proof of Corollary~\ref*{cor:adjcorrect}]
 We estimate the scaling exponent without knowing the slope by
-comparing the two meshes \(1/n,2/n\). Applying the one-column
+comparing the two meshes \(1/n,2/n\). In \(U_i+2U_{i+1}+U_{i+2}\)
+the coefficients at the five consecutive times are \(1,0,-2,0,1\).
+We therefore have \(m-2\) differences at twice the mesh width, which
+we centre at their own mean. Applying the one-column
 calculation of Lemma~\ref*{lem:rows} gives
 \[
  n^{2H}Q(U)/m\pr A_1^2\sigma_H^2,\qquad
@@ -1720,14 +1757,14 @@ The terms in \(r\xi_i\) and \(R_i\), summed against \(w_i\), are
 \(\spb(1+\sqrt m\,|r|)\) by Cauchy--Schwarz. To handle the remaining
 term fix \(G^1\). In the Gaussian representation of \(G^0\) write
 \(\zeta_i=\langle k_i,Z\rangle\) and \(G^0_{t_i}=\langle h_{t_i},Z\rangle\).
-For \(F=\sum_i w_i d_i k_i\) we have
+For \(\mathcal V=\sum_i w_i d_i k_i\) we have
 \[
  \sum_i w_i d_i\zeta_i
- =\delta F+s\sum_i w_i g_{xx}(t_i,G^2_{t_i})
+ =\delta\mathcal V+s\sum_i w_i g_{xx}(t_i,G^2_{t_i})
                      \langle h_{t_i},k_i\rangle .
 \]
 As in the proof of Lemma~\ref*{lem:rows}, the second moment of
-\(\delta F\) given \(G^1\) is bounded by
+\(\delta\mathcal V\) given \(G^1\) is bounded by
 \(C\|\Gamma\|_{\rm op}\|w\|_2^2\), since \(d_i\) and their derivatives
 in \(Z\) are uniformly bounded. The last sum is bounded in absolute
 value by \(C\sqrt m\,n^{-H}\|w\|_2\). Thus the left side tends to
@@ -1932,7 +1969,7 @@ error may be of the same order as \(\rho_n-\rho_{2n}\).
 To calculate it we write \(\bar X,\bar Y\) for the limiting time
 means, \(s_0=\lim_n s_{n,0}\) and \(C(X,Y)=\lim_n C_n(X,Y)\).
 
-In the displayed formulae (1.2)--(1.3) of \citet{EVY}, version~1,
+In the displayed formulae (1.2)--(1.3) of \citet{EVY}, PDF version~1,
 the covariance uses right endpoints and the variances use left
 endpoints. For the right covariance
 \(A_n^R\) we have, exactly,
@@ -1973,7 +2010,7 @@ the same permutations and uniform draw to break ties. The
 conservative upper bound in Proposition~\ref{prop:certified} uses
 no tie breaker. We link the \repfile{EXPERIMENTS.md}{designs and seeds} and
 \repfile{TABLES.md}{code and output for each table} on GitHub.
-For \(N\) trials we calculate the Monte Carlo standard error of a rejection percentage as \(100\sqrt{\widehat p(1-\widehat p)/N}\). For the difference of two percentages we take \(100s_D/\sqrt{N}\), where \(s_D\) denotes the sample standard deviation of the paired differences of the rejection indicators. A Monte Carlo entry of \(100.00\ (0.00)\) means that we rejected in every trial. The accompanying files give the counts and paired comparisons. We use binary64 arithmetic for ordinary calculations. Rounding
+In \(N\) trials we write \(\widehat p\) for the number of rejections divided by \(N\). We calculate the Monte Carlo standard error of the rejection percentage as \(100\sqrt{\widehat p(1-\widehat p)/N}\). For the difference of two percentages we take \(100s_D/\sqrt{N}\), where \(s_D\) denotes the sample standard deviation of the paired differences of the rejection indicators. A Monte Carlo entry of \(100.00\ (0.00)\) means that we rejected in every trial. The accompanying files give the counts and paired comparisons. We use binary64 arithmetic for ordinary calculations. Rounding
 can affect how we handle ties. The certified comparison in
 Proposition~\ref{prop:certified} uses integer bounds instead.
 
@@ -2195,12 +2232,12 @@ set for a nuisance parameter. Here the set is determined by guaranteed
 rounding bounds on the data, and we use the same permutations for all compatible records.
 
 \begin{proposition}\label{prop:certified}
-For the statistic \textup{(\ref*{eq:stat})} on L\'evy increments, let \(L_0\)
-be a lower bound on the observed numerator and \(U_j\) upper bounds on
+For the statistic \textup{(\ref*{eq:stat})} on L\'evy increments, let \(N_0^-\)
+be a lower bound on the observed numerator and \(N_j^+\) upper bounds on
 the permuted numerators, valid for every compatible pair of paths, in
 common units. Then
 \[
-        p^+=\frac{1+\#\{1\le j\le B: U_j\ge L_0\}}{B+1}
+        p^+=\frac{1+\#\{1\le j\le B: N_j^+\ge N_0^-\}}{B+1}
 \]
 satisfies \(\PP(p^+\le\alpha)\le\alpha\) under independence.
 \end{proposition}
@@ -2321,9 +2358,9 @@ If the signs are independent, i.e. \(\rho=0\), we obtain \(0.219763\) for each d
 
 To make the fifth discrepancy vanish we put
 \[
-                    \rho_*=\frac{L}{\sin t\sin u}\simeq-0.954722 .
+                    \rho_{\rm lat}=\frac{L}{\sin t\sin u}\simeq-0.954722 .
 \]
-To check that this is a possible correlation we put \(p=\pi(2-\sqrt3)\), \(q=\pi(\sqrt{3/2}-1)\). Then \(\rho_*=-\tan p\tan q\). Both \(p,q\) are positive and \(p+q<\pi/2\) since \(\sqrt3-\sqrt{3/2}>1/2\). Therefore \(|\rho_*|<1\). Substituting in \eqref{eq:stress} we obtain \(F_+=0\) and
+To check that this is a possible correlation we put \(p=\pi(2-\sqrt3)\), \(q=\pi(\sqrt{3/2}-1)\). Then \(\rho_{\rm lat}=-\tan p\tan q\). Both \(p,q\) are positive and \(p+q<\pi/2\) since \(\sqrt3-\sqrt{3/2}>1/2\). Therefore \(|\rho_{\rm lat}|<1\). Substituting in \eqref{eq:stress} we obtain \(F_+=0\) and
 \[
                         F_-=e^{c+d-2}(e^{2L}-1)\simeq0.780520 .
 \]
@@ -2350,14 +2387,14 @@ Common, \(\rho=0\) & 32 & 5.34 (0.32) & 40.90 (0.70) & 60.22 (0.69) & 23.56 (0.6
  & 128 & 5.04 (0.31) & 89.52 (0.43) & 99.54 (0.10) & 50.42 (0.71) \\
  & 512 & 4.96 (0.31) & 100.00 (0.00) & 100.00 (0.00) & 70.62 (0.64) \\
 \addlinespace
-Common, \(\rho=\rho_*\) & 32 & 4.74 (0.30) & 13.20 (0.48) & 100.00 (0.00) & 62.70 (0.68) \\
+Common, \(\rho=\rho_{\rm lat}\) & 32 & 4.74 (0.30) & 13.20 (0.48) & 100.00 (0.00) & 62.70 (0.68) \\
  & 128 & 4.92 (0.31) & 10.96 (0.44) & 100.00 (0.00) & 77.64 (0.59) \\
  & 512 & 5.46 (0.32) & 10.34 (0.43) & 100.00 (0.00) & 88.42 (0.45) \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-With four locations all the scores are equal and the decision depends entirely on the uniform random variable \(W_{\rm tie}\). With five locations at \(\rho=\rho_*\) and \(m=128\) we obtain 548 rejections. Adding the sixth location we obtain 5,000, a paired difference of \(89.04\) percentage points (SE \(0.44\)). In the former case there is no reason to expect a rejection percentage of \(5\%\). Although the mean contrast vanishes, the increment columns are dependent and the argument giving the null distribution of the permutation rank no longer applies. For each fixed alternative the test using \((A,\pm A)\) is consistent. Its power for a given \(m\) depends on the law chosen for \(A\).
+With four locations all the scores are equal and the decision depends entirely on the uniform random variable \(W_{\rm tie}\). With five locations at \(\rho=\rho_{\rm lat}\) and \(m=128\) we obtain 548 rejections. Adding the sixth location we obtain 5,000, a paired difference of \(89.04\) percentage points (SE \(0.44\)). In the former case there is no reason to expect a rejection percentage of \(5\%\). Although the mean contrast vanishes, the increment columns are dependent and the argument giving the null distribution of the permutation rank no longer applies. For each fixed alternative the test using \((A,\pm A)\) is consistent. Its power for a given \(m\) depends on the law chosen for \(A\).
 
 We can also make all six values of \(F\) arbitrarily small without changing the rate of common jumps. Indeed, we take independent signs, keep \(y\) fixed and put \(x=2\pi k\), choosing integers \(k\) for which both \(k\sqrt2\) and \(k\sqrt3\) approach integers as in the proof of Theorem~\ref*{th:long}. Then each discrepancy in \(\mathcal E_6\) tends to zero. The theorem gives pointwise separation for the exact real frequencies. Replacing them by binary floating-point numbers cannot preserve their irrational ratios exactly.
 
@@ -2610,24 +2647,24 @@ For the derivative at signed frequencies \(a,b\) we use
 For each entry we take the larger of the absolute values of the two endpoints. Summing these bounds along each row and taking the largest sum gives the matrix bound above. We have used only integer operations in this verification. In the simulations we use the centre \(z_0\) of the cube.
 
 \subsection{The limiting case of the one-location criterion}\label{sec:simboundary}
-Let us compare the cases of strict inequality and equality in \eqref{eq:onecriterion}. For \(H=2,3\) we take two compound Poisson processes of rate one with jump magnitudes \(1,\ldots,H\) and fair signs. We assign rate \(1/3\) to magnitude one and divide the remaining \(2/3\) equally among the other magnitudes. In the case of dependence we let the jumps of magnitude one occur simultaneously with identical signs. All other clocks are independent. Under the null hypothesis we take independent processes with the given marginals. We put \(\delta=1/3\), \(a=2\pi/(H+1)\) and compare \((a,a)\) with \((a,\pm a)\).
+Let us compare the cases of strict inequality and equality in \eqref{eq:onecriterion}. For \(M=2,3\) we take two compound Poisson processes of rate one with jump magnitudes \(1,\ldots,M\) and fair signs. The archived output labels this count \(M\) as \texttt{H}. We assign rate \(1/3\) to magnitude one and divide the remaining \(2/3\) equally among the other magnitudes. In the case of dependence we let the jumps of magnitude one occur simultaneously with identical signs. All other clocks are independent. Under the null hypothesis we take independent processes with the given marginals. We put \(\delta=1/3\), \(a=2\pi/(M+1)\) and compare \((a,a)\) with \((a,\pm a)\).
 
-For \(A=B=\{1,\ldots,H\}\) we have \(\kappa(A)=1/(H+1)\). Indeed, consider the \(H+1\) points \(0,u,\ldots,Hu\) on the circle of circumference \(2\pi\). Two of them are at distance at most \(2\pi/(H+1)\), and for \(u=a\) the points are equally spaced. Hence the largest sum in \eqref{eq:onecriterion} is \(4\pi/3\) for \(H=2\) and \(\pi\) for \(H=3\).
+For \(A=B=\{1,\ldots,M\}\) we have \(\kappa(A)=1/(M+1)\). Indeed, consider the \(M+1\) points \(0,u,\ldots,Mu\) on the circle of circumference \(2\pi\). Two of them are at distance at most \(2\pi/(M+1)\), and for \(u=a\) the points are equally spaced. Hence the largest sum in \eqref{eq:onecriterion} is \(4\pi/3\) for \(M=2\) and \(\pi\) for \(M=3\).
 
 Only the common clock enters the mixed exponents, which per unit time are \(\{(1-\cos a)^2\mp\sin^2 a\}/3\). For either sign we obtain the marginal exponent
 \[
- \psi_H(a)=\tfrac13(\cos a-1)+\tfrac2{3(H-1)}\sum_{j=2}^H(\cos(ja)-1).
+ \psi_M(a)=\tfrac13(\cos a-1)+\tfrac2{3(M-1)}\sum_{j=2}^M(\cos(ja)-1).
 \]
-Denoting by \(d\) the mixed exponent per unit time we have \(F=e^{2\psi_H(a)/3}(e^{d/3}-1)\). Thus the two discrepancies are approximately \((0.066719,0.145538)\) for \(H=2\) and \((0,0.102305)\) for \(H=3\). At equality the first discrepancy is exactly zero.
+Denoting by \(d\) the mixed exponent per unit time we have \(F=e^{2\psi_M(a)/3}(e^{d/3}-1)\). Thus the two discrepancies are approximately \((0.066719,0.145538)\) for \(M=2\) and \((0,0.102305)\) for \(M=3\). At equality the first discrepancy is exactly zero.
 
 \begin{table}[!htbp]
 \centering
 \setlength{\belowcaptionskip}{6pt}
-\caption{One location and a block above the threshold (\(H=2\)) and at equality (\(H=3\)). Rejection percentages with Monte Carlo SE in percentage points.}\label{tab:margin}
+\caption{One location and a block above the threshold (\(M=2\)) and at equality (\(M=3\)). Rejection percentages with Monte Carlo SE in percentage points.}\label{tab:margin}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrr@{}}
 \toprule
-\(H\)& Unit jumps & \(m\) & One location & Block \\
+\(M\)& Unit jumps & \(m\) & One location & Block \\
 \midrule
 2 & Independent & 128 & 4.36 (0.29) & 4.88 (0.30) \\
  &  & 512 & 5.06 (0.31) & 4.54 (0.29) \\
@@ -2647,7 +2684,7 @@ Denoting by \(d\) the mixed exponent per unit time we have \(F=e^{2\psi_H(a)/3}(
 As in Table~\ref{tab:pure} we use integer arithmetic with twelfth roots of unity to preserve ties. Comparing the two tests in Table~\ref{tab:margin} for the dependent processes at \(m=512\) we obtain a gain from using both signs of \(12.42\) percentage points (paired SE \(0.47\)) in the case of strict inequality and \(89.54\) points (SE \(0.43\)) at equality. Thus even when one pair determines independence, taking a second pair may increase the power for a given number of observations.
 
 \paragraph{The largest common jump rate.}
-For \(H=3\) the marginal laws are those of Theorem~\ref*{th:known}. Let us verify the bound on the common jump rate for a different pair, \((2\pi/3,\pi/2)\). Evaluating twice the real integrand at all \(6^2\) signed jump pairs with coefficients in \(\mathbb Z[\sqrt3]\) we obtain 24 strictly positive values and 12 zeros. The zeros occupy precisely the rows \(x=\pm3\). The total marginal rate of these rows is \(1/3\), which bounds the common rate when the discrepancy vanishes. Assigning rate \(1/6\) to each of \((3,3),(-3,-3)\) and placing the remaining measures on the axes, we attain this bound. Indeed the first exponential equals one at both common jumps. The enumeration gives the upper bound at this particular pair, while the construction in Theorem~\ref*{th:known} guarantees the same rate for every proposed pair.
+For \(M=3\) the marginal laws are those of Theorem~\ref*{th:known}. Let us verify the bound on the common jump rate for a different pair, \((2\pi/3,\pi/2)\). Evaluating twice the real integrand at all \(6^2\) signed jump pairs with coefficients in \(\mathbb Z[\sqrt3]\) we obtain 24 strictly positive values and 12 zeros. The zeros occupy precisely the rows \(x=\pm3\). The total marginal rate of these rows is \(1/3\), which bounds the common rate when the discrepancy vanishes. Assigning rate \(1/6\) to each of \((3,3),(-3,-3)\) and placing the remaining measures on the axes, we attain this bound. Indeed the first exponential equals one at both common jumps. The enumeration gives the upper bound at this particular pair, while the construction in Theorem~\ref*{th:known} guarantees the same rate for every proposed pair.
 
 \subsection{One sign at each pair of magnitudes}\label{sec:simno}
 What happens if we drop one location from the eight in
