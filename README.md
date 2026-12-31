@@ -1,12 +1,20 @@
 # Testing independence from one pair of paths
 
-**Elena Boguslavskaya · Paper II · Revision 15**
+**Elena Boguslavskaya · Paper II · Revision 16**
 
 [Supplement (PDF)](supplement/testing_path_independence_supplement.pdf) · [References](REFERENCES.md) · [Replication instructions](replication/README.md)
 
 In Yule’s experiment, independent paths could have a large sample correlation. Our two counters share every jump time, yet their cross-covariance vanishes at all times. Which products reveal this dependence? What can we learn by reading the counters more often, and what do we gain by watching them for longer?
 
 Here we give the supplementary proofs, experimental designs, code and saved results. In the supplement, unlettered theorem and equation numbers refer to the article. Bracketed citations refer to the supplement’s own bibliography.
+
+## Two additional results
+
+In Theorem 4.4 we count the [values required for a fixed list of comparisons](replication/GUIDE.md#counting-the-characteristic-function-values). If we obtain the marginal values ourselves, the minimum is twelve for both unrestricted and Cartesian lists. In the first design we use six joint and six marginal values. In the second we use eight joint and four marginal values. Section C.2 of the supplement explains when an eight-location grid requires a thirteenth value.
+
+For Brownian paths we ask whether an unusually small change in correlation can reveal dependence. Theorem 6.8 and Section E.5 of the supplement give the two limiting rejection probabilities with left endpoints throughout. The small-change rule has power strictly above its asymptotic level of 5% at every fixed nonzero correlation of magnitude below one, but its limiting power remains below one. [Table S15 and its paired comparisons](replication/two_resolutions_results.txt) use the same observations for the two rules in panel (b).
+
+In Section A.3 we show what can change if the marginal laws of the two counters are known. Section I collects the open questions.
 
 ## Find a result
 

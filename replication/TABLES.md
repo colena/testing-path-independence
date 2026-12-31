@@ -1,6 +1,6 @@
 # From the paper to the results
 
-[Setup and verification](README.md) · [Designs and seeds](EXPERIMENTS.md) · [Using the procedures](GUIDE.md) · [References](../REFERENCES.md)
+[Setup and verification](README.md) · [Designs and seeds](EXPERIMENTS.md) · [Using the procedures](GUIDE.md) · [Supplement (PDF)](../supplement/testing_path_independence_supplement.pdf) · [References](../REFERENCES.md)
 
 These are the table numbers in revision 16 of *Testing independence from one pair of paths*. The programs print the data used to typeset the tables. For instance, to check the first two tables of the paper and the decomposition of missed jumps, run
 

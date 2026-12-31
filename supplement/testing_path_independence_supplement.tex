@@ -52,7 +52,7 @@
 
 % The GitHub repository houses the supplement, experiment files and reference guide.
 \newcommand{\repoURL}{https://github.com/colena/testing-path-independence}
-\newcommand{\ghfile}[2]{\href{\repoURL/blob/e2488d5f4a7789bd4105da93edf3cd297ad44211/#1}{#2}}
+\newcommand{\ghfile}[2]{\href{\repoURL/blob/0a0204693433fbde1141810d056504e64f2203ae/#1}{#2}}
 \newcommand{\repfile}[2]{\ghfile{replication/#1}{#2}}
 
 \input{article-labels.tex}
@@ -90,6 +90,7 @@ What can we learn near one time? & \ref{app:gauss}. Gaussian proofs & \pageref{a
 Missed jumps and rounding & \ref{app:exp}. Counters and numerical precision & \pageref{app:exp}\\
 Comparing Fourier designs & \ref{app:freqsim}. Fixed-step experiments & \pageref{app:freqsim}\\
 Comparing observation times & \ref{app:gausssim}. Gaussian experiments & \pageref{app:gausssim}\\
+What remains open? & \ref{app:questions}. Questions left by the examples & \pageref{app:questions}\\
 \bottomrule
 \end{tabular*}
 \end{center}
@@ -152,7 +153,7 @@ Applying the It\^o isometry twice and using symmetry, we obtain
        =2\int_0^1(1-v)^2\int_0^v u^2\dd u\dd v=\frac1{90}.
 \]
 
-\subsection{A test based on the complete paths}
+\subsection{A test based on the complete paths}\label{app:silence}
 With any fixed weight \(w>0\) in Remark~\ref*{rem:weight} we replace
 \(J\) by \(wJ\) in \textup{(\ref*{eq:Tjump})}. The numerator stays positive on
 exactly the same event, so we get the same limiting power.
@@ -177,6 +178,19 @@ interval and the isometry to get
 where \(\Delta_i M\) denotes the increment over the \(i\)th interval. The assertion for \(M\) follows from the Borel--Cantelli lemma. For a linear drift the sum of squared increments tends to zero and we can use the Cauchy--Schwarz inequality for the mixed sum. The remaining finitely many jumps eventually fall in different intervals. By independence and absence of fixed discontinuities, \(M\) is almost surely continuous at their times. Their mixed sums with \(M\) therefore tend to zero.
 
 Applying this argument to \(X,Y,X+Y\) and polarising, we obtain \([X,Y]_1\) almost surely. The sums of squared increments are now almost surely bounded along these partitions. We can repeat the truncation in the proof of Theorem~\ref*{th:levy} with a countable sequence of \(\eps\)'s decreasing to zero and obtain \(J\) almost surely as well. This justifies our rule.
+
+\paragraph{When the marginal laws are known.}
+Why do we specify the null in Theorem~\ref*{th:power}? Suppose each
+counter has a known rate-one clock and fair signs. Under independence,
+both paths stay still on \([0,1]\) with probability \(e^{-2}\).
+With a shared clock the same event has probability \(e^{-1}\).
+If we observe continuously, we can reject whenever the counters
+jump together and, on complete silence, with probability \(0.05e^2\).
+Otherwise we accept. Independent clocks almost surely never ring
+together, so the size is exactly \(0.05\). With a shared clock our power
+is \(1-e^{-1}+0.05e\simeq0.7680\). We can exceed \(1-0.95e^{-1}\)
+because the pair of motionless paths no longer constitutes an admissible
+null law.
 
 \subsection{The two counters on a finite grid}\label{app:bounds}
 How much power do we lose when two rings fall between readings?
@@ -653,7 +667,18 @@ Here \(b=1\) and the unpaired frequencies add to \(2\), so the product
 separates. If we replace \(2-\sqrt2\) by \(1+\sqrt2\), the two residues
 modulo one coincide and the product ceases to separate. The Cauchy example in Section~\ref{app:known} shows that no grid of strictly positive frequencies separates. In \(\mathcal E_6\) we used both signs but omitted the cross pairs required for a Cartesian product.
 
-\begin{proof}
+\paragraph{Which grids use only twelve values?}
+The two cases have the same joint count. In (i) we need \(8+2+2=12\)
+values, in (ii) we need \(8+2+3=13\). Indeed, if a product attains
+twelve then \(N\ge8\) and \(p,q\ge2\) force \(N=8,\ p=q=2\),
+so we must be in (i). For an unrestricted list the proof of
+Theorem~\ref*{th:cart} leaves just one other possibility for equality,
+namely \(N=6,\ p=q=3\), attained by \(\mathcal E_6\). We count distinct
+arguments of \(\phi,\phi_U,\phi_V\) separately, even if two numerical
+answers happen to agree. This accounts for reuse across comparisons
+and assumes neither marginal is supplied.
+
+\begin{proof}[Proof of Proposition~\ref{prop:gridclass}]
 We write \(p,q\) for the numbers of distinct absolute frequencies and
 \(r,s\) for the respective counts occurring with both signs, as
 in \textup{(\ref*{eq:gridcount})} of the paper. By the proof of
@@ -1427,8 +1452,8 @@ of the two second moments are \(O(mr_n^2)\) as \(r_n\to0\), which
 proves (i).
 
 For \(h\ne0\) and \(t>0\) we have
-\(\PP(|N_0+h|>t)>\PP(|N_0|>t)\), as we see by differentiating
-in \(|h|\). Given \(|N_0+h|=t\), the limiting probability of rejection
+\(\PP(|\mathcal N_0+h|>t)>\PP(|\mathcal N_0|>t)\), as we see by differentiating
+in \(|h|\). Given \(|\mathcal N_0+h|=t\), the limiting probability of rejection
 by rank is strictly increasing in \(t>0\). Indeed the weights
 \([\alpha(B+1)-k]_0^1\), \(0\le k\le B\), are nonincreasing from one to a
 value less than one, and the binomial success probability decreases
@@ -1596,7 +1621,7 @@ Convergence to one transfers to \(r_n\) by the likelihood bound,
 and centring has no effect on the limit by H\"older's inequality.
 Substitution in \textup{(\ref*{eq:stat})} gives \textup{(\ref*{eq:adjlimit})}.
 The rank and cutoff calculations are those of Corollary~\ref*{cor:local}.
-When \(\tau>1\) and \(h=0\), \(|\tau N_0|>|N_0|\) almost surely,
+When \(\tau>1\) and \(h=0\), \(|\tau \mathcal N_0|>|\mathcal N_0|\) almost surely,
 giving the strict increase in the rejection probabilities as in the
 proof of Theorem~\ref{th:rate}.
 \end{proof}
@@ -1885,21 +1910,30 @@ term standard normal and independent of the coarse grid. The polygonal
 interpolation on that grid converges uniformly to the pair of paths
 almost surely. This proves the joint convergence in
 \(\R\times C([0,1])^2\) by independence and Slutsky's lemma.
-As \(s_{n,r}^2/s_{n,0}^2=1-2rA_n/(D_{X,n}+D_{Y,n})\), this also
-proves \textup{(\ref*{eq:twores})}.
+Since \(s_{n,r}^2/s_{n,0}^2=1-2rA_n/(D_{X,n}+D_{Y,n})\),
+we obtain \(Z_{n,0}\law\sqrt{V_r} N\), where \(V_r\) is given by
+\textup{(\ref*{eq:twores})} and \(N\) is standard normal independent of \(V_r\).
+We have \(0<V_r<2\) almost surely since \(2|A|\le D_X+D_Y\) and
+\(|r|<1\). Conditioning on \(V_r\) gives a continuous distribution,
+so both rejection probabilities converge to the values in
+\textup{(\ref*{eq:twores})}. At \(r=0\) we have \(V_r=1\), and both equal \(0.05\).
 
 \emph{Step 2. Rotation of the two motions.}
 To isolate the dependence on \(r\) in \textup{(\ref*{eq:twores})} we use
 the independent standard Brownian motions \(P=(X+Y)/\sqrt{2(1+r)}\)
 and \(Q=(X-Y)/\sqrt{2(1-r)}\). We write \(A(P,Q)\) for their
-time covariance. With the following choice of \(T\) we obtain
+time covariance. Since \(D_X+D_Y=(1+r)D_P+(1-r)D_Q\)
+and \(2A=(1+r)D_P-(1-r)D_Q\), we obtain
 \[
  T=\frac{D_P-D_Q}{D_P+D_Q},\qquad
- 1-\frac{2rA}{D_X+D_Y}=\frac{1-r^2}{1+rT}.
+ V_r=1-\frac{2rA}{D_X+D_Y}=\frac{1-r^2}{1+rT}.
 \]
-The law of \(T\) is symmetric, is independent of the parameter \(r\)
-and satisfies \(|T|<1\) almost surely. The limit as \(|r|\uparrow1\)
-follows by bounded convergence. Further, rotating \(P,Q\) through \(\theta\)
+Exchanging \(P,Q\) reverses the sign of \(T\), so its law is
+symmetric and does not depend on \(r\). Both time variances are
+positive almost surely, hence \(|T|<1\). Thus, taking \(T\) the same
+for every \(r\), we have \(V_r\to0\) as \(|r|\uparrow1\). Both limits
+in the theorem follow by bounded convergence. We take this limit
+after the limit in \(n\). Further, rotating \(P,Q\) through \(\theta\)
 preserves their law and the sum of their time variances. The difference
 of the variances becomes
 \((D_P-D_Q)\cos(2\theta)+2A(P,Q)\sin(2\theta)\) for a suitable
@@ -1961,6 +1995,31 @@ For the curvature bounds we use \(8.1622<5+\sqrt{10}<8.1623\)
 and bound \(e^{w/2}\) below by its polynomial of degree 19 at zero.
 These rational comparisons are included in
 \repfile{test_two_resolutions.py}{\texttt{test\_two\_resolutions.py}}.
+
+\emph{Step 5. Why can an unusually small change reveal dependence?}
+The conditional variance \(V_r\) can exceed one. Its mean, however, is
+strictly smaller than one if \(0<|r|<1\). Indeed, by symmetry,
+\[
+ \E V_r=\frac{1-r^2}{2}\E\left(\frac1{1+rT}+\frac1{1-rT}\right)
+      =\E\frac{1-r^2}{1-r^2T^2}<1 ,
+\]
+since \(T^2<1\) almost surely. To turn this inequality into a power
+comparison we need an upper bound on the probability of \emph{missing}
+the central interval. Put \(g(v)=\mathcal T_c(v)\) for \(v>0\),
+\(g(0)=0\), with \(c=\Phi^{-1}(0.525)\). Differentiating, we get
+\[
+ g'(v)=\frac{c\,\Phi'(c/\sqrt v)}{v^{3/2}},\qquad
+ g''(v)=\frac{c\,\Phi'(c/\sqrt v)}{2v^{7/2}}(c^2-3v).
+\]
+Although \(g\) is convex near zero, its tangent
+\(g(1)+g'(1)(v-1)\) dominates it everywhere. Indeed \(0<c<1\),
+so \(1\) lies in the interval \([c^2/3,\infty)\) of concavity.
+On \([0,c^2/3]\) the tangent minus \(g\) is concave and nonnegative
+at both ends. At zero it equals \(0.95-c\Phi'(c)>0\). Consequently
+\[
+ 0<\E g(V_r)\le0.95+c\Phi'(c)(\E V_r-1)<0.95 .
+\]
+Taking complements proves \(0.05<\Pi_{\rm small}(r)<1\).
 \end{proof}
 
 \paragraph{The endpoint convention.}
@@ -1969,8 +2028,8 @@ error may be of the same order as \(\rho_n-\rho_{2n}\).
 To calculate it we write \(\bar X,\bar Y\) for the limiting time
 means, \(s_0=\lim_n s_{n,0}\) and \(C(X,Y)=\lim_n C_n(X,Y)\).
 
-In the displayed formulae (1.2)--(1.3) of \citet{EVY}, PDF version~1,
-the covariance uses right endpoints and the variances use left
+Equation (1.1) of \citet{EVY}, version~1, uses left endpoints
+throughout, as we do in Theorem~\ref*{th:twores}. In (1.2)--(1.3) the covariance uses right endpoints and the variances use left
 endpoints. For the right covariance
 \(A_n^R\) we have, exactly,
 \[
@@ -2836,8 +2895,8 @@ For the two resolutions and the efficient tests we use analytic cutoffs.
 \subsection{The choice of second differences}
 We first compare the two rules in Corollary~\ref*{cor:local}. With
 \(B=99,\ \alpha=0.05\) we reject by rank when at most four permuted
-values exceed our score in the limit. Integrating \(\PP(K\le4\mid N_0)\)
-over \(N_0\) for \(h=0,1,2,3\) gives \(5.00,16.59,50.22,83.82\%\),
+values exceed our score in the limit. Integrating \(\PP(K\le4\mid \mathcal N_0)\)
+over \(\mathcal N_0\) for \(h=0,1,2,3\) gives \(5.00,16.59,50.22,83.82\%\),
 respectively. With the Gaussian cutoff we obtain \(5.00,17.01,51.60,85.08\%\).
 
 To isolate the effect of spacing we keep \(m\) fixed within each grid.
@@ -2876,7 +2935,7 @@ percentage by \(8.06-4.90=3.16\) points on the smaller grid and
 To calculate the limiting adjacent ranks we put
 \(g(x)=\PP\{\mathrm{Bin}(99,2\Phi(-|x|))\le4\}\).
 By Theorem~\ref*{th:adjacent} the adjacent rank limit under independence
-in Table~\ref{tab:stride} is \(\E g(\tau(H,1)N_0)\). For \(H=1/2\)
+in Table~\ref{tab:stride} is \(\E g(\tau(H,1)\mathcal N_0)\). For \(H=1/2\)
 it is \(10.75\%\), since \(\tau^2(1/2,1)=3/2\). The uncorrected
 \emph{cutoff} instead gives \(2\Phi(-z_{.975}/\sqrt{3/2})\simeq10.95\%\).
 For \(H=0.75,0.95\) its limits are \(8.53\%,6.92\%\).
@@ -2967,21 +3026,23 @@ variable. Doubling the Gauss--Legendre order from 64 to 128 on each
 unit interval changed each probability by less than \(10^{-11}\).
 
 \subsection{The same paths at two resolutions}\label{app:levels}
-We separate two questions about the rule of Theorem~\ref*{th:twores}.
+We compare the rules of Theorem~\ref*{th:twores}.
 Does the choice of endpoints affect size? With left endpoints
 throughout, how does power change with \(r\)? We use 20,000
 realisations per setting, drawing \(2n\) independent Gaussian pairs
 of increments with variances \(1/(2n)\) and correlation \(r\).
-We retain every second point on the coarse grid.
+We take every second fine-grid point to form the coarse grid.
 In Table~\ref{tab:resolutions}(a) we use each pair of independent
-paths twice. We change only the covariance endpoints and keep left
+paths twice, rejecting for large absolute changes. We change only the covariance endpoints and keep left
 means in \(C_n\) throughout. All mixed variance estimates were positive.
 
 \begin{table}[!htbp]
 \centering\small
 \caption{Brownian levels, nominal \(5\%\). In (a) the difference
 is in percentage points with paired standard error. In (b) the
-rejection percentages use left endpoints throughout.}\label{tab:resolutions}
+rejection percentages use left endpoints throughout. We reject for
+large (\(>1.960\)) or small (\(<0.06271\)) absolute standardised changes.
+We round the cutoffs only for display.}\label{tab:resolutions}
 \begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
 \toprule
 \multicolumn{5}{@{}l}{(a) Independent paths}\\
@@ -2995,21 +3056,26 @@ rejection percentages use left endpoints throughout.}\label{tab:resolutions}
 \toprule
 \multicolumn{6}{@{}l}{(b) Fixed alternatives and an independent control, \(n=1024\)}\\
 \(r\)&0&0.25&0.50&0.75&0.90\\\midrule
-Null scale \(s_{n,0}\)&5.230&4.745&3.260&1.090&0.130\\
+Large, null scale&5.230&4.745&3.260&1.090&0.130\\
 Estimate of \(100\Pi(r)\)&5.000&4.455&2.944&0.979&0.142\\
-True scale \(s_{n,r}\)&5.230&5.285&5.315&5.240&5.150\\\bottomrule
+Small, null scale&4.670&5.045&5.485&7.475&10.505\\
+Estimate of \(100\Pi_{\rm small}(r)\)&5.000&5.157&5.737&7.437&11.165\\
+\midrule
+Large, true scale&5.230&5.285&5.315&5.240&5.150\\\bottomrule
 \end{tabular*}
 \end{table}
 
-At \(n=1024\) the change raises the number of false rejections
-from \(1{,}028\) to \(5{,}554\).
-For panel~(b) we draw fresh independent paths \(X,W\) and use
-\(Y=rX+\sqrt{1-r^2}\,W\) for each \(r\). In the second line we estimate the limiting probability by averaging
-\(\mathcal T_z\) in \textup{(\ref*{eq:twores})} with coarse sample moments in place
-of time integrals. In the last line we check the calculation using
-the true correlation in the scale, which is unavailable for testing. At \(r=0.90\) the rule with
-the null scale rejects only 26 times out of 20,000. This illustrates the decrease
-predicted by Theorem~\ref*{th:twores}.
+At \(n=1024\) mixing endpoints raises the number of false rejections
+from \(1{,}028\) to \(5{,}554\). For panel~(b) we draw fresh independent
+paths \(X,W\) and use \(Y=rX+\sqrt{1-r^2}\,W\) for each \(r\).
+We apply both cutoffs to the same \(|Z_{n,0}|\). At \(r=0.90\)
+we reject 2,101 times for small changes and 26 times for large ones,
+a difference of \(10.375\) percentage points (paired SE \(0.219\)).
+At \(r=0\) the difference is \(-0.560\) points (paired SE \(0.222\)).
+We estimate the two limiting probabilities by replacing time integrals
+in \textup{(\ref*{eq:twores})} by coarse sample moments and averaging the conditional
+probabilities. In the last row we check the calculation using the true
+correlation in \(s_{n,r}\), unavailable for testing.
 
 \Needspace{32\baselineskip}
 \subsection{The use of all the selected observations}\label{app:effsim}
@@ -3070,6 +3136,36 @@ this division gives \(0.065\%\), although the statistics have the
 same limit.
 
 \clearpage
+\section{Questions left by the examples}\label{app:questions}
+
+\paragraph{The counters.}
+We know the loss of power through order \(n^{-2}\).
+Can we determine the exact optimum \(P_n^*\) at a given \(n\)?
+The independent process on the axes in Section~\ref{app:bounds}
+reproduces the required relative masses only after we restrict
+its number of jumps per cell.
+
+\paragraph{Five prescribed locations.}
+How few off-axis jump vectors suffice to hide dependence at
+\emph{every} positive duration for any prescribed list of five
+locations? The smallest uniform bound lies between three and six
+by Theorem~\ref*{th:long} and Example~\ref{ex:twoatoms}. This counts
+possible jumps of the counterexample, whereas the twelve in
+Theorem~\ref*{th:cart} counts characteristic function values.
+
+\paragraph{One moving location.}
+For our rank test, can a single deterministic moving location
+chosen without knowing the law suffice under fourth moments alone?
+Without moment assumptions, can we choose a location from the first
+column alone and obtain pointwise consistency? Such a choice leaves
+the location fixed when we permute the second column, preserving
+exact level under independence.
+
+\paragraph{The Gaussian observations.}
+Can we attain the full-grid rate \(n^{-1/2}\) when the transformations
+are smooth only near \(t_*\)? In the adjacent construction the window
+shrinks, so \(m/n\to0\) and \(m^{-1/2}\) is larger than \(n^{-1/2}\).
+
 \phantomsection\addcontentsline{toc}{section}{References}
 
 \begin{thebibliography}{99}
