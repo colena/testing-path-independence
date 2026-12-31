@@ -1,6 +1,6 @@
 # Testing independence from one pair of paths
 
-**Elena Boguslavskaya · Paper II · Revision 16 · Replication package**
+**Elena Boguslavskaya · Paper II · Revision 17 · Replication package**
 
 Suppose two signed counters share a Poisson clock. On a fixed interval the clock may stay silent, however often we look. With a longer record we can ask how often the counters move together. The scripts in this directory let you reproduce both experiments and the comparison with dependent Gaussian observations. They generate their own data.
 
@@ -32,9 +32,9 @@ The full command checks the archived files against [results.sha256](results.sha2
 
 Use `--output PATH` to change the parent of the run directory. The default is one worker. Parallelism is across independent scripts and can require substantially more memory. After installation, reproduction requires no network access.
 
-## Verification of revision 16
+## Verification of revision 17
 
-The runner prints each completed comparison, then writes and verifies the complete `summary.log` at the end of the run. The checks verified the SHA-256 digests of all 20 archived outputs. The doctest and all 99 unit tests passed. The `--check` option leaves the archived results in place and skips the simulation runs.
+The runner prints each completed comparison, then writes and verifies the complete `summary.log` at the end of the run. The checks verified the SHA-256 digests of all 20 archived outputs. The doctest and all 99 unit tests passed. For this revision we also reran the moving-frequency, Brownian and Cartesian grid experiments. All three outputs matched the archived files byte for byte. The `--check` option leaves the archived results in place and skips the simulation runs.
 
 ## Read the results
 
@@ -53,4 +53,4 @@ The two lines labelled `Table 5` in [one_point_results.txt](one_point_results.tx
 
 ## Citation
 
-Please cite Elena Boguslavskaya, *Testing independence from one pair of paths*, Paper II, revision 16. Identify the experiment by its script name and include the release or commit of the [replication package](https://github.com/colena/testing-path-independence) that you used.
+Please cite Elena Boguslavskaya, *Testing independence from one pair of paths*, Paper II, revision 17. Identify the experiment by its script name and include the release or commit of the [replication package](https://github.com/colena/testing-path-independence) that you used.
