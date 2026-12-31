@@ -1,8 +1,8 @@
 # From the paper to the results
 
-[Setup and verification](README.md) · [Designs and seeds](EXPERIMENTS.md) · [Using the procedures](GUIDE.md) · [Supplement (PDF)](../supplement/testing_path_independence_supplement.pdf) · [References](../REFERENCES.md)
+[Setup and verification](README.md) · [Designs and seeds](EXPERIMENTS.md) · [Using the procedures](GUIDE.md) · [References](../REFERENCES.md)
 
-These are the table numbers in revision 15 of *Testing independence from one pair of paths*. The programs print the data used to typeset the tables. For instance, to check the first two tables of the paper and the decomposition of missed jumps, run
+These are the table numbers in revision 16 of *Testing independence from one pair of paths*. The programs print the data used to typeset the tables. For instance, to check the first two tables of the paper and the decomposition of missed jumps, run
 
 ```sh
 python3 -B reproduce.py --only experiments diagnostics moving_pairs
@@ -38,7 +38,7 @@ The unnumbered table in Section 4 summarises the analytical results. The adjacen
 | S12 · H.1 | Use the rank counts in the first file divided by 5,000. The limiting adjacent rank percentages are in the second file under “rank size %”. | [`diagnostics.py`](diagnostics.py)<br>[`fixed_stride.py`](fixed_stride.py) | [`diagnostics.txt`](diagnostics.txt)<br>[`fixed_stride_results.txt`](fixed_stride_results.txt) |
 | S13 · H.1 | Paired comparison of the two observation windows. | [`gaussian_windows.py`](gaussian_windows.py) | [`gaussian_windows_results.txt`](gaussian_windows_results.txt) |
 | S14 · H.2 | Adjacent ranks before and after correction on the same draws, 10,000 trials per row. | [`fixed_stride.py`](fixed_stride.py) | [`fixed_stride_results.txt`](fixed_stride_results.txt) |
-| S15 · H.3 | Panel (a) changes covariance endpoints on the same independent paths. Panel (b) uses fresh paths and left endpoints throughout. At r = 0.90 we reject 26 times in 20,000 trials. See also [`test_two_resolutions.py`](test_two_resolutions.py). | [`two_resolutions.py`](two_resolutions.py) | [`two_resolutions_results.txt`](two_resolutions_results.txt) |
+| S15 · H.3 | Panel (a) changes covariance endpoints on the same independent paths. Panel (b) uses fresh paths and left endpoints throughout. At r = 0.90 we reject 26 times for large changes and 2,101 times for small changes in the same 20,000 trials. The paired differences are small minus large in percentage points. See also [`test_two_resolutions.py`](test_two_resolutions.py). | [`two_resolutions.py`](two_resolutions.py) | [`two_resolutions_results.txt`](two_resolutions_results.txt) |
 | S16 · H.4 | All H values and the limiting columns for the comparison in article Table 3, with 20,000 trials per row. | [`efficiency.py`](efficiency.py) | [`efficiency_results.txt`](efficiency_results.txt) |
 
 ## Results discussed without a full table

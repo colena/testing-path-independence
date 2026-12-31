@@ -1,9 +1,10 @@
 """Exact constants, covariance identities and endpoint tests for the nested grids."""
 from fractions import Fraction as Q
-from math import sqrt
+from math import exp, pi, sqrt
+from statistics import NormalDist
 import unittest
 import numpy as np
-from two_resolutions import levels, av
+from two_resolutions import levels, av, c, central_probability, small_change
 
 
 class TwoGrids(unittest.TestCase):
@@ -39,6 +40,31 @@ class TwoGrids(unittest.TestCase):
         self.assertTrue((w0-5)**2<10<(w1-5)**2)
         self.assertLess(curv(w0,w1,Q(28571,10000)),Q(225,1000))
         self.assertLess(curv(u*u,u*u,Q(19611,10000)),Q(5,100))
+
+    def test_central_rule(self):
+        # The sign of the centred change does not matter. Boundary points
+        # are excluded and a degenerate scale cannot trigger rejection.
+        values=np.array([0., -2*c, c/2, -c/2, c, 0.])
+        scales=np.array([1., 2., 1., 1., 1., 0.])
+        np.testing.assert_array_equal(small_change(values,scales),
+                                      [True,False,True,True,False,False])
+        self.assertAlmostEqual(central_probability(1.),.05)
+        normal=NormalDist()
+        for v in (1.e-6, .03, .7, 1., 1.5, 2.):
+            prob=normal.cdf(c/sqrt(v))-normal.cdf(-c/sqrt(v))
+            self.assertAlmostEqual(central_probability(v),prob)
+
+    def test_central_tangent_bound_and_signs(self):
+        # Check the tangent lower bound and the strict gain for symmetric
+        # two-point distributions of the rotation variable in Supplement E.5.
+        slope=c*exp(-c*c/2)/sqrt(2*pi)
+        for v in (1.e-6,c*c/3,.4,1.,1.5,1.999):
+            self.assertGreaterEqual(central_probability(v)+1.e-15,.05+slope*(1-v))
+        for r in (-.99,-.9,-.25,.25,.9,.99):
+            for t in (0.,.2,.7,.999):
+                powers=[central_probability((1-r*r)/(1+r*u)) for u in (t,-t)]
+                self.assertGreater(sum(powers)/2,.05)
+                self.assertLess(sum(powers)/2,1.)
 
     def test_endpoint_and_half_increments(self):
         n=41

@@ -27,7 +27,11 @@ Here k = 0 generates observations and k = 1 generates the permutations and the t
 
 ## Brownian levels on two grids
 
-[`two_resolutions.py`](two_resolutions.py) couples both endpoint conventions on 20,000 paths per setting. It uses PCG64 seed 728011 + n for the null experiment and seed 728013 for the common underlying paths at the five fixed correlations. The plug-in percentages estimate the limiting Gaussian mixture using discrete moments. The true-scale check is unavailable to the test. `test_two_resolutions.py` checks the algebra on actual grids and verifies the numerical inequalities in the proof of the two-resolution result using rational bounds.
+Run `python3 -B reproduce.py --only two_resolutions` for Table S15. In panel (a) [`two_resolutions.py`](two_resolutions.py) compares left and mixed endpoint conventions on the same 20,000 independent Brownian pairs per grid. We use PCG64 with seed 728011 + n. Both decisions use large absolute changes.
+
+For panel (b) we draw 20,000 fresh pairs X, W with seed 728013, in batches of 100 at n = 1,024. We keep the same X, W for r = 0, 0.25, 0.50, 0.75 and 0.90, and form Y = rX + √(1 − r²) W. We use left endpoints for covariance and variances. We compare |Z| above the 97.5th standard normal percentile with |Z| below the 52.5th percentile. Both use the null scale. The [output](two_resolutions_results.txt) reports paired differences in percentage points, small minus large, with standard errors from the within-pair differences. These are separate 5% asymptotic tests. Their finite-grid null rates can differ.
+
+To estimate the limiting probabilities, we replace the time moments in the variance ratio V by their coarse-grid counterparts. For the small-change rule we average 2Φ(c/√V) − 1, evaluated with the error function, with c = Φ⁻¹(0.525). The true-scale check uses the large-change cutoff and requires the unknown r. [`test_two_resolutions.py`](test_two_resolutions.py) checks the endpoint algebra, rational bounds for the upper-tail inequalities, the small-change boundary and calibration, and the tangent bound at representative variances.
 
 ## Local Gaussian efficiency
 

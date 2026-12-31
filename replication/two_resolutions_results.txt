@@ -10,3 +10,15 @@ r=0.25 count=949 actual 4.745% plug-in 4.455% true scale control 5.285%
 r=0.50 count=652 actual 3.260% plug-in 2.944% true scale control 5.315%
 r=0.75 count=218 actual 1.090% plug-in 0.979% true scale control 5.240%
 r=0.90 count=26 actual 0.130% plug-in 0.142% true scale control 5.150%
+Same paths and null scale, |Z| < 0.0627067779, 5% central rule
+r=0.00 count=934 actual 4.670% plug-in 5.000%
+r=0.25 count=1009 actual 5.045% plug-in 5.157%
+r=0.50 count=1097 actual 5.485% plug-in 5.737%
+r=0.75 count=1495 actual 7.475% plug-in 7.437%
+r=0.90 count=2101 actual 10.505% plug-in 11.165%
+Large then small absolute changes | paired comparison
+r=0.00 1046 934 | 5.230 4.670 | -0.560 (paired SE 0.222) pp
+r=0.25 949 1009 | 4.745 5.045 | 0.300 (paired SE 0.221) pp
+r=0.50 652 1097 | 3.260 5.485 | 2.225 (paired SE 0.209) pp
+r=0.75 218 1495 | 1.090 7.475 | 6.385 (paired SE 0.202) pp
+r=0.90 26 2101 | 0.130 10.505 | 10.375 (paired SE 0.219) pp

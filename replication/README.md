@@ -1,6 +1,6 @@
 # Testing independence from one pair of paths
 
-**Elena Boguslavskaya · Paper II · Revision 15 · Replication package**
+**Elena Boguslavskaya · Paper II · Revision 16 · Replication package**
 
 Suppose two signed counters share a Poisson clock. On a fixed interval the clock may stay silent, however often we look. With a longer record we can ask how often the counters move together. The scripts in this directory let you reproduce both experiments and the comparison with dependent Gaussian observations. They generate their own data.
 
@@ -27,19 +27,21 @@ The full command checks the archived files against [results.sha256](results.sha2
 | List experiment names and output files | `python3 -B reproduce.py --list` |
 | Verify the finite-grid enclosures only, after checks | `python3 -B reproduce.py --only counter_bounds` |
 | Replay the counters and compare observed misses | `python3 -B reproduce.py --only experiments diagnostics` |
+| Compare large and small changes in Brownian correlations on the same paths | `python3 -B reproduce.py --only two_resolutions` |
 | Run all programs with up to four simultaneous workers | `python3 -B reproduce.py --jobs 4` |
 
 Use `--output PATH` to change the parent of the run directory. The default is one worker. Parallelism is across independent scripts and can require substantially more memory. After installation, reproduction requires no network access.
 
-## Verification of revision 15
+## Verification of revision 16
 
-The runner prints each completed comparison, then writes and verifies the complete `summary.log` at the end of the run. The checks verified the SHA-256 digests of all 20 archived outputs. The doctest and all 97 unit tests passed. The `--check` option leaves the archived results in place and skips the simulation runs.
+The runner prints each completed comparison, then writes and verifies the complete `summary.log` at the end of the run. The checks verified the SHA-256 digests of all 20 archived outputs. The doctest and all 99 unit tests passed. The `--check` option leaves the archived results in place and skips the simulation runs.
 
 ## Read the results
 
 - [Fixed interval](results.txt) reports 3,138 rejections in 5,000 shared-clock trials, including 86 in 1,847 trials with no jump. The 3,052 rejections among 3,153 trials with at least one jump answer a different, conditional question. [Diagnostics](diagnostics.txt) isolates the missed jumps. The weight-two comparison is exploratory.
 - [Longer records](moving_pairs_results.txt) compare fixed and moving Fourier locations. For the shared Cauchy example with β = 1, the positive moving location alone rejected in 6.12% of 5,000 trials at 512 increments. Its theoretical limiting power is 100%. The saved controls and paired comparisons show what changes when the second sign is included.
 - [Gaussian paths](efficiency_results.txt) compare methods using the same times within each design. With 86 adjacent levels we reweight 84 second differences. With 252 spaced levels we can form 251 returns, including those across gaps. [Adjacent-rank calibration](fixed_stride_results.txt) explains the effect of the variance correction.
+- [Brownian levels on two grids](two_resolutions_results.txt) compare two rejection regions for the same absolute standardised change in correlation. Panel (b) of Table S15 uses left endpoints throughout. At correlation 0.90 the small-change rule rejects 2,101 times in 20,000 trials and the large-change rule 26 times. Under independence their rates on these grids are 4.670% and 5.230%, respectively.
 
 The rank experiments use **99 permutations at 5%**. The public function defaults to **999**. Use the experiment scripts to reproduce the shared random streams. The Gaussian efficiency and two-resolution comparisons use analytic cutoffs. Rounding differences, library versions and random number implementations can affect results, including exact ties. Inspect the saved `.diff` files before interpreting a mismatch.
 
@@ -51,4 +53,4 @@ The two lines labelled `Table 5` in [one_point_results.txt](one_point_results.tx
 
 ## Citation
 
-Please cite Elena Boguslavskaya, *Testing independence from one pair of paths*, Paper II, revision 15. Identify the experiment by its script name and include the release or commit of the [replication package](https://github.com/colena/testing-path-independence) that you used.
+Please cite Elena Boguslavskaya, *Testing independence from one pair of paths*, Paper II, revision 16. Identify the experiment by its script name and include the release or commit of the [replication package](https://github.com/colena/testing-path-independence) that you used.

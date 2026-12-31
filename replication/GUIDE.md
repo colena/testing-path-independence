@@ -38,6 +38,18 @@ print(result.statistic, result.pvalue, result.pairs)
 | `levy_long_random` | Fixed step, one independent scale uniform on [1, 2], using both signs at that scale. The idealised pointwise guarantee assumes an atomless scale. |
 | `levy_moment` | Fixed step, growing duration, upper tail of the signed covariance of the two squared centred increment columns. Both centring operations use divisor m. Consistency assumes finite fourth moments. |
 
+## Counting the characteristic function values
+
+In Theorem 4.4 we count the distinct arguments required by a fixed list of comparisons, up to complex conjugacy. We count the two marginal functions separately. A marginal evaluation used in several comparisons contributes only once.
+
+| Mode | Joint | First marginal | Second marginal | Total |
+| --- | ---: | ---: | ---: | ---: |
+| `levy_long` | 6 | 3 | 3 | 12 |
+| `levy_long_eight` | 8 | 2 | 2 | 12 |
+| `levy_long_residue` | 8 | 2 | 3 | 13 |
+
+Twelve is the minimum for one fixed list that determines independence for all bivariate Lévy laws when we must obtain the marginal values too. The count describes the population comparisons. It does not measure running time or the number of observations. If the marginals are known before selection, or the locations vary with sample size, the question changes.
+
 ## Numerical resolution and direct inputs
 
 Prefer independently resolved increments in the original units, with no initial zero. For integrated paths pass the second differences at starts 0, 2, …, with a shared endpoint between successive triples. For Gaussian tests pass the selected second differences in time order. These modes rely on the observations having been resolved independently or from sufficiently precise inputs. Differencing the same rounded levels outside the function can reproduce the original false rejections.
@@ -114,3 +126,9 @@ print(single.pvalue)
 ```
 
 The restriction is on consistency for dependent laws. Calibration under independence follows from permutations of exchangeable increments for any location fixed before looking at the record. If the moment condition is unknown, the two moving locations in `levy_long_shrinking` cover the full class for this statistic.
+
+## Brownian correlations on two nested grids
+
+For the jointly Gaussian Brownian model of Section 6.5, [the experiment for Table S15](two_resolutions.py) compares two preselected rejection regions. Both use the absolute centred change between the two level correlations, standardised by the null scale. Keep the left endpoints for both covariance and variances on each grid. Use the terminal observations for centring as in the paper.
+
+The small-change rule rejects below the 52.5th standard normal percentile (about 0.06271). Its limiting rejection probability is 5% under independence and lies strictly between 5% and 100% for each fixed 0 < |r| < 1. Choose a rule in advance. Combining it with the large-change rule by rejecting for either event raises asymptotic size to 10%. The two-resolution calculation is separate from the local second-difference tests in `transport_test`.
