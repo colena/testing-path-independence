@@ -1,0 +1,59 @@
+Python 3.9.6, NumPy 2.0.2
+PCG64([20261215, row, m, k]), k=0 data, 1 orders and ties, 2 scale on [1,2], 3 scale on [m,m+1]
+5000 trials, B=99, alpha=0.05, step=1
+Row 32 jump, shared size 3=False, a=pi/6, F+=0.000000000000, F-=0.000000000000
+  order: plus minus block
+  m=32 counts 273 243 246
+    % (SE pp) 5.46 (0.32) 4.86 (0.30) 4.92 (0.31)
+    block minus plus -0.54 pp (SE 0.34) discordant 130 vs 157
+    block minus minus +0.06 pp (SE 0.32) discordant 126 vs 123
+  m=128 counts 243 245 226
+    % (SE pp) 4.86 (0.30) 4.90 (0.31) 4.52 (0.29)
+    block minus plus -0.34 pp (SE 0.32) discordant 116 vs 133
+    block minus minus -0.38 pp (SE 0.32) discordant 122 vs 141
+  m=512 counts 259 249 250
+    % (SE pp) 5.18 (0.31) 4.98 (0.31) 5.00 (0.31)
+    block minus plus -0.18 pp (SE 0.32) discordant 121 vs 130
+    block minus minus +0.02 pp (SE 0.33) discordant 134 vs 133
+Row 33 jump, shared size 3=True, a=pi/6, F+=0.000000000000, F-=0.318861716437
+  order: plus minus block
+  m=32 counts 677 4574 4365
+    % (SE pp) 13.54 (0.48) 91.48 (0.39) 87.30 (0.47)
+    block minus plus +73.76 pp (SE 0.63) discordant 3702 vs 14
+    block minus minus -4.18 pp (SE 0.36) discordant 62 vs 271
+  m=128 counts 669 5000 5000
+    % (SE pp) 13.38 (0.48) 100.00 (0.00) 100.00 (0.00)
+    block minus plus +86.62 pp (SE 0.48) discordant 4331 vs 0
+    block minus minus +0.00 pp (SE 0.00) discordant 0 vs 0
+  m=512 counts 675 5000 5000
+    % (SE pp) 13.50 (0.48) 100.00 (0.00) 100.00 (0.00)
+    block minus plus +86.50 pp (SE 0.48) discordant 4325 vs 0
+    block minus minus +0.00 pp (SE 0.00) discordant 0 vs 0
+Row 34 brownian, r=0.0, a=1, F+=0.000000000000, F-=0.000000000000
+  order: one unif[1,2] m unif[m,m+1]
+  m=32 counts 235 241 256 248
+    % (SE pp) 4.70 (0.30) 4.82 (0.30) 5.12 (0.31) 4.96 (0.31)
+    one minus m -0.42 pp (SE 0.44) discordant 227 vs 248
+    unif[1,2] minus unif[m,m+1] -0.14 pp (SE 0.42) discordant 220 vs 227
+  m=128 counts 243 262 258 268
+    % (SE pp) 4.86 (0.30) 5.24 (0.32) 5.16 (0.31) 5.36 (0.32)
+    one minus m -0.30 pp (SE 0.44) discordant 233 vs 248
+    unif[1,2] minus unif[m,m+1] -0.12 pp (SE 0.45) discordant 248 vs 254
+  m=512 counts 221 240 255 268
+    % (SE pp) 4.42 (0.29) 4.80 (0.30) 5.10 (0.31) 5.36 (0.32)
+    one minus m -0.68 pp (SE 0.42) discordant 206 vs 240
+    unif[1,2] minus unif[m,m+1] -0.56 pp (SE 0.44) discordant 227 vs 255
+Row 35 brownian, r=0.6, a=1, F+=-0.165982923177, F-=0.302440604864
+  order: one unif[1,2] m unif[m,m+1]
+  m=32 counts 4520 2778 259 263
+    % (SE pp) 90.40 (0.42) 55.56 (0.70) 5.18 (0.31) 5.26 (0.32)
+    one minus m +85.22 pp (SE 0.53) discordant 4292 vs 31
+    unif[1,2] minus unif[m,m+1] +50.30 pp (SE 0.77) discordant 2627 vs 112
+  m=128 counts 5000 4736 259 270
+    % (SE pp) 100.00 (0.00) 94.72 (0.32) 5.18 (0.31) 5.40 (0.32)
+    one minus m +94.82 pp (SE 0.31) discordant 4741 vs 0
+    unif[1,2] minus unif[m,m+1] +89.32 pp (SE 0.45) discordant 4481 vs 15
+  m=512 counts 5000 5000 259 252
+    % (SE pp) 100.00 (0.00) 100.00 (0.00) 5.18 (0.31) 5.04 (0.31)
+    one minus m +94.82 pp (SE 0.31) discordant 4741 vs 0
+    unif[1,2] minus unif[m,m+1] +94.96 pp (SE 0.31) discordant 4748 vs 0

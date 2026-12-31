@@ -1,0 +1,34 @@
+Python 3.9.6, NumPy 2.0.2
+Exact rate certificate, uniform signed margins on +/-1, +/-2, +/-3
+At (2pi/3, pi/2) real parts: 24 positive, 12 zero, 0 negative. Zero rows: [-3, 3].
+Row budget = diagonal matching = 1/3 per unit time.
+PCG64([20261215, row, m, k]), k=0 data, 1 orders and ties
+5000 trials, B=99, alpha=0.05, step=1/3, order: plus block
+Row 60, H=2, shared=False, a=2pi/3, kappa sum=2/3, F+=0.000000000000, F-=0.000000000000
+  m=128 counts 218 244
+    % (SE pp) 4.36 (0.29) 4.88 (0.30)
+    block minus plus +0.52 pp (SE 0.28) discordant 114 vs 88
+  m=512 counts 253 227
+    % (SE pp) 5.06 (0.31) 4.54 (0.29)
+    block minus plus -0.52 pp (SE 0.29) discordant 92 vs 118
+Row 61, H=2, shared=True, a=2pi/3, kappa sum=2/3, F+=0.066718767336, F-=0.145537677861
+  m=128 counts 1819 3948
+    % (SE pp) 36.38 (0.68) 78.96 (0.58)
+    block minus plus +42.58 pp (SE 0.71) discordant 2145 vs 16
+  m=512 counts 4378 4999
+    % (SE pp) 87.56 (0.47) 99.98 (0.02)
+    block minus plus +12.42 pp (SE 0.47) discordant 621 vs 0
+Row 62, H=3, shared=False, a=2pi/4, kappa sum=1/2, F+=0.000000000000, F-=0.000000000000
+  m=128 counts 256 230
+    % (SE pp) 5.12 (0.31) 4.60 (0.30)
+    block minus plus -0.52 pp (SE 0.28) discordant 87 vs 113
+  m=512 counts 227 228
+    % (SE pp) 4.54 (0.29) 4.56 (0.30)
+    block minus plus +0.02 pp (SE 0.29) discordant 108 vs 107
+Row 63, H=3, shared=True, a=2pi/4, kappa sum=1/2, F+=0.000000000000, F-=0.102304828525
+  m=128 counts 436 2495
+    % (SE pp) 8.72 (0.40) 49.90 (0.71)
+    block minus plus +41.18 pp (SE 0.72) discordant 2109 vs 50
+  m=512 counts 429 4906
+    % (SE pp) 8.58 (0.40) 98.12 (0.19)
+    block minus plus +89.54 pp (SE 0.43) discordant 4477 vs 0

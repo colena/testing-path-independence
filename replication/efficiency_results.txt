@@ -1,0 +1,18 @@
+NumPy 2.0.2 20000 trials, n=65536 m=84, nominal 5%, r=h/sqrt(m)
+Spaced, PCG64 728012, analytic cutoff and all returns
+h 0 counts 1094 1015 percent 5.47 5.075 last minus first (pp), paired SE -0.395 0.199 limits % 5.000 5.000
+h 1 counts 3335 7523 percent 16.675 37.615 last minus first (pp), paired SE 20.94 0.357 limits % 17.008 40.997
+h 2 counts 9807 17620 percent 49.035 88.1 last minus first (pp), paired SE 39.065 0.362 limits % 51.601 93.373
+Adjacent, PCG64 [728014,round(100H)], corrected, regularised, trace-adjusted
+H 0.50 mean trace factor 0.607105
+h 0 counts 1091 13 969 percent 5.455 0.065 4.845 last minus first (pp), paired SE -0.61 0.108 limits % 5.000 5.000 5.000
+h 1 counts 2685 108 2787 percent 13.425 0.54 13.935 last minus first (pp), paired SE 0.51 0.149 limits % 12.917 17.008 17.008
+h 2 counts 7465 1126 8203 percent 37.325 5.63 41.015 last minus first (pp), paired SE 3.69 0.202 limits % 37.201 51.601 51.601
+H 0.75 mean trace factor 0.620467
+h 0 counts 1053 27 992 percent 5.265 0.135 4.96 last minus first (pp), paired SE -0.305 0.105 limits % 5.000 5.000 5.000
+h 1 counts 2743 203 3010 percent 13.715 1.015 15.05 last minus first (pp), paired SE 1.335 0.148 limits % 14.191 17.008 17.008
+h 2 counts 8396 1619 9326 percent 41.98 8.095 46.63 last minus first (pp), paired SE 4.65 0.199 limits % 41.930 51.601 51.601
+H 0.95 mean trace factor 0.632692
+h 0 counts 965 29 996 percent 4.825 0.145 4.98 last minus first (pp), paired SE 0.155 0.096 limits % 5.000 5.000 5.000
+h 1 counts 3000 278 3237 percent 15.0 1.39 16.185 last minus first (pp), paired SE 1.185 0.145 limits % 15.279 17.008 17.008
+h 2 counts 9194 2147 9959 percent 45.97 10.735 49.795 last minus first (pp), paired SE 3.825 0.184 limits % 45.801 51.601 51.601

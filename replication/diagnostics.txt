@@ -1,0 +1,43 @@
+NumPy 2.0.2 B 99 trials per setting 5000
+Shared counters, m=128. Trials, rejections at weights 1 and 2, gains, losses
+one 1809 1807 1807 0 0
+three or more 422 422 422 0 0
+two equal products 461 461 461 0 0
+two opposite products 453 359 453 94 0
+two same cell 8 3 3 0 0
+zero 1847 86 86 0 0
+total 5000 3138 3232 94 0 gain pp 1.88 paired SE 0.19209502882693244
+Parity test and both weights, counts 3234 3138 3232
+Enhanced, discordances with first parity rule 3234 0
+parity minus c= 1 pp, paired SE 1.92 0.19408826355761483 discordant counts 96 0
+parity minus c= 2 pp, paired SE 0.04 0.02828144211304648 discordant counts 2 0
+single miss probability and expected count 0.0002064682814054699 0.37977717991536186
+opposite-product miss lower bound and expected count 0.19397591850006515 88.50281804015815
+opposite including ties and expected count 0.19503008063509172 88.98378660750663
+finite-grid bound, continuous bound 0.6501730701076418 0.6505145308871298
+Gaussian shifts h / ranks / cutoff 0.0 0.050000000000000135 0.050000000000000044
+Gaussian shifts h / ranks / cutoff 1.0 0.16590586740418634 0.17007504575308774
+Gaussian shifts h / ranks / cutoff 2.0 0.5021970066176483 0.516005273976175
+Gaussian shifts h / ranks / cutoff 3.0 0.8382314401455856 0.8508387683270562
+shared_3 observed eigenvalues [0.25903984 0.39582328] perm [0.22280519 0.21749817] rank power 0.1308420725944789
+shared_1 observed eigenvalues [0.22576115 0.20514513] perm [0.19986003 0.1469287 ] rank power 0.08725661336020188
+Adjacent Brownian cutoff size 0.10953118385237529
+n m stride H | h=0 then h=2, each: spaced rank, cutoff, adjacent rank, cutoff
+4096 27 3 0.5 232 313 458 559 2142 2402 2299 2533
+   rank contrast spaced minus adjacent pp/SE -4.52 0.482
+   rank contrast spaced minus adjacent pp/SE -3.14 0.862
+4096 27 3 0.75 245 314 403 455 2295 2548 2491 2701
+   rank contrast spaced minus adjacent pp/SE -3.16 0.48
+   rank contrast spaced minus adjacent pp/SE -3.92 0.887
+4096 27 3 0.95 261 302 328 376 2462 2722 2491 2692
+   rank contrast spaced minus adjacent pp/SE -1.34 0.453
+   rank contrast spaced minus adjacent pp/SE -0.58 0.88
+65536 84 4 0.5 278 299 529 572 2306 2452 2428 2556
+   rank contrast spaced minus adjacent pp/SE -5.02 0.52
+   rank contrast spaced minus adjacent pp/SE -2.44 0.896
+65536 84 4 0.75 233 251 380 416 2452 2570 2483 2580
+   rank contrast spaced minus adjacent pp/SE -2.94 0.479
+   rank contrast spaced minus adjacent pp/SE -0.62 0.906
+65536 84 4 0.95 246 260 331 342 2521 2630 2544 2667
+   rank contrast spaced minus adjacent pp/SE -1.7 0.456
+   rank contrast spaced minus adjacent pp/SE -0.46 0.902

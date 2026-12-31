@@ -1,0 +1,21 @@
+NumPy 2.0.2 trials 5000 B 99 alpha .05 rate 2.0 Cauchy scale 0.2
+PCG64 [20261215, 90+shared, m, k], k=0 observations, k=1 ranks. Batch size 12.
+Shared | m | exponent | F | sqrt(m) F/V | count | percent | SE in pp
+0 128 0.125 0.0 0.0 230 4.6 0.296
+0 128 0.25 0.0 0.0 264 5.28 0.316
+gain from exponent 1/8 (pp, paired SE) -0.68 0.353 discordant counts 139 173
+1 128 0.125 0.01933467932530409 0.3978482562917722 465 9.3 0.411
+1 128 0.25 0.002873013800816579 0.1274579336448875 359 7.18 0.365
+gain from exponent 1/8 (pp, paired SE) 2.12 0.443 discordant counts 299 193
+0 512 0.125 0.0 0.0 262 5.24 0.315
+0 512 0.25 0.0 0.0 276 5.52 0.323
+gain from exponent 1/8 (pp, paired SE) -0.28 0.396 discordant counts 189 203
+1 512 0.125 0.011875750528736875 0.5981027218719059 652 13.04 0.476
+1 512 0.25 0.0008164797657563601 0.11681868714804002 359 7.18 0.365
+gain from exponent 1/8 (pp, paired SE) 5.86 0.508 discordant counts 478 185
+0 2048 0.125 0.0 0.0 281 5.62 0.326
+0 2048 0.25 0.0 0.0 263 5.26 0.316
+gain from exponent 1/8 (pp, paired SE) 0.36 0.388 discordant counts 197 179
+1 2048 0.125 0.006924239615596231 0.8680089083949363 1011 20.22 0.568
+1 2048 0.25 0.00021933698241979194 0.10088484755787068 328 6.56 0.35
+gain from exponent 1/8 (pp, paired SE) 13.66 0.591 discordant counts 824 141

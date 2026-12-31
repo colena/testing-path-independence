@@ -1,0 +1,156 @@
+Python 3.9.6, NumPy 2.0.2
+PCG64([20261215, row, m, k]), k=0 data, 1 permutations and tie breaker
+5000 trials, B=99, alpha=0.05, unit increments
+Common or independent standard Cauchy drivers plus independent
+symmetric stable noises with characteristic function exp(-|t|^beta).
+Moving scale a=m^(-1/8). Fixed scales 1 alone or 1, sqrt(2), sqrt(3).
+Columns: moving_plus moving_two fixed_six fixed_two moving_minus
+The + variance ratio compares E|AD|^2 with independent margins.
+Zero population F+ does not fix the power of the one-location rank test.
+Under sharing, the + ratio diverges for beta=1 and tends to 2 for beta=1/2.
+Limiting moving_plus rejection % at beta=1/2, independent and shared: 5.000000 21.765950
+Moving plus, shared. Limiting rank rejection % is 5 for beta < 1/2,
+21.76595 for beta = 1/2 and 100 for beta > 1/2. Independent controls have 5%.
+Population variance ratios, beta=1/4, 1/2, 1
+m 512 ratios 1.0209573184757172 1.0397592262599147 1.1086035097076439
+m 16777216 ratios 1.0548770071705353 1.220747914226789 2.3498046661601943
+m 281474976710656 ratios 1.0531918641414018 1.6018555343206438 16.262958833336356
+m 1208925819614629174706176 ratios 1.021454843861597 1.8821740624928456 256.25081356342696
+Row 80, beta=1, shared=False
+  Fixed F-: 0.000000000000 0.000000000000 0.000000000000
+  m=32 a=0.648419777326 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 255 237 263 243 256
+    % (SE pp) 5.10 (0.31) 4.74 (0.30) 5.26 (0.32) 4.86 (0.30) 5.12 (0.31)
+    moving_two minus moving_plus -0.36 pp (SE 0.34) discordant 138 vs 156
+    moving_two minus fixed_six -0.52 pp (SE 0.44) discordant 227 vs 253
+    moving_two minus fixed_two -0.12 pp (SE 0.42) discordant 222 vs 228
+    moving_two minus moving_minus -0.38 pp (SE 0.31) discordant 114 vs 133
+  m=128 a=0.545253866333 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 256 287 233 233 271
+    % (SE pp) 5.12 (0.31) 5.74 (0.33) 4.66 (0.30) 4.66 (0.30) 5.42 (0.32)
+    moving_two minus moving_plus +0.62 pp (SE 0.34) discordant 158 vs 127
+    moving_two minus fixed_six +1.08 pp (SE 0.45) discordant 276 vs 222
+    moving_two minus fixed_two +1.08 pp (SE 0.45) discordant 280 vs 226
+    moving_two minus moving_minus +0.32 pp (SE 0.34) discordant 150 vs 134
+  m=512 a=0.458502021602 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 244 263 228 212 248
+    % (SE pp) 4.88 (0.30) 5.26 (0.32) 4.56 (0.30) 4.24 (0.28) 4.96 (0.31)
+    moving_two minus moving_plus +0.38 pp (SE 0.32) discordant 137 vs 118
+    moving_two minus fixed_six +0.70 pp (SE 0.43) discordant 248 vs 213
+    moving_two minus fixed_two +1.02 pp (SE 0.42) discordant 250 vs 199
+    moving_two minus moving_minus +0.30 pp (SE 0.33) discordant 144 vs 129
+Row 81, beta=1, shared=True
+  Fixed F-: 0.117019644348 0.055612257285 0.030321353555
+  m=32 a=0.648419777326 F+=0.000000000000 F-=0.198649937121 + variance ratio=1.03468763
+    counts 274 1207 463 494 1544
+    % (SE pp) 5.48 (0.32) 24.14 (0.61) 9.26 (0.41) 9.88 (0.42) 30.88 (0.65)
+    moving_two minus moving_plus +18.66 pp (SE 0.60) discordant 1003 vs 70
+    moving_two minus fixed_six +14.88 pp (SE 0.70) discordant 1039 vs 295
+    moving_two minus fixed_two +14.26 pp (SE 0.70) discordant 1017 vs 304
+    moving_two minus moving_minus -6.74 pp (SE 0.53) discordant 194 vs 531
+  m=128 a=0.545253866333 F+=0.000000000000 F-=0.223119029792 + variance ratio=1.06403902
+    counts 284 4476 1113 1421 4747
+    % (SE pp) 5.68 (0.33) 89.52 (0.43) 22.26 (0.59) 28.42 (0.64) 94.94 (0.31)
+    moving_two minus moving_plus +83.84 pp (SE 0.52) discordant 4192 vs 0
+    moving_two minus fixed_six +67.26 pp (SE 0.71) discordant 3434 vs 71
+    moving_two minus fixed_two +61.10 pp (SE 0.73) discordant 3127 vs 72
+    moving_two minus moving_minus -5.42 pp (SE 0.35) discordant 22 vs 293
+  m=512 a=0.458502021602 F+=0.000000000000 F-=0.239942874089 + variance ratio=1.10860351
+    counts 306 5000 3735 4348 5000
+    % (SE pp) 6.12 (0.34) 100.00 (0.00) 74.70 (0.61) 86.96 (0.48) 100.00 (0.00)
+    moving_two minus moving_plus +93.88 pp (SE 0.34) discordant 4694 vs 0
+    moving_two minus fixed_six +25.30 pp (SE 0.61) discordant 1265 vs 0
+    moving_two minus fixed_two +13.04 pp (SE 0.48) discordant 652 vs 0
+    moving_two minus moving_minus +0.00 pp (SE 0.00) discordant 0 vs 0
+Row 82, beta=0.5, shared=False
+  Fixed F-: 0.000000000000 0.000000000000 0.000000000000
+  m=32 a=0.648419777326 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 263 258 238 239 245
+    % (SE pp) 5.26 (0.32) 5.16 (0.31) 4.76 (0.30) 4.78 (0.30) 4.90 (0.31)
+    moving_two minus moving_plus -0.10 pp (SE 0.33) discordant 130 vs 135
+    moving_two minus fixed_six +0.40 pp (SE 0.43) discordant 243 vs 223
+    moving_two minus fixed_two +0.38 pp (SE 0.43) discordant 244 vs 225
+    moving_two minus moving_minus +0.26 pp (SE 0.33) discordant 143 vs 130
+  m=128 a=0.545253866333 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 270 263 255 244 263
+    % (SE pp) 5.40 (0.32) 5.26 (0.32) 5.10 (0.31) 4.88 (0.30) 5.26 (0.32)
+    moving_two minus moving_plus -0.14 pp (SE 0.33) discordant 135 vs 142
+    moving_two minus fixed_six +0.16 pp (SE 0.44) discordant 250 vs 242
+    moving_two minus fixed_two +0.38 pp (SE 0.44) discordant 250 vs 231
+    moving_two minus moving_minus +0.00 pp (SE 0.33) discordant 139 vs 139
+  m=512 a=0.458502021602 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 251 261 274 301 295
+    % (SE pp) 5.02 (0.31) 5.22 (0.31) 5.48 (0.32) 6.02 (0.34) 5.90 (0.33)
+    moving_two minus moving_plus +0.20 pp (SE 0.33) discordant 140 vs 130
+    moving_two minus fixed_six -0.26 pp (SE 0.45) discordant 246 vs 259
+    moving_two minus fixed_two -0.80 pp (SE 0.46) discordant 241 vs 281
+    moving_two minus moving_minus -0.68 pp (SE 0.35) discordant 134 vs 168
+Row 83, beta=0.5, shared=True
+  Fixed F-: 0.117019644348 0.087218505416 0.069672506930
+  m=32 a=0.648419777326 F+=0.000000000000 F-=0.145168246206 + variance ratio=1.01774405
+    counts 267 720 537 515 892
+    % (SE pp) 5.34 (0.32) 14.40 (0.50) 10.74 (0.44) 10.30 (0.43) 17.84 (0.54)
+    moving_two minus moving_plus +9.06 pp (SE 0.49) discordant 549 vs 96
+    moving_two minus fixed_six +3.66 pp (SE 0.64) discordant 607 vs 424
+    moving_two minus fixed_two +4.10 pp (SE 0.63) discordant 603 vs 398
+    moving_two minus moving_minus -3.44 pp (SE 0.46) discordant 187 vs 359
+  m=128 a=0.545253866333 F+=0.000000000000 F-=0.151621454200 + variance ratio=1.02730006
+    counts 264 2562 1575 1430 3098
+    % (SE pp) 5.28 (0.32) 51.24 (0.71) 31.50 (0.66) 28.60 (0.64) 61.96 (0.69)
+    moving_two minus moving_plus +45.96 pp (SE 0.72) discordant 2318 vs 20
+    moving_two minus fixed_six +19.74 pp (SE 0.92) discordant 1640 vs 653
+    moving_two minus fixed_two +22.64 pp (SE 0.90) discordant 1696 vs 564
+    moving_two minus moving_minus -10.72 pp (SE 0.55) discordant 145 vs 681
+  m=512 a=0.458502021602 F+=0.000000000000 F-=0.154957264601 + variance ratio=1.03975923
+    counts 262 4976 4582 4287 4994
+    % (SE pp) 5.24 (0.32) 99.52 (0.10) 91.64 (0.39) 85.74 (0.49) 99.88 (0.05)
+    moving_two minus moving_plus +94.28 pp (SE 0.33) discordant 4714 vs 0
+    moving_two minus fixed_six +7.88 pp (SE 0.40) discordant 414 vs 20
+    moving_two minus fixed_two +13.78 pp (SE 0.50) discordant 704 vs 15
+    moving_two minus moving_minus -0.36 pp (SE 0.09) discordant 2 vs 20
+Row 84, beta=0.25, shared=False
+  Fixed F-: 0.000000000000 0.000000000000 0.000000000000
+  m=32 a=0.648419777326 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 268 263 259 251 254
+    % (SE pp) 5.36 (0.32) 5.26 (0.32) 5.18 (0.31) 5.02 (0.31) 5.08 (0.31)
+    moving_two minus moving_plus -0.10 pp (SE 0.33) discordant 133 vs 138
+    moving_two minus fixed_six +0.08 pp (SE 0.44) discordant 245 vs 241
+    moving_two minus fixed_two +0.24 pp (SE 0.44) discordant 249 vs 237
+    moving_two minus moving_minus +0.18 pp (SE 0.33) discordant 142 vs 133
+  m=128 a=0.545253866333 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 247 246 236 252 247
+    % (SE pp) 4.94 (0.31) 4.92 (0.31) 4.72 (0.30) 5.04 (0.31) 4.94 (0.31)
+    moving_two minus moving_plus -0.02 pp (SE 0.33) discordant 133 vs 134
+    moving_two minus fixed_six +0.20 pp (SE 0.43) discordant 236 vs 226
+    moving_two minus fixed_two -0.12 pp (SE 0.44) discordant 237 vs 243
+    moving_two minus moving_minus -0.02 pp (SE 0.33) discordant 132 vs 133
+  m=512 a=0.458502021602 F+=0.000000000000 F-=0.000000000000 + variance ratio=1.00000000
+    counts 255 258 245 252 267
+    % (SE pp) 5.10 (0.31) 5.16 (0.31) 4.90 (0.31) 5.04 (0.31) 5.34 (0.32)
+    moving_two minus moving_plus +0.06 pp (SE 0.33) discordant 137 vs 134
+    moving_two minus fixed_six +0.26 pp (SE 0.44) discordant 246 vs 233
+    moving_two minus fixed_two +0.12 pp (SE 0.43) discordant 237 vs 231
+    moving_two minus moving_minus -0.18 pp (SE 0.34) discordant 138 vs 147
+Row 85, beta=0.25, shared=True
+  Fixed F-: 0.117019644348 0.106252176377 0.097665506002
+  m=32 a=0.648419777326 F+=0.000000000000 F-=0.120744246743 + variance ratio=1.01204037
+    counts 242 516 695 509 676
+    % (SE pp) 4.84 (0.30) 10.32 (0.43) 13.90 (0.49) 10.18 (0.43) 13.52 (0.48)
+    moving_two minus moving_plus +5.48 pp (SE 0.43) discordant 372 vs 98
+    moving_two minus fixed_six -3.58 pp (SE 0.64) discordant 421 vs 600
+    moving_two minus fixed_two +0.14 pp (SE 0.60) discordant 446 vs 439
+    moving_two minus moving_minus -3.20 pp (SE 0.42) discordant 148 vs 308
+  m=128 a=0.545253866333 F+=0.000000000000 F-=0.119055983193 + variance ratio=1.01624707
+    counts 238 1619 2151 1395 2106
+    % (SE pp) 4.76 (0.30) 32.38 (0.66) 43.02 (0.70) 27.90 (0.63) 42.12 (0.70)
+    moving_two minus moving_plus +27.62 pp (SE 0.67) discordant 1434 vs 53
+    moving_two minus fixed_six -10.64 pp (SE 0.90) discordant 784 vs 1316
+    moving_two minus fixed_two +4.48 pp (SE 0.87) discordant 1065 vs 841
+    moving_two minus moving_minus -9.74 pp (SE 0.56) discordant 175 vs 662
+  m=512 a=0.458502021602 F+=0.000000000000 F-=0.115775090659 + variance ratio=1.02095732
+    counts 233 4475 4875 4302 4707
+    % (SE pp) 4.66 (0.30) 89.50 (0.43) 97.50 (0.22) 86.04 (0.49) 94.14 (0.33)
+    moving_two minus moving_plus +84.84 pp (SE 0.51) discordant 4246 vs 4
+    moving_two minus fixed_six -8.00 pp (SE 0.48) discordant 99 vs 499
+    moving_two minus fixed_two +3.46 pp (SE 0.63) discordant 588 vs 415
+    moving_two minus moving_minus -4.64 pp (SE 0.34) discordant 35 vs 267

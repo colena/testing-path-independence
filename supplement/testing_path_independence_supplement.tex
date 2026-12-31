@@ -1,0 +1,3103 @@
+% Testing independence from one pair of paths
+% With article-labels.tex beside this file, run pdfLaTeX three times.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{enumitem,needspace}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage{xr}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\hypersetup{pdftitle={Supplement to Testing independence from one pair of paths},
+  pdfauthor={Elena Boguslavskaya},
+  pdfsubject={Fixed-horizon power and finite Fourier designs},
+  pdfkeywords={Independence of processes, characteristic functions, codifference,
+    L\'evy processes, stochastic transport calculus, Appell Integral Transform,
+    permutation tests, fractional Brownian motion}}
+\setlength{\emergencystretch}{1.7em}
+\setlist[enumerate]{label=\textup{(\roman*)},topsep=4pt,itemsep=3pt,leftmargin=2.1em}
+\setlist[itemize]{topsep=4pt,itemsep=3pt,leftmargin=2.1em}
+\setlength{\bibsep}{1pt plus .5pt minus .3pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\bibfont}{\small}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{A}
+\newcommand{\dhat}{\widehat d}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}{O_{\PP}}
+\newcommand{\spb}{o_{\PP}}
+\newcommand{\pr}{\xrightarrow{\PP}}
+\newcommand{\law}{\xrightarrow{\mathrm{law}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+% The GitHub repository houses the supplement, experiment files and reference guide.
+\newcommand{\repoURL}{https://github.com/colena/testing-path-independence}
+\newcommand{\ghfile}[2]{\href{\repoURL/blob/main/#1}{#2}}
+\newcommand{\repfile}[2]{\ghfile{replication/#1}{#2}}
+
+\input{article-labels.tex}
+\begin{document}
+\appendix
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+\begin{center}
+{\Large\bfseries Supplement to\par}\vspace{4pt}
+{\Large\bfseries Testing independence from one pair of paths\par}
+\medskip
+{\large Elena Boguslavskaya\par}
+\end{center}
+\noindent
+We use the paper's notation. Lettered sections and tables prefixed by S
+belong to this supplement. Plain numerical references point to the paper.
+For both bibliographies, code and data see
+\url{https://github.com/colena/testing-path-independence}.
+
+\medskip
+\noindent\textbf{Guide to the supplement}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Question in the paper & Supplement & Page\\
+\midrule
+Power on a fixed interval & \ref{app:grid}. Continuous paths and finite grids & \pageref{app:grid}\\
+Can five locations suffice? & \ref{app:support}. The jump vectors & \pageref{app:support}\\
+Which designs separate? & \ref{app:class}. Marginals, Cartesian grids and signs & \pageref{app:class}\\
+Power with fixed or moving locations & \ref{app:clt}. Permutation limits and lower bounds & \pageref{app:clt}\\
+What can we learn near one time? & \ref{app:gauss}. Gaussian proofs & \pageref{app:gauss}\\
+\midrule
+Missed jumps and rounding & \ref{app:exp}. Counters and numerical precision & \pageref{app:exp}\\
+Comparing Fourier designs & \ref{app:freqsim}. Fixed-step experiments & \pageref{app:freqsim}\\
+Comparing observation times & \ref{app:gausssim}. Gaussian experiments & \pageref{app:gausssim}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In Section~\ref{app:rounding} we give a conservative test for
+rounded levels. In Section~\ref{app:cert} we verify the numerical
+example with six jump vectors.
+
+\section{The two coefficients and the observation grid}\label{app:grid}
+
+\subsection{The Appell Integral Transform}\label{app:laplace}
+We use the same stochastic transport \citep[Definition~2.1]{Foundations} in \textup{(\ref*{eq:appell})} and
+\textup{(\ref*{eq:fourier})}. Why does it subtract a variance in one case
+and divide by a characteristic function in the other?
+Writing \(\mu=\mu_U\), we have \(\E e^{t(x+U)}=e^{tx}M_\mu(t)\)
+where \(M_\mu(t)=\E e^{tU}\). Thus we divide by \(M_\mu(t)\) to
+recover \(e^{tx}\) whenever this mean is finite. For a superposition
+\(p(x)=\int_\R e^{tx}\rho(\dd t)\), with \(\rho\) a finite signed
+measure, we do this for each \(t\) and take
+\[
+                    f(y)=\int_{\R}\frac{e^{ty}}{M_\mu(t)}\,\rho(\dd t).
+\]
+Suppose \(M_\mu(t)<\infty\) for \(|\rho|\)-almost every \(t\) and both integrals converge absolutely at every real argument. At \(y=x+U\) the expected integral of the absolute value is \(\int e^{tx}|\rho|(\dd t)<\infty\). By Fubini's theorem \(\E f(x+U)=p(x)\). Whenever averaging is invertible on a space containing \(f\), we have \(f=\A_\mu p\).
+
+We introduced this bilateral Laplace construction in
+\citep[Definition~2.1]{Atrans}. We use the name \emph{Appell Integral
+Transform} of \citep[Section~7.1]{BS}. It realises stochastic transport
+for translations on this class of symbols \citep[Section~3.5]{Foundations}.
+For a single Fourier mode we take \(t=\ii u\) in the exponential
+identity, so division is possible whenever \(\phi_U(u)\ne0\).
+For a square we need only two moments. In Section~\ref*{sec:degree}
+we differentiate at real frequencies, so no exponential moments
+or analytic continuation are required.
+
+Why specify the family of laws? Take \(U\) Poisson of mean \(b\).
+For the reading \(Y=x+U\) we have \(\E(Y-b)^2=x^2+b\),
+so we subtract \(b\). If instead \(Y\) is Poisson of mean \(b+x\)
+with \(x\ge-b\), then \(\E(Y-b)^2=x^2+b+x\) and we subtract \(Y\)
+\citep[Section~2.3]{Foundations}. The laws at zero agree. Requiring
+the same mean \(x^2\) for every \(x\) explains the different corrections.
+
+\subsection{The covariance of two independent Brownian paths}\label{app:yule}
+How large a time covariance can we expect under independence? In Section~\ref*{sec:levels} we used
+\(A=\int_0^1(X_t-\bar X)(Y_t-\bar Y)\dd t\) and
+\(\bar X=\int_0^1 X_t\dd t\), with the same convention for \(Y\).
+Independence gives \(\E A=0\), so we measure its size by \(\E A^2\). We write
+\[
+ X_t-\int_0^1 X_s\dd s
+   =\int_0^1\{\mathbf 1_{\{u\le t\}}-(1-u)\}\dd X_u
+\]
+and similarly for \(Y\). By the isometry we obtain
+\[
+ \E A^2=\int_0^1\!\!\int_0^1(u\wedge v-uv)^2\dd u\dd v=\frac1{90}.
+\]
+
+\subsection{A test based on the complete paths}
+With any fixed weight \(w>0\) in Remark~\ref*{rem:weight} we replace
+\(J\) by \(wJ\) in \textup{(\ref*{eq:Tjump})}. The numerator stays positive on
+exactly the same event, so we get the same limiting power.
+
+Can we attain \textup{(\ref*{eq:power})} with a single rule if we observe the
+complete paths? We reject when \(J>0\) or \([X,Y]_1\ne0\), and with
+probability \(\alpha\) otherwise. We need to recover both quantities
+by the same measurable functions of the paths under every law.
+We take the sums of products and of squared products of uncentred
+increments along dyadic partitions and pass to the limit. We set both
+quantities to zero if either finite limit fails to exist.
+
+To prove almost sure convergence we first take the sum \(M\) of a
+scalar Brownian part and a compensated small-jump martingale. Writing
+\(v=\E M_1^2\) and \(d=2^{-k}\), we use It\^o's formula on each
+interval and the isometry to get
+\[
+ \E\left(\sum_i(\Delta_i M)^2-[M]_1\right)^2
+ =4v\sum_i\int_{(i-1)d}^{id}v(s-(i-1)d)\dd s
+ =2v^2d ,
+\]
+where \(\Delta_i M\) denotes the increment over the \(i\)th interval. The assertion for \(M\) follows from the Borel--Cantelli lemma. For a linear drift the sum of squared increments tends to zero and we can use the Cauchy--Schwarz inequality for the mixed sum. The remaining finitely many jumps eventually fall in different intervals. By independence and absence of fixed discontinuities, \(M\) is almost surely continuous at their times. Their mixed sums with \(M\) therefore tend to zero.
+
+Applying this argument to \(X,Y,X+Y\) and polarising, we obtain \([X,Y]_1\) almost surely. The sums of squared increments are now almost surely bounded along these partitions. We can repeat the truncation in the proof of Theorem~\ref*{th:levy} with a countable sequence of \(\eps\)'s decreasing to zero and obtain \(J\) almost surely as well. This justifies our rule.
+
+\subsection{The two counters on a finite grid}\label{app:bounds}
+How much power do we lose when two rings fall between readings?
+If just one coordinate cancels, we see a move on an axis. For an
+upper bound we shall reproduce such moves with independent processes.
+For a lower bound we shall test whether the two columns have matching
+parities.
+
+We therefore need four probabilities for one interval. We write \(A\)
+for the probability of a zero pair, \(R\) for that of a zero first
+coordinate, \(C\) for that of exactly one zero coordinate and \(E\)
+for that of two even coordinates. To calculate \(A\) and \(R\)
+we shall match opposite Poisson counts. The series \(I_0\) below
+sums the probabilities of equal counts after removal of their
+common exponential factor.
+
+\begin{theorem}[The two counters on a fixed grid]\label{th:finite}
+Suppose that we observe the two counters of rate \(\lambda>0\) at the
+points \(i/n\), \(0\le i\le n\), where \(n\ge2\) and \(1/n\le\alpha<1\).
+Denote by \(P_n^*\) the supremum of the powers at this alternative of
+all randomised tests of level at most \(\alpha\) for every pair of
+independent L\'evy processes. Put \(d=\lambda/n\),
+\(I_0(z)=\sum_{k\ge0}(z/2)^{2k}/(k!)^2\) and
+\[
+ A=e^{-d}I_0(d/2)^2,\quad R=e^{-d}I_0(d),\quad C=2(R-A),\quad
+ E=\frac{1+e^{-2d}}2 .
+\]
+Then
+\begin{equation}\label{eq:finitebounds}
+\begin{aligned}
+ P_n^*&\ge 1-E^n-(1-E)^n+\alpha(2R^n-A^n)+nA^{n-1}(E-A-C),\\
+ P_n^*&\le 1-(A+C)^n+\alpha A^n\exp(nC/A).
+\end{aligned}
+\end{equation}
+In particular, for \(\lambda=1,\ n=128,\ \alpha=0.05\) we have
+\begin{equation}\label{eq:finite128}
+             64.948826\% < P_{128}^* < 64.948916\%.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(\mu\) for the law of the pair of increments over one interval.
+The four possible jump vectors have independent Poisson counts of mean \(d/4\).
+We have a zero vector precisely when the counts of the two opposite
+jumps on each diagonal agree. The probability of this event is \(A\).
+For the first coordinate alone we compare two Poisson counts of mean
+\(d/2\), which gives \(R\) for the probability of zero. Thus \(C\) is
+the mass of the two axes with the origin removed. Both increments are
+even precisely when the total count is even, an event of probability \(E\).
+
+\emph{Upper bound.}
+We want an independent pair that assigns the same relative masses to the origin and to moves on the axes. We write \(D_0\) for the axes with the origin removed and take
+a compound Poisson process with L\'evy measure
+\(n\mu(\dd z)\mathbf1_{D_0}(z)/A\) and no drift in its uncompensated
+representation. Its coordinates are independent and its rate is
+\(t=nC/A\). We restrict its probability measure to the event that each
+interval contains at most one jump, without conditioning. On one interval
+the resulting masses are \(e^{-t/n}\) at zero and
+\(e^{-t/n}\mu(\{z\})/A\) at \(z\in D_0\).
+Consequently on records whose increments all lie in \(D_0\cup\{0\}\)
+the restricted measure is \(e^{-t}A^{-n}\) times the alternative measure.
+The integral of any test function \(0\le\varphi\le1\) of level \(\alpha\)
+against this restricted null measure is at most \(\alpha\).
+The remaining records have total probability \(1-(A+C)^n\) under the
+alternative. This proves the upper bound.
+
+\emph{Lower bound.}
+If either column of increments is identically zero, we reject with
+probability \(\alpha\). Otherwise we reject in the following two cases
+and accept in all others.
+\begin{enumerate}
+\item Both columns have odd integer entries at precisely the same
+positions, numbering between one and \(n-1\).
+\item All the entries are even integers and each column has just one
+nonzero entry, at the same position in both columns.
+\end{enumerate}
+Under independence we fix the first column and the unordered second column.
+The unordered columns determine which of the three ways of rejecting
+is possible, if any. In~(i), given \(k\) odd entries in each column, their
+positions agree with probability \(1/\binom nk\le1/n\) by exchangeability.
+In~(ii) the probability of agreement is \(1/n\). Thus the level is at
+most \(\alpha\) for arbitrary independent L\'evy marginals.
+
+For the counters the probability of a zero column in at least one
+coordinate is \(2R^n-A^n\). In~(i) it suffices to have both an odd and
+an even count amongst the \(n\) intervals. In~(ii) all increments except
+one must be zero vectors and the remaining pair must be even with
+both entries nonzero. Its probability on a specified interval is
+\(E-A-C\). Adding the three contributions gives the lower bound.
+
+We check \eqref{eq:finite128} by rational arithmetic. For each positive series
+\(\exp(z)\) and \(I_0(z)\) occurring here, we keep terms through \(k=12\)
+and bound the tail by the next term divided by \(1-r\), where
+\(r=z/14\) and \(r=(z/28)^2\), respectively. We use reciprocals for
+negative exponents and monotonicity at the two endpoints for \(\exp(nC/A)\).
+This puts the lower bound between \(0.6494882643008\) and
+\(0.6494882643009\), and the upper bound between \(0.6494891541650\)
+and \(0.6494891541651\).
+\end{proof}
+
+\paragraph{The first two terms of the loss.}
+If each column contains just one nonzero even increment, the rule
+in Theorem~\ref{th:finite} uses only \(1/n\) of the conditional
+probability of rejection available under independence. Let us use the
+remainder, and also allow a second nonzero increment in either column.
+
+\begin{theorem}[Improved lower bound]\label{th:enhanced}
+Let \(L_n\) be the lower bound in \eqref{eq:finitebounds} and put
+\[
+ p=R-A,\qquad q=E-A-C,\qquad \eta_n=\frac{n\alpha-1}{n-1}.
+\]
+For \(4/n\le\alpha<1\) there is a test of level at most \(\alpha\)
+under the null hypothesis of Theorem~\ref{th:finite} whose power at the
+two counters is
+\begin{equation}\label{eq:enhanced}
+ L_n^+=L_n+n(n-1)A^{n-2}\left(\eta_n p^2+2pq+\frac{q^2}{2}\right)
+       +n(n-1)(n-2)A^{n-3}p^2q .
+\end{equation}
+At \(\lambda=1\) and \(\alpha=0.05\) we obtain
+\begin{equation}\label{eq:gridsharp}
+ 0.64948915054041<P_{128}^*<0.64948915416506 .
+\end{equation}
+Moreover \(P_n^*=1-(1-\alpha)(A+C)^n+O(n^{-3})\) for fixed
+\(\lambda>0\) and \(0<\alpha<1\).
+\end{theorem}
+\begin{proof}
+We change the previous rule only when all entries are even integers
+and neither column is identically zero. Let \(k,l\) be the numbers
+of nonzero entries in the two columns. If \(k,l\le2\), we reject when
+some row has two nonzero entries. If \(k=l=1\) with the entries in
+different rows, we reject with probability \(\eta_n\). We accept in the remaining
+cases with all entries even and neither column zero.
+
+We fix the first column and the unordered second column. Under independence
+the expected number of rows with two nonzero entries is \(kl/n\).
+For \(k,l\le2\) this is at most \(4/n\). For \(k=l=1\) the total
+conditional probability of rejection is \(1/n+(1-1/n)\eta_n=\alpha\).
+Thus the level is at most \(\alpha\).
+
+Under the alternative, an increment on one specified axis away from
+the origin has probability \(p\). The probability that both entries
+are even and nonzero is \(q\). With exactly two nonzero rows we gain
+from one row on each axis, from one row on either axis and one off
+the axes, and from two rows off the axes. These give the three terms
+inside the parentheses in \eqref{eq:enhanced}. With three nonzero rows
+we can reject only with one on each axis and a third off the axes.
+There are no further gains. This proves \eqref{eq:enhanced}.
+Using the series bounds of Theorem~\ref{th:finite} gives
+\(0.6494891505404157<L_{128}^+<0.6494891505404158\)
+at the stated parameters. The upper bound in \eqref{eq:finitebounds}
+gives \eqref{eq:gridsharp}.
+
+To estimate the error of this rule, we compare \(L_n^+\) with
+\(M_n=1-(1-\alpha)(A+C)^n\). This is the mean under the alternative
+of a rule which rejects whenever a row is off the axes and otherwise
+rejects with probability \(\alpha\). We use it only for comparison.
+When both even and odd rows occur, the two rules agree. All rows
+are odd with probability \((1-E)^n=O(n^{-3})\). On records with only
+even entries, at least two jumps are needed for a nonzero row.
+Hence \(p,q=O(n^{-2})\), and the probability of at least three such
+rows and no odd rows is at most \(\binom n3(2p+q)^3=O(n^{-3})\).
+With at most two nonzero even rows and no odd rows the sole difference
+is for one row on each axis. Its probability is \(n(n-1)A^{n-2}p^2\)
+and the difference in rejection probabilities is
+\(\alpha-\eta_n=(1-\alpha)/(n-1)\). Thus \(L_n^+=M_n+O(n^{-3})\).
+
+The upper bound in \eqref{eq:finitebounds} exceeds \(M_n\) by
+\[
+ \alpha A^n\{\exp(nC/A)-(1+C/A)^n\}=O(n^{-3}),
+\]
+since \(C/A=O(n^{-2})\) and
+\(n\{C/A-\log(1+C/A)\}=O(n^{-3})\).
+Finally \(A+C=2R-A=e^{-d}(1+3d^2/8+O(d^4))\). Here \(A+C=b_n\) in the proof of Theorem~\ref*{th:gridloss} of the paper.
+\end{proof}
+
+\subsection{The integral of a L\'evy process}
+What if our instrument accumulates the readings and we never see a
+jump? For a two-dimensional L\'evy process \(\Lambda\) we now observe
+only the values of
+\[
+ Z_t=\int_0^t\Lambda_s\dd s .
+\]
+A jump of \(\Lambda\) produces a change in the slope of \(Z\). To detect that change we compare the average slopes over two consecutive intervals. For \(n=2m\) we take
+\begin{equation}\label{eq:tent}
+ \binom{U_i}{V_i}
+  =n\big(Z_{2i/n}-2Z_{(2i-1)/n}+Z_{(2i-2)/n}\big),
+  \qquad 1\le i\le m .
+\end{equation}
+
+\begin{corollary}\label{cor:integrated}
+For \(n=2m\) grid intervals with \(m\ge2\), apply \(p_m\) to the \(m\) pairs in \eqref{eq:tent}. Then all the assertions of Theorem~\ref*{th:power} hold with \(c_{12},\lambda\) corresponding to \(\Lambda\). The null hypothesis comprises the integrals of all pairs of independent L\'evy processes.
+\end{corollary}
+\begin{proof}
+The right derivative of \(Z\) at \(t<1\) is \(\Lambda_t\), and almost surely \(\Lambda\) has no jump at one. Thus independence of the two integrals is equivalent to independence of the two components of \(\Lambda\). Integrating by parts, we can write the vector in \eqref{eq:tent} as
+\[
+ \int_{(i-1)/m}^{i/m} w(ms-i+1)\dd\Lambda_s,\qquad
+ w(u)=2\min(u,1-u),\quad 0\le u\le1 .
+\]
+For a related representation of differences of averages see \citep[Proposition~2.3(b)]{FS}. The intervals of integration are disjoint. Hence the vectors are independent. Let \(\E e^{\ii\theta^\top\Lambda_t}=e^{t\psi(\theta)}\). Approximating \(w\) by step functions we obtain for each vector the characteristic function
+\[
+ \exp\{m^{-1}\widetilde\psi(\theta)\},\qquad
+ \widetilde\psi(\theta)=\int_0^1\psi(w(u)\theta)\dd u .
+\]
+Thus for each \(m\) the joint distribution of our \(m\) observations is that of \(m\) successive increments of length \(1/m\) of a L\'evy process with exponent \(\widetilde\psi\). This equality in distribution for each \(m\) separately is sufficient for our purposes.
+
+If \(U\) is uniform on \([0,1]\), then \(w(U)\) is also uniform on \([0,1]\). Hence \(\widetilde\psi(\theta)=\int_0^1\psi(r\theta)\dd r\). Substituting in the L\'evy--Khintchine formula as in \citep[(8)--(13)]{Jurek} we obtain, for Borel sets \(C\) off the origin,
+\[
+        \widetilde c=c\int_0^1 r^2\dd r=c/3,\qquad
+        \widetilde\nu(C)=\int_0^1\nu(r^{-1}C)\dd r .
+\]
+Since \(r^{-1}D_{\rm off}=D_{\rm off}\) for \(r>0\), we have \(\widetilde\nu(D_{\rm off})=\lambda\). Theorem~\ref*{th:power} now gives the assertion for \eqref{eq:tent}. Conditioning the original process \(\Lambda\) on the absence of common jumps gives the upper bound even if we use all the observed values of the integrals.
+\end{proof}
+
+\section{The choice of the six jump vectors}\label{app:support}
+
+\paragraph{Reducing the number of jump vectors in Theorem~\ref*{th:long}.}
+In the proof of Theorem~\ref*{th:long} we made all five population
+discrepancies vanish. How few jump vectors do
+we need? Since we reflect each vector in the origin, three before
+reflection will give us six in all.
+
+If a single off-axis jump solves the equations we are done. Otherwise
+we return to Steps~3--4. All the points have the same abscissa \(x\).
+We keep in \(g\) only the \(r\) components still to be averaged in
+Step~3. We want to discard points without changing the mean of \(g\).
+If the vectors \(g(z_i)\) are affinely dependent we take a nontrivial relation \(\sum_i d_i=0,\ \sum_i d_i g(z_i)=0\). Starting with positive weights \(p_i\), we replace them by \(p_i-t d_i\), where \(t=\min_{d_i>0}p_i/d_i\). This leaves the sum unchanged and eliminates at least one point. We repeat this until the vectors are affinely independent, leaving at most \(r+1\) points.
+
+Can we discard one more point? For \(r\ge3\) we were free to choose any nonzero ordinates. We can therefore use the argument of the Fenchel--Eggleston--Carath\'eodory theorem \citep[Lemma~7.14]{PW}. See also \citet[Theorem~13 in the preprint]{DS} applied to \(1,g_1,\ldots,g_r\) on the two half-lines. Suppose we still have \(r+1\) affinely independent vectors with positive weights. Two of the ordinates have the same sign. We move one of these linearly towards the other for \(0\le t\le1\), keeping the other points fixed. No jump reaches an axis. As long as the vectors remain affinely independent, the barycentric coordinates of zero vary continuously, as is seen by inverting the matrix with columns \((1,g(z_i))\).
+
+The set of times for which the vectors are affinely independent and all the coordinates strictly positive is relatively open, contains \(0\) and excludes \(1\). We stop the motion the first time we leave this set. By compactness of the probability simplex a subsequence of the preceding weight vectors converges, and the limiting weights still represent zero. Either some weight vanishes or the vectors are affinely dependent. Hence \(r\) points suffice. In particular, for \(r\le3\) we need at most three points before reflection.
+
+For \(r=4\) this argument leaves us with four points. By Step~4
+we meet this difficulty only when the five magnitudes have pairwise
+irrational ratios in \emph{each} coordinate. How can we solve four
+equations with three ordinates and keep all three probabilities positive?
+In Lemma~\ref{lem:three} we allow ourselves to change the abscissa too,
+by varying the multiple of the first period. We start with equal masses
+at \(t\) and \(-t\), give a small mass to a third point and adjust the
+ordinates and probabilities together.
+
+\begin{lemma}\label{lem:three}
+Suppose that the five given points are \((a_j,s_j b_j)\), \(0\le j\le4\), where \(a_j,b_j>0,\ s_j=\pm1\), and that \(a_i/a_j,b_i/b_j\) are irrational for \(i\ne j\). Then we can find an integer \(k\ne0\) and a random variable \(Y\) taking at most three nonzero values, with \(\PP(Y=0)=0\), such that
+\[
+      \E g_j(2\pi k/a_0,Y)=0,\qquad 0\le j\le4 ,
+\]
+with \(g_j\) as in \textup{(\ref*{eq:jumpvector})}.
+\end{lemma}
+\begin{proof}
+We dispose of the first equation by taking \(x=2\pi k/a_0\).
+Then \(g_0(x,y)=0\) for every \(y\). To separate the odd and even
+parts of the four remaining equations we write
+\[
+ \alpha_j=a_j/a_0,\qquad b=(b_1,\ldots,b_4)^{\mathsf T},\qquad
+ S(t)=\sin(bt),\qquad C(t)=\mathbf 1-\cos(bt).
+\]
+Here and below we apply the trigonometric functions and perform the multiplication \(\odot\) componentwise. Since \(k\ne0\) and \(\alpha_j\) is irrational, we can divide the \(j\)th equation by \(-s_j\sin(2\pi k\alpha_j)\). In this way we obtain
+\begin{equation}\label{eq:reduced}
+       \E[S(Y)-d(k)\odot C(Y)]=0,\qquad d(k)_j=s_j\tan(\pi k\alpha_j).
+\end{equation}
+
+\emph{Step 1. The choice of a sequence of integers.}
+With equal masses at \(t\) and \(-t\) the sine term in \eqref{eq:reduced} has mean zero. We would like to make \(d(k)\) small in a direction we can control. We must respect the integer relations
+\(M=\{m\in\mathbb Z^4:m\cdot\alpha\in\mathbb Z\}\). If \(M\) had rank four, we could find an invertible integral matrix taking \(\alpha\) to an integral vector. Then \(\alpha\) would be rational. Consequently we can solve the homogeneous equations \(m\cdot v=0,\ m\in M\), for a nonzero \(v\in\mathbb Q^4\).
+
+By Kronecker's approximation theorem \citep{Kron} the closure of the set of points \(k\alpha\bmod 1\), \(k\in\mathbb Z\), consists of all \(z\bmod 1\) satisfying \(m\cdot z\in\mathbb Z\) for every \(m\in M\). In particular, we can approximate \(\varepsilon_n v/\pi\), where \(\varepsilon_n=1/n\), to within \(\varepsilon_n^2\) by some \(k_n\alpha\) modulo one. For sufficiently large \(n\) we have \(k_n\ne0\). On expanding the tangent at zero we obtain
+\[
+ d_n=d(k_n)/\varepsilon_n\ \longrightarrow\ d=(s_jv_j)_j\in\mathbb Q^4\setminus\{0\}.
+\]
+Some coordinates of \(d\) may be zero. We need only the linear independence of \(d/b=(d_j/b_j)_j\) and \(\mathbf1\). Indeed, if these vectors were proportional, \(b\) would be proportional to a nonzero rational vector, contrary to our assumption.
+
+\emph{Step 2. The choice of \(t\).}
+When we vary the third ordinate, its four phases must also respect
+integer relations. We therefore work in
+\(W=\{m\in\mathbb Z^4:m\cdot b=0\}^\perp\). We have \(b\in W\), and \(\dim W\ge2\), since otherwise \(b\) would lie on a rational line. We choose \(h\in W\) linearly independent of \(b\). We shall show that for some arbitrarily small \(t>0\), writing \(T=d\odot C(t)\), we have
+\[
+ \det(S(t),S'(t),b,h)\ne0,\qquad
+ \det(S(t),S'(t),b,T)\ne0.
+\]
+For the first inequality we project \(S\) onto the two-dimensional quotient by \(\operatorname{span}(b,h)\). The two coordinates of this projection are linearly independent analytic functions, since the four sines with distinct positive frequencies are linearly independent. Hence their Wronskian cannot vanish identically. Otherwise their ratio would be constant on some interval where it is defined, and the relation would extend by analyticity.
+
+To verify the second inequality we take \(0<t<2\pi/\max b_j\) and divide row \(j\) by \(b_j C_j(t)\). Denoting by \(H\) the vector with components \(H_j(t)=\cot(b_jt/2)/b_j\), we obtain the four columns
+\[
+                    H,\quad -H'-\mathbf 1,\quad -H',\quad d/b ,
+\]
+as \(H'_j=-1/C_j\). To see that the functions \(H_j\) are linearly independent, suppose that a linear combination vanishes identically. Let \(t\) tend to the first positive pole of the function with largest frequency. Only this function has a pole there. Its coefficient must therefore be zero. Continuing the remaining identity analytically and repeating the argument gives the assertion. We can now project onto the quotient by \(\operatorname{span}(\mathbf1,d/b)\) and use the same Wronskian argument as above. Both determinants are analytic and neither vanishes identically. Hence we can choose the same \(t\) for the two inequalities.
+
+By varying the balance of the two masses and the first ordinate we
+can adjust the components along \(S(t)\) and \(S'(t)\) to first order.
+To isolate the two remaining components, we fix such a \(t\) and choose a linear map \(P\) of \(\R^4\) onto \(\R^2\) with kernel \(\operatorname{span}(S(t),S'(t))\). We have proved that \(Pb,Ph\) are linearly independent and so are \(Pb,PT\).
+
+\emph{Step 3. The third ordinate.}
+We want the third mass to compensate for the projected term \(PT\).
+We therefore consider the function \(\xi\mapsto P\sin\xi\) on the plane spanned by \(b,h\). Its derivative at zero is invertible. By the inverse function theorem, for a fixed sufficiently small \(\sigma>0\) we can find \(\xi\) in this plane close to zero such that
+\[
+ P\sin\xi=\sigma PT,\qquad P(b\odot\cos\xi),\,PT\ \text{independent}.
+\]
+The second property follows by continuity at zero. As \(\xi\in W\), we can choose \(Y_n\in\R\) so that representatives \(\zeta_n\) of \(bY_n\bmod 2\pi\) tend to \(\xi\).
+
+This last assertion also follows from the discrete form of Kronecker's theorem used in Step~1. We choose \(c>0\) such that \(c(m\cdot b)\notin2\pi(\mathbb Z\setminus\{0\})\) for all \(m\in\mathbb Z^4\). We have to exclude only countably many values of \(c\). Then \(m\cdot(cb/(2\pi))\in\mathbb Z\) if and only if \(m\cdot b=0\), in which case \(m\cdot\xi=0\). Applying Step~1 with target \(\xi/(2\pi)\) gives the required \(Y_n\) as multiples of \(c\). The same argument in arbitrary dimension gives the density used in Theorem~\ref{th:noblock} in the absence of integer relations. Observe also that \(P\sin\xi\ne0\), so that \(|Y_n|\) stays away from zero.
+
+\emph{Step 4. Calculation of the probabilities.}
+We now move \(t\) by \(ep\), give the first two points a difference
+\(eq\) in mass and put mass \(e\lambda\) at the third point, whose
+ordinate we shift by \(u\). We first allow the three parameters \((e,d',\zeta)\) to vary freely in a neighbourhood of \((0,d,\xi)\). We put \(f(z)=\sin z-e d'\odot(\mathbf 1-\cos z)\). To find \(p,q,\lambda,u\) we solve the equation \(G=0\), where
+\[
+ G=\frac{1}{e}\Big[
+ \tfrac{1-e\lambda+e q}{2} f\big(b(t+ep)\big)
+ +\tfrac{1-e\lambda-e q}{2} f(-bt)
+ +e\lambda f(\zeta+bu)\Big].
+\]
+The expression in square brackets vanishes at \(e=0\) for all values of the other variables. Expanding it in powers of \(e\) gives an analytic extension of \(G\) to \(e=0\). At \((e,d',\zeta)=(0,d,\xi)\) we get
+\[
+           q S(t)+\tfrac p2 S'(t)+\lambda\sin(\xi+bu)-T.
+\]
+Let \(u=0,\ \lambda=1/\sigma\). Applying \(P\) to the last expression we obtain zero by Step~3. Since \(S(t),S'(t)\) form a basis of the kernel of \(P\), we can determine \(p,q\) uniquely so that the expression itself is zero. The columns of the Jacobian with respect to \((q,p,\lambda,u)\) at this solution are
+\[
+             S(t),\quad S'(t)/2,\quad \sin\xi,\quad (b\odot\cos\xi)/\sigma .
+\]
+The first two vectors span the kernel of \(P\), while the images of the last two under \(P\) are linearly independent by Step~3. Consequently the Jacobian is invertible. We may now apply the implicit function theorem and \emph{then} substitute \((\varepsilon_n,d_n,\zeta_n)\) for the parameters. We obtain solutions \((q_n,p_n,\lambda_n,u_n)\) converging to the solution just found.
+
+Since \(\lambda_n\to1/\sigma>0\) and \(q_n\) is bounded, for all sufficiently large \(n\) the three coefficients in square brackets are strictly positive and add up to one. We assign these probabilities, in the same order, to the three values
+\[
+              t+\varepsilon_n p_n,\qquad -t,\qquad Y_n+u_n .
+\]
+All three are nonzero as \(u_n\to0\) and \(|Y_n|\) stays away from zero. Recalling that \(\zeta_n\equiv bY_n\bmod 2\pi\) and \(\varepsilon_nd_n=d(k_n)\) we obtain \eqref{eq:reduced} at \(x=2\pi k_n/a_0\).
+\end{proof}
+
+Thus for any one sufficiently large finite \(n\) we have the required equalities exactly. Adding the reflections of these three jump vectors as in Theorem~\ref*{th:long} gives the desired compound Poisson process.
+
+\Needspace{6\baselineskip}
+\begin{example}\label{ex:twoatoms}
+Could we always manage with just two jump vectors? We test this possibility at the five pairs
+\[
+             (1,\pm1),\qquad(\sqrt2,\pm\sqrt2),\qquad(\sqrt3,\sqrt5).
+\]
+Suppose a compound Poisson process with positive common jump rate agrees with the independent coupling at these points for all positive durations. By \textup{(\ref*{eq:positive})}, for each common jump \((x,y)\) we must have
+\[
+       (x,y)/(2\pi)=(m,n/\sqrt2)\quad\hbox{or}\quad(m/\sqrt2,n)
+\]
+with nonzero integers \(m,n\). To see what the last point tells us, we put \(A=\sqrt3 x,\ B=\sqrt5 y\). The contribution of this jump to the mixed exponent, apart from its rate, is
+\(-4e^{\ii(A+B)/2}\sin(A/2)\sin(B/2)\ne0\).
+Two such terms could cancel with positive coefficients only if their values of \(A+B\) were equal modulo \(2\pi\). But \((A+B)/(2\pi)\) takes one of the forms
+\[
+             m\sqrt3+n\sqrt{10}/2,\qquad m\sqrt6/2+n\sqrt5 .
+\]
+Equality modulo one implies that the jumps coincide, since \(1,\sqrt3,\sqrt{10},\sqrt6,\sqrt5\) are distinct basis monomials in \(\mathbb Q(\sqrt2,\sqrt3,\sqrt5)\) and hence rationally independent.
+
+Axial jumps and deterministic drifts do not enter the mixed exponent. Further, \(e^{\delta z}=1\) for all \(\delta>0\) implies \(z=0\). We have therefore proved that two distinct off-axis jump vectors cannot in general give the desired agreement for every duration. For every five prescribed locations, the smallest uniform bound on the number of such vectors needed for agreement at all positive durations lies between three and six.
+\end{example}
+
+\section{Marginal laws, Cartesian products and signs}\label{app:class}
+When we choose our locations, how much freedom do we need? We first
+use the marginal laws to choose a single location whenever possible.
+We then choose the locations before seeing the marginals and consider
+two restrictions. We may have to use every combination of our
+frequencies, or we may be allowed only one relative sign for each
+pair of magnitudes.
+
+\subsection{Given marginal laws}\label{app:known}
+\begin{proof}[Completion of the proof of Theorem~\ref*{th:known}]
+
+\emph{The largest possible rate for all choices of \((u,v)\).}
+For the uniform jumps on \(\{\pm1,\pm2,\pm3\}\) we concealed a
+common jump rate of \(1/3\) at any prescribed location. To show that
+we cannot always conceal more, we look for a location where only
+one first-coordinate jump magnitude can escape detection. Since the signs of the
+jumps are unknown, we write \(p,q\in[0,\pi]\) for the distances of
+\(ux,vy\) from \(2\pi\mathbb Z\). For either relative sign we can bound
+the integrand in \textup{(\ref*{eq:real})} below by
+\begin{equation}\label{eq:phaselower}
+ (1-\cos p)(1-\cos q)-\sin p\sin q
+ =-4\sin(p/2)\sin(q/2)\cos((p+q)/2).
+\end{equation}
+This expression is strictly positive whenever \(p+q>\pi\).
+
+We now choose \((u,v)=(2\pi/3,\pi/2)\). For \(|x|=1,2\) we have
+\(p=2\pi/3\), and for each of the three possible values of \(|y|\)
+on \(D_{\rm off}\) we have \(q\ge\pi/2\). For \(|x|=3\) we have \(p=0\) and
+the integrand vanishes. As neither marginal has a Gaussian component,
+\(c_{12}=0\). Hence, if \(F(u,v)=0\) even for one step length, we have
+\(R(u,v)=0\), and every common jump must have \(|x|=3\) almost surely.
+The total rate available for these jumps is \(1/3\). In obtaining this
+bound we made no assumption of symmetry of the joint law.
+\end{proof}
+
+\paragraph{Two examples.}
+How can dependence escape a single comparison? With standard symmetric Cauchy marginals we need only choose the sign of the second process. Given \(uv\ne0\), we take \(Y=\operatorname{sgn}(uv)X\). Since
+\(\lvert u+\operatorname{sgn}(uv)v\rvert=|u|+|v|\),
+the joint characteristic function is equal to \(e^{-\delta(|u|+|v|)}\) at \((u,v)\), exactly as for two independent processes. For \(uv=0\) the equality always holds. Theorem~\ref*{th:known} shows that we can obtain the same phenomenon with bounded jumps.
+
+For the counters we can arrange a different cancellation. We add
+a standard Brownian motion to each counter, independently of the
+jumps. We keep the common clock of rate one and the two independent
+fair signs. To offset the contribution of the common jumps in the
+mixed exponent we choose the Brownian correlation
+\begin{equation}\label{eq:cancelknown}
+ r=\frac{(1-\cos u)(1-\cos v)}{uv}\quad(uv\ne0),\qquad r=0\quad(uv=0).
+\end{equation}
+Indeed, \(1-\cos t\le\min(t^2/2,2)\le |t|\), so that \(|r|\le1\). The characteristic function of a common jump is \(\cos u\cos v\). In this case the Gaussian part compensates for the common jumps, since the mixed exponent per unit time is
+\(-ruv+(1-\cos u)(1-\cos v)=0\).
+
+\subsubsection{One location for given jump distributions}\label{sec:threshold}\label{sec:signs}
+Can we tell from the jump sizes alone whether one location will do?
+We consider compound Poisson marginals with possible deterministic
+drifts. We write \(A,B\subset(0,\infty)\) for their nonempty finite
+sets of jump magnitudes. For each magnitude we assume positive rates
+for both signs, possibly unequal. To apply \eqref{eq:phaselower}
+to every possible common jump we need the distance of the
+\emph{nearest} phase to a multiple of \(2\pi\). We also ask how large
+we can make this distance by choosing the frequency. We put
+\begin{equation}\label{eq:runner}
+ d_A(u)=\min_{a\in A}\operatorname{dist}(ua,2\pi\mathbb Z),\qquad
+ \kappa(A)=\sup_{t\in\R}\min_{a\in A}\operatorname{dist}(ta,\mathbb Z).
+\end{equation}
+In particular \(2\pi\kappa(A)=\sup_u d_A(u)\). When the elements of \(A\) are integer speeds, \(\kappa(A)\) is the separation quantity occurring in the lonely runner problem, see \citet[Section~4]{PS} for consecutive speeds. Here we use this quantity for two sets of jump magnitudes and need no conjectural lower bound on \(\kappa\).
+
+\begin{theorem}[A criterion for one location]\label{th:one}
+Under the above assumptions, for any fixed step the value of \(F\) at \((u,v)\) determines independence for all L\'evy couplings of the two marginals if and only if
+\begin{equation}\label{eq:onecriterion}
+                        d_A(u)+d_B(v)>\pi .
+\end{equation}
+If this inequality fails, there exists a dependent coupling for which \(F(u,v)=0\) at every step length. Thus the smallest number of locations is one if \(\kappa(A)+\kappa(B)>1/2\) and two otherwise.
+\end{theorem}
+\begin{proof}
+We put \(p=d_A(u),\ q=d_B(v)\). Suppose \(p+q>\pi\). For any common jump the two distances of the phases from \(2\pi\mathbb Z\) are at least \(p,q\), respectively, and hence their sum exceeds \(\pi\). By \eqref{eq:phaselower} the real integrand in \textup{(\ref*{eq:real})} is strictly positive at each such jump. Both Gaussian variances are zero, so \(c_{12}=0\). Consequently \(F(u,v)=0\) implies \(\nu(D_{\rm off})=0\), which proves independence.
+
+Suppose now that \(p+q\le\pi\). We choose \(a\in A,b\in B\) at which the minima are attained, and representatives \(\theta,\eta\) of \(ua,vb\) modulo \(2\pi\) with \(|\theta|=p,\ |\eta|=q\). Let us construct a common jump of the form \((aS,bT)\). If \(pq=0\), we take independent fair signs, since one of the two exponentials is identically one on these jumps. This also covers the two cases \((p,q)=(0,\pi),(\pi,0)\). Otherwise \(0<p,q<\pi\) and
+\[
+ \tan(p/2)\tan(q/2)\le1
+\]
+as \(q/2\le\pi/2-p/2\). We can therefore take \(S,T\) with the joint distribution \textup{(\ref*{eq:purecancel})}. In the case of equality two of the four probabilities may be zero. In either construction the distribution is centrally symmetric, the two marginal signs are fair and the expectation of the mixed integrand vanishes, as in the proof of Theorem~\ref*{th:known}.
+
+Let \(c>0\) be the smallest of the four prescribed rates of the jumps \(a,-a\) in the first marginal process and \(b,-b\) in the second. We take the common jumps with rate \(2c\). They contribute exactly \(c\) to each of the four signed rates. We place the remaining nonnegative measures on the axes independently of the common jumps and retain the given drifts. We have obtained the prescribed marginal distributions and a strictly positive common jump rate, with zero mixed exponent at \((u,v)\).
+
+Finally, we can choose \(u\) and \(v\) independently of each other. Thus the supremum of the left hand side of \eqref{eq:onecriterion} equals \(2\pi(\kappa(A)+\kappa(B))\). As the inequality is strict, it is immaterial whether the supremum is attained. At least one location is needed since dependent couplings exist, and two suffice by Theorem~\ref*{th:known}.
+\end{proof}
+
+\paragraph{Examples.}
+For the original counters we can take \(u=v=\pi\). Each unit jump
+then changes the sign of its exponential, whatever the sign of the
+jump. We get \(d_A(u)+d_B(v)=2\pi\), so one location suffices.
+For \(A=B=\{1,2,3\}\) the four-point argument in the proof of
+Theorem~\ref*{th:known} gives \(\kappa(A)\le1/4\), and \(t=1/4\) gives
+equality. We can reach the threshold \(\pi\) but cannot exceed it.
+
+Can we already encounter this difficulty with two magnitudes? For one
+magnitude we have \(\kappa=1/2\). For two magnitudes with irrational ratio we again obtain \(1/2\), by density of the line of phases on the two-dimensional torus. If the ratio is rational, we rescale the magnitudes to coprime positive integers \(a,b\) and let \(t=k/(a+b)\), where
+\(ka\equiv\lfloor(a+b)/2\rfloor\bmod(a+b)\).
+Such a \(k\) exists by coprimality. Both distances from the nearest integer are then \(\lfloor(a+b)/2\rfloor/(a+b)\ge1/3\). Hence if each marginal process has at most two jump magnitudes, one location always suffices. In the class considered here the example in Theorem~\ref*{th:known} therefore has the smallest possible value of \(\max\{|A|,|B|\}\) for which two points are necessary.
+
+\subsection{The choice of frequencies on a Cartesian grid}\label{app:cart}
+By Theorem~\ref*{th:cart} we need at least eight effective locations on
+a Cartesian grid. In \(\mathcal E_8\) we used both relative signs at
+every pair of magnitudes. Can we keep the same minimum if we use
+both signs at only some of the pairs?
+
+\begin{proposition}[All optimal Cartesian grids]\label{prop:gridclass}
+Omitting zero frequencies, identifying simultaneous negatives and allowing interchange of the coordinates, we obtain all the separating products with eight effective locations as follows.
+\begin{enumerate}
+\item We take four complete blocks on two distinct absolute frequencies in each margin, with irrational ratio in each margin.
+\item We take \(\{u_0,u_1\}\times\{b,-b,v,w\}\), where \(b>0\), the three magnitudes \(b,|v|,|w|\) are distinct and positive, and
+\begin{equation}\label{eq:gridclass}
+  u_0u_1\ne0,\qquad u_1/u_0\notin\mathbb Q,\qquad
+  v/b\notin\mathbb Q,\qquad (v+w)/b\in\mathbb Z .
+\end{equation}
+Here we retain the signs of \(v,w\).
+\end{enumerate}
+\end{proposition}
+For example, we can take \(\{1,\sqrt2\}\times\{1,-1,\sqrt2,2-\sqrt2\}\).
+Here \(b=1\) and the unpaired frequencies add to \(2\), so the product
+separates. If we replace \(2-\sqrt2\) by \(1+\sqrt2\), the two residues
+modulo one coincide and the product ceases to separate. The Cauchy example in Section~\ref{app:known} shows that no grid of strictly positive frequencies separates. In \(\mathcal E_6\) we used both signs but omitted the cross pairs required for a Cartesian product.
+
+\begin{proof}
+We write \(p,q\) for the numbers of distinct absolute frequencies and
+\(r,s\) for the respective counts occurring with both signs, as
+in \textup{(\ref*{eq:gridcount})} of the paper. By the proof of
+Theorem~\ref*{th:cart}, taking \(p\le q\) leaves \(p=2\) and
+\(q\in\{2,3,4\}\). The two row magnitudes have irrational ratio.
+
+\emph{The case of eight locations.}
+Let \(N=8\). For \(q=2\) it follows from \textup{(\ref*{eq:gridcount})} that
+\(r=2\) or \(s=2\), which gives case~(i). For \(q=4\) we obtain
+\(r=s=0\), so that either row contains only single signs and the
+one-sign construction in the proof of Theorem~\ref*{th:cart} applies. Finally, for \(q=3\) we have
+\(3r+2s-rs=2\). The only possibility is \(r=0,\ s=1\). In particular
+neither row occurs with both signs. We have thus obtained the form
+of the two factors in~(ii), after omission of zero frequencies.
+
+\emph{Sufficiency of the conditions in~(ii).}
+Suppose \eqref{eq:gridclass} holds and \(F\) vanishes at all the
+specified points. Applying \textup{(\ref*{eq:positive})} to both rows at
+\(\pm b\), we see that the restriction of \(\nu\) to \(D_{\rm off}\) is
+concentrated on the lines
+\[
+                  y=2\pi l/b,\qquad l\in\mathbb Z\setminus\{0\}.
+\]
+Indeed, for any \(x\ne0\) at least one of the two numbers
+\(1-\cos(u_i x)\) is positive. On the above lines \(e^{\ii by}=1\),
+so that by \textup{(\ref*{eq:real})} the equality \(R(u_0,b)=0\) gives
+\(c_{12}=0\). Moreover, since \((v+w)/b\) is an integer, we have
+\(e^{\ii wy}=e^{-\ii vy}\) on these lines. Hence for each \(i\)
+\[
+ 0=R(u_i,v)+R(u_i,w)
+   =2\delta\int_{D_{\rm off}}(1-\cos u_i x)(1-\cos vy)\dd\nu .
+\]
+As \(v/b\) is irrational we have \(1-\cos vy>0\) on each of the lines.
+Adding the two equalities over \(i\), we obtain \(\nu(D_{\rm off})=0\). This
+proves independence.
+
+\emph{Necessity of the conditions in~(ii).}
+To remove the first row, we put \(a_i=|u_i|\), \(P=2\pi/a_0\) and take \(x=kP\) with
+\(k\) a positive integer. The first row then vanishes and
+\(a_1P/(2\pi)\) is irrational. Let \(y\) run through
+the nonzero multiples of \(Q=2\pi/b\). We are left with \((u_1,v)\)
+and \((u_1,w)\). If either \(v/b\) or \(w/b\) is rational, we multiply
+\(Q\) by the corresponding denominator to eliminate that entry and use
+Step~4 of the proof of Theorem~\ref*{th:long} for the other. If \((v-w)/b\in\mathbb Z\), the two exponentials
+coincide on these jumps and we can again use the argument for one entry.
+
+Suppose finally that both ratios are irrational and that their residues
+modulo one are neither equal nor opposite. We put \(\alpha=Qv,\ \beta=Qw\).
+Taking \(y_1=Q,\ y_2=2Q\), we obtain for the determinant of the matrix
+of sines with the original signs
+\[
+ \sin\alpha\sin(2\beta)-\sin\beta\sin(2\alpha)
+       =2\sin\alpha\sin\beta(\cos\beta-\cos\alpha)\ne0 .
+\]
+Replacing the second frequencies by their magnitudes can only change
+the signs of rows of this matrix. If \(u_1<0\), changing its sign by
+simultaneous negation changes the signs of both second frequencies
+and preserves all the alternatives for the residues. We can therefore
+apply Step~3 of that proof to obtain a mixture for which both entries vanish on
+average. This excludes the last possibility and completes the proof.
+\end{proof}
+
+\subsection{One relative sign for each pair of absolute frequencies}\label{sec:noblock}\label{app:noblock}
+Can we dispense with complete blocks altogether? We again choose
+all our points before we know the marginals and count effective
+locations as in Section~\ref*{sec:opposite}. Changing both signs if necessary we can write each point as \((a,sb)\), where \(a,b>0\) and \(s\in\{-1,1\}\). For each \((a,b)\) we now allow only one \(s\), which may depend on \((a,b)\). If we took the same \(s\) throughout, the Cauchy example of Section~\ref{app:known} would give a dependent pair with \(F=0\) at every point.
+
+\begin{theorem}[Separating sets without blocks]\label{th:noblock}
+With this restriction the smallest number of effective locations in a separating set is eight, and in a separating Cartesian product it is nine. Let \(h=\sqrt2\) and put
+\[
+ E(p,q)=\{(p,p),(p,-q),(q,-p),(q,q)\},\qquad U_*=\{1,h,-1-h\}.
+\]
+The two minima are attained respectively by
+\begin{equation}\label{eq:unpaired}
+   \mathcal D_8=E(1,2)\cup E(h,h+1),\qquad
+   \mathcal D_9=U_*\times U_* .
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{th:noblock}]
+\emph{The lower bound for an arbitrary set.}
+Suppose we could determine independence by means of at most seven
+effective locations. We need to count how many comparisons share
+one frequency magnitude. We draw a simple bipartite graph with the
+distinct row magnitudes \(a_i\) on one side and the distinct column
+magnitudes \(b_j\) on the other. For each location we join \(a_i\) to
+\(b_j\) and mark the edge with its sign \(s_{ij}\).
+
+Suppose that at least four edges correspond to one class of
+commensurable row magnitudes. As in Step~4 of the proof of
+Theorem~\ref*{th:long}, we take \(x\) among multiples of their common period.
+There remain at most three entries, with first magnitudes having
+irrational ratios to the magnitudes of the class we have removed.
+If no entries remain, we take a single jump with abscissa equal to the common period and ordinate one. If entries remain and their second magnitudes are distinct we apply Step~3. Otherwise,
+by choosing a second period we remove the repeated magnitude, leaving
+at most one condition, as in Step~4. By reflection we obtain a dependent
+pair satisfying all the equalities, a contradiction. Consequently any
+one such class accounts for at most three edges. The same argument
+applies to the columns.
+
+We next ask which edges we need to exclude a mixture of common
+jumps. We use the vector \(g\) defined by \textup{(\ref*{eq:jumpvector})}. By Step~2
+of the proof of Theorem~\ref*{th:long} we must have
+\(0\notin\operatorname{conv}g(D_{\rm off})\). We can therefore find real numbers
+\(w_{ij}\), not all zero on the edges, such that
+\[
+                \sum_{ij}w_{ij}g_{ij}(x,y)\ge0\qquad(xy\ne0),
+\]
+where we put \(w_{ij}=0\) for missing edges. Indeed, if zero is outside
+the closed convex hull, we use strict separation. If it is on the
+boundary we use a supporting hyperplane. Finally, zero cannot be an
+interior point of the closure. Otherwise we could take a small simplex
+containing zero in its interior and approximate its vertices by points
+of the convex hull so closely that zero would still be in the simplex,
+contrary to our assumption.
+
+To extract relations among the edge weights, we choose a basis of the span of the \(a_i\) over \(\mathbb Q\). Clearing
+denominators, we can write \(a_i=m_i\cdot\omega\), where \(m_i\)
+are nonzero integer vectors and the components of \(\omega\) are
+rationally independent. We fix \(y\ne0\) and replace \(a_i x\) in the
+above sum by \(m_i\cdot\theta\). By Kronecker's approximation theorem
+the line \(x\omega\bmod 2\pi\), \(x\ne0\), is dense on the torus
+(see Supplement~\ref{app:support} for the form we use). Hence the
+trigonometric polynomial so obtained is nonnegative everywhere.
+Since it vanishes at \(\theta=0\), its gradient there must vanish.
+Differentiating and using the linear independence of the sines as in
+Step~3 we obtain
+\[
+ \sum_j\sin(b_jy)\sum_i w_{ij}s_{ij}m_i=0,\qquad
+             \sum_i w_{ij}s_{ij}m_i=0\quad\text{for each }j.
+\]
+Interchanging the coordinates gives the analogous identities for the
+rows.
+
+We retain only the edges for which \(w_{ij}\ne0\) and delete
+isolated vertices. The above identities exclude a vertex of degree
+one. If a column has degree two, the two neighbouring integer vectors
+must be proportional over the reals and hence over the rationals.
+The corresponding row magnitudes are therefore commensurable. Since
+each of these rows has at least two edges, their class accounts for
+at least four edges, which we have just excluded. By symmetry no row
+can have degree two either. We are left with a nonempty simple bipartite
+graph of minimum degree three. It has at least three vertices on each
+side and hence at least nine edges, in contradiction to our assumption
+that there were at most seven.
+
+\emph{Construction of a set of eight locations.}
+In \(\mathcal D_8\) the eight pairs of magnitudes are distinct.
+Suppose \(F\) vanishes at these locations. We want to cancel the
+Gaussian term without using both signs at any pair. We add the
+values of \(R(u,v)/\delta\) over \(E(1,2)\) with weights \(1/|uv|\).
+The signs sum to zero, so the Gaussian term disappears. We obtain an integral equal to zero with
+integrand \(A(x)A(y)-L(x)L(y)\), where
+\[
+ \begin{aligned}
+ A(t)&=1-\cos t+\tfrac12(1-\cos2t)=(1-\cos t)(2+\cos t),\\
+ L(t)&=\sin t-\tfrac12\sin2t=(1-\cos t)\sin t .
+ \end{aligned}
+\]
+Using the identity \((2+\cos t)^2-3\sin^2t=(1+2\cos t)^2\), we obtain
+\(|L|\le A/\sqrt3\). Thus our integrand is at least \(2A(x)A(y)/3\).
+As \(A(t)=0\) precisely at multiples of \(2\pi\), the restriction of
+\(\nu\) to \(D_{\rm off}\) is concentrated on the lines \(x\in2\pi\mathbb Z\)
+or \(y\in2\pi\mathbb Z\). The jump term at \((1,1)\) now vanishes,
+so that \(c_{12}=0\).
+
+We next add the log ratios on \(E(h,h+1)\), with all the weights
+equal to one. We obtain an integrand of the same form, with \(A,L\)
+replaced respectively by
+\[
+ A_*(t)=2-\cos(ht)-\cos((h+1)t),\qquad L_*(t)=\sin(ht)-\sin((h+1)t).
+\]
+On the above lines we have \(L_*(x)L_*(y)=0\). Since \(h/(h+1)\)
+is irrational, \(A_*(t)>0\) for every \(t\ne0\). It follows that
+\(\nu(D_{\rm off})=0\), and the processes are independent.
+
+\emph{Construction of a product of nine locations.}
+By Theorem~\ref*{th:cart} every separating product has at least eight
+effective locations. By Proposition~\ref{prop:gridclass} both cases of equality use a complete
+block, which is excluded here. It remains to verify that
+\(\mathcal D_9\) has the required property.
+
+We chose the three frequencies in \(U_*\) to have distinct magnitudes
+and sum zero. This again removes the Gaussian term when we add
+the log ratios. To bound the remaining integral we put
+\(A(t)=\sum_{a\in U_*}(1-\cos at)\) and
+\(L(t)=\sum_{a\in U_*}\sin at\). Observing that
+\(\sum_{a\in U_*}a=0\) and applying the sine addition formula followed
+by the arithmetic--geometric mean inequality, we obtain
+\[
+ |L(t)|=4\prod_{a\in U_*}|\sin(at/2)|
+       \le4\{A(t)/6\}^{3/2}\le\tfrac23 A(t),
+\]
+where we have used \(\sum_a\sin^2(at/2)=A(t)/2\) and \(A(t)\le6\).
+On adding the nine real log ratios the Gaussian term disappears.
+The integrand is bounded below by \(5A(x)A(y)/9>0\) on \(D_{\rm off}\), since
+\(1\) and \(h\) have irrational ratio. Thus if \(F\) vanishes on
+\(\mathcal D_9\), we have \(\nu(D_{\rm off})=0\). Taking any one of the log
+ratios separately we now obtain \(c_{12}=0\), as required.
+\end{proof}
+
+\section{The observed and permuted sums}\label{app:clt}
+Suppose that \(F\) vanishes at every location we use. Can we still
+reject independence more often than the nominal level would suggest?
+We have to compare the fluctuations in the original pairing with
+those after permutation. The rank depends on all \(B+1\) scores
+computed from the same observations, so we need their joint limit.
+
+We take independent copies \((U_i,V_i)\) of \((U,V)\). At the
+\(\ell\)th location we multiply two centred exponentials. We allow
+more generally any centred complex functions \(A_\ell,D_\ell\) of
+\(U,V\), respectively, with \(\E A_\ell D_\ell=0\), \(1\le\ell\le d\).
+We write \(\mathbf A=(A_\ell)_\ell,\mathbf D=(D_\ell)_\ell\), with
+\(\mathbf A_i=(A_{i\ell})_\ell,\mathbf D_i=(D_{i\ell})_\ell\)
+for observation \(i\). To keep both parts of each product we list
+the real and imaginary parts of the \(A_\ell D_\ell\) in a vector
+\(\mathcal X(\mathbf A,\mathbf D)\in\R^{2d}\).
+When the permutation pairs different observations, the second
+factor has the law of a copy \(\mathbf D'\) independent of
+\((\mathbf A,\mathbf D)\). We therefore compare
+\[
+ \Sigma_{\rm obs}=\Cov\mathcal X(\mathbf A,\mathbf D),\qquad
+ \Sigma_{\rm perm}=\Cov\mathcal X(\mathbf A,\mathbf D').
+\]
+With the identity \(\sigma_0\) and the \(B\) independent uniform
+permutations of Section~\ref*{sec:rule} we form the sums
+\[
+ Z_j=m^{-1/2}\sum_i\mathcal X(\mathbf A_i-\overline{\mathbf A},
+          \mathbf D_{\sigma_j(i)}-\overline{\mathbf D}),\qquad 0\le j\le B .
+\]
+The bars denote sample means, which we subtract as in \textup{(\ref*{eq:F})}
+even though the population means vanish.
+
+\begin{lemma}\label{lem:joint}
+Let \(B,d\) be fixed. For a fixed law of \((\mathbf A,\mathbf D)\)
+with bounded components, \(Z_0,\ldots,Z_B\) converge jointly to
+independent centred Gaussian vectors with covariance matrices
+\(\Sigma_{\rm obs},\Sigma_{\rm perm},\ldots,\Sigma_{\rm perm}\),
+respectively. These matrices may be singular.
+
+The conclusion holds with the limiting matrices if the law varies
+with \(m\), provided the following conditions hold. At each \(m\)
+the pairs are independent and identically distributed with
+\(\E A_\ell=\E D_\ell=\E A_\ell D_\ell=0\) for every \(\ell\).
+The two covariance matrices converge, the marginal components have
+uniformly bounded second moments, and their moduli are bounded by
+a deterministic \(m^{o(1)}\).
+\end{lemma}
+\begin{proof}
+On subtracting the sample means we subtract the same vector \(\sqrt m\,\mathcal X(\overline{\mathbf A},\overline{\mathbf D})=\spb(1)\) from each sum, by the bounds on the marginal second moments. We can therefore omit this term and fix the permutations.
+
+Which summands can depend on one another? To record the two observations each summand uses, we assign to indices \(i,j\) the directed edge \(i\to\sigma_j(i)\) with label \(j\). Its expectation is zero, also when the edge is a loop, by the hypothesis \(\E A_\ell D_\ell=0\). Two summands with disjoint sets of endpoints are independent. If they have a common vertex and one has a free endpoint occurring just once in the product, the covariance is zero by centring at this endpoint. This argument applies to a loop and a nonloop meeting at a vertex. We count two coincident loops separately.
+
+The covariance for the identity is \(\Sigma_{\rm obs}\). For a random permutation each nonloop has covariance \(\Sigma_{\rm perm}\). The expected number of fixed points is one. The expected number of directed edges belonging to cycles of length two is \(m(m-1)/[m(m-1)]=1\). For two independent random permutations the expected numbers of coincident and of reversed edges are each one, as we see by summing the matching probabilities. In comparing a random permutation with the identity we need count only its fixed points. Thus the number of exceptional terms is \(\op(1)\) for fixed \(B\). Even if their individual covariances are of order \(m^{o(1)}\), their total contribution divided by \(m\) tends to zero in probability.
+
+To prove joint normality we take any real linear combination of the components of the sums. By the cumulant argument of \citet{Janson}, only connected \(k\)-tuples of edges can contribute to its conditional cumulant of order \(k\). Indeed, disjoint vertex sets correspond to independent families and their mixed cumulants vanish. There are \(O_{k,B}(m)\) connected tuples. We choose the first edge and successively adjoin adjacent edges in a connected ordering, allowing repetitions. At each vertex there are at most \(2(B+1)\) labelled edges. Each joint cumulant is a finite linear combination of products of moments indexed by partitions of \(k\) elements, and is therefore bounded by a constant times \(m^{o(1)}\) before normalisation. After multiplication by \(m^{-k/2}\) the whole cumulant is of order
+\[
+                       O_{k,B,d}(m^{1-k/2+o(1)})=o(1),\qquad k\ge3 ,
+\]
+where the constant may also depend on the linear combination.
+
+From any subsequence we choose a further one on which the conditional covariances converge almost surely. Along this subsequence the conditional moments converge to the Gaussian moments. Since these determine the distribution, bounded convergence for the conditional characteristic functions gives the asserted joint convergence. The limiting covariance matrix is block diagonal, which proves independence.
+\end{proof}
+
+\subsection{How fast can two locations approach zero?}\label{app:moving}
+
+\begin{proof}[Necessity of \textup{(\ref*{eq:sharpshrink})}]
+Suppose \(a_m>0,\ a_m\to0\) and \(\liminf_m\sqrt m\,a_m^4=0\).
+We shall construct a fixed dependent law for which, along a subsequence,
+the power at \((a_m,\pm a_m)\) tends to \(\alpha\).
+
+We return to the two counters \(X^c,Y^c\) of Example~\ref*{ex:counters}
+with common rate one. At frequency \(b\) their mixed exponent is of
+order \(b^4\). We want to add independent noise whose fluctuations
+overwhelm this contribution along one subsequence. We choose
+\(m_j\ge2^j\) increasing so that, for \(b_j=a_{m_j}\),
+\(\sqrt{m_j}\,b_j^4\le j^{-4}\).
+To produce fluctuations at each \(b_j\) we mix centred Laplace jump
+laws of scales \(1/b_j\) with probabilities \(w_j=6/(\pi^2j^2)\).
+We let \(L,L'\) be independent rate-one compound Poisson processes
+with this jump law, independent of the counters, and put
+\[
+                   X=L+X^c,\qquad Y=L'+Y^c .
+\]
+The common jumps give dependence. The mixture is chosen once for the
+whole sequence. We again take unit increments, using the time change
+\(t\mapsto t/\delta\) for a prescribed step \(\delta\).
+To measure the noise we put \(m=m_j,\ b=b_j\) and use the variance
+\(q_j=1-|\E e^{\ii b L_1}|^2\). At \(b=b_j\) the \(j\)th Laplace component
+has characteristic function \(1/(1+(b/b_j)^2)=1/2\), while every
+other component contributes at most one. By the compound Poisson
+formula \(|\E e^{\ii b L_1}|\le e^{-w_j/2}\), so
+\(q_j\ge1-e^{-w_j}\ge c/j^2\) for a constant \(c>0\). In particular
+\begin{equation}\label{eq:shrinksmall}
+       \frac{\sqrt m\,b^4+b+m^{-1/2}}{q_j}\longrightarrow0,
+\end{equation}
+since \(b\le j^{-1}m^{-1/8}\).
+
+We compare the discrepancies for \(X,Y\) and for \(L,L'\) on the
+same probability space with the same permutations. For either sign
+write \(A,D\) for the population-centred exponentials of the two
+increments at \(b,\pm b\) and use a superscript \(0\) for \(L,L'\).
+Since \(|e^{\ii bx}-1|\le b|x|\) and the counters have finite second
+moments, we have
+\[
+ \|A-A^0\|_2+\|D-D^0\|_2=O(b),\qquad
+ \|AD-A^0D^0\|_2=O(b),
+\]
+where the last inequality follows from boundedness.
+The mean of \(A^0D^0\) is zero. The ratio of the joint characteristic
+function to the product of its marginals for \(X,Y\) is
+\(\exp\{(1-\cos b)^2\}\), by independence and the calculation for
+the counters. Hence \(|\E AD|=O(b^4)\).
+Taking averages of the independent product differences and subtracting
+the products of the two sample means gives
+\[
+ \widehat F_m(b,\pm b)-\widehat F_m^{\,0}(b,\pm b)
+          =O(b^4)+\op(b/\sqrt m)+\op(1/m).
+\]
+Indeed, each sample mean of a population-centred exponential is
+\(\op(m^{-1/2})\).
+
+For a uniform permutation \(\sigma\) we subtract the two permuted
+averages by changing first one column and then the other. In each
+term we have a sample-centred column of differences and a bounded
+sample-centred column. The mean squared modulus of the former has
+expectation \(O(b^2)\), since sample centring can only decrease it. Thus by
+\textup{(\ref*{eq:complexperm})} the unconditional second moment of each term is
+\(O(b^2/m)\), on taking expectations and using the uniform bound for
+the other column. The permuted difference is therefore \(\op(b/\sqrt m)\).
+By \eqref{eq:shrinksmall}, multiplication by \(\sqrt m/q_j\) makes
+all these differences tend to zero in probability, jointly for the
+two signs and the \(B+1\) pairings.
+
+Finally, for \(L,L'\) we divide both centred exponentials at each point
+by \(\sqrt{q_j}\). They have second moment one and modulus at most
+\(Cj=m_j^{o(1)}\). By independence the two covariance matrices of
+Lemma~\ref{lem:joint} coincide and their trace is two, one for each
+sign. We choose a further subsequence on which this common matrix
+converges. The lemma gives independent, identically distributed
+Gaussian limits for the scaled vectors of discrepancies. The same
+limits therefore hold for \(X,Y\). Their squared norms have no atoms
+since the limiting trace is two. Multiplication of the scores by
+\(m/q_j^2\) leaves the ranks unchanged, so the limiting rank is
+uniform on \(1,\ldots,B+1\). With the independent randomisation in
+\textup{(\ref*{eq:p})} the rejection probability tends to \(\alpha\), as required.
+\end{proof}
+
+
+\subsection{Calculation of the power at two fixed zeros}\label{app:spectral}
+To see how much power we can have at a zero of \(F\), we return to
+the rate-one compound Poisson marginals with uniform jumps on
+\(\{\pm1,\pm2,\pm3\}\). We give the processes identical jumps of
+magnitude \(k\) at the same times and keep the other jumps independent.
+For \((a,k,\delta)=(\pi/6,3,1)\) or \((\pi/2,1,1/3)\) we have
+\(F(a,a)=0\), since \(ak=\pi/2\). To calculate the covariance matrices
+in Lemma~\ref{lem:joint} we also need the characteristic functions
+at multiples of \(a\). We write
+\begin{align*}
+ b_j&=\exp\{\delta(\tfrac13\textstyle\sum_{s=1}^3\cos(jas)-1)\},\\
+ F_{jl}&=b_j b_l\{\exp[\tfrac\delta3(\cos((j+l)ak)-\cos(jak)-\cos(lak)+1)]-1\}.
+\end{align*}
+Thus \(b_j\) is the marginal characteristic function at \(ja\) and \(F_{jl}\) is the discrepancy at \((ja,la)\). We write \(Z=(e^{\ii aU}-b_1)(e^{\ii aV}-b_1)\). By symmetry its
+real and imaginary parts have diagonal covariance matrix. We can
+recover their variances from their sum \(v=\E|Z|^2\) and difference
+\(p=\E Z^2\). We use the subscript zero for independent marginals. Multiplying out and using \(F_{11}=0\) we obtain
+\[
+ v_0=(1-b_1^2)^2,\quad p_0=(b_2-b_1^2)^2,\quad
+ v=v_0+2b_1^2 F_{1,-1},\quad p=p_0+F_{22}-4b_1F_{21}.
+\]
+The two eigenvalues are \((v\pm p)/2\). For eigenvalues \(l_1,l_2>0\) we can calculate the probability that the squared length of the limiting Gaussian vector exceeds \(t\) by passing to polar coordinates. We obtain
+\[
+ \E_\theta\exp\{-t/[2(l_1\cos^2\theta+l_2\sin^2\theta)]\},
+\]
+where \(\theta\) is uniform on \([0,2\pi]\). We use the eigenvalues for the permutation in this formula and take for \(t\) the squared length of the original limiting vector. Denoting the resulting probability by \(q_{\rm perm}(t)\), we average \(\PP\{\mathrm{Bin}(99,q_{\rm perm}(t))\le4\}\) over this last vector. Increasing both quadrature orders from 64 to 128 changes each answer by less than \(10^{-10}\).
+The limiting rejection percentages for the positive location alone
+are \(13.084\) and \(8.726\), respectively.
+
+\subsection{Power at a location tending to zero}\label{app:stable}
+In Table~\ref*{tab:moving} we change the location as the record grows.
+Both variances then tend to zero. To compare their rates we start
+with \(\beta=1/2\) and put \(a=m^{-1/8}\). We write
+\(b(t)=e^{-|t|-\sqrt{|t|}}\) for the marginal characteristic function
+and \(\omega=1-b(a)^2\) for the variance of each exponential. The exponent of the common Cauchy process is additive for arguments of the same sign. Hence the characteristic function factorises at all the positive harmonics. Repeating the previous calculation with the same notation for \(v,p\) we get
+\[
+ v_0=\omega^2,\quad p_0=p=(b(2a)-b(a)^2)^2,\qquad
+ v=\omega^2+2b(a)^2 F(a,-a).
+\]
+Since \(\omega\sim2\sqrt a,\ b(2a)-b(a)^2\sim(2-\sqrt2)\sqrt a\) and \(F(a,-a)\sim2a\), dividing each centred exponential by \(\sqrt \omega\) gives \(v/v_0\to2\) and \(p/v_0\to\rho_*=(1-1/\sqrt2)^2\). The corresponding limits after permutation are \(1,\rho_*\).
+
+We need a slight modification of the proof of Lemma~\ref{lem:joint}. Each normalised exponential has second moment one and each product is bounded by \(4/\omega=O(m^{1/16})\). Thus the exceptional terms in the covariance contribute \(\op(m^{-1+2/16})\), and the bound for the cumulant of order \(k\ge3\) becomes \(O_k(m^{1-k/2+k/16})=o(1)\). The correction for the sample means is still \(\spb(1)\). We obtain eigenvalues \((2\pm\rho_*)/2\) for the original sum and \((1\pm\rho_*)/2\) for the permuted sums. The integration in Supplement~\ref{app:spectral} gives \(21.766\%\).
+
+What happens to the power at the same positive point if we change
+the index of the stable processes? The discrepancy at this point
+remains zero, but the limiting probability of rejection can be as
+large as one.
+
+\begin{proposition}[One positive location in the example of Table~\ref*{tab:moving}]\label{th:movingzero}
+Take unit increments of \(X=Z+L,\ Y=Z+L'\), where \(Z,L,L'\)
+are independent L\'evy processes, \(Z\) is standard symmetric Cauchy and the two
+other processes have characteristic function \(e^{-|t|^\beta}\)
+at time one, \(0<\beta\le2\). Use just \((a,a)\), \(a=m^{-1/8}\),
+in \textup{(\ref*{eq:longscore})}, with \(B\) fixed and \(1/(B+1)\le\alpha<1\).
+Then
+\[
+ \lim_{m\to\infty}\PP(p_m\le\alpha)=
+ \begin{cases}
+  \alpha,&0<\beta<1/2,\\
+  \pi_{B,\alpha},&\beta=1/2,\\
+  1,&1/2<\beta\le2 .
+ \end{cases}
+\]
+Here \(\pi_{B,\alpha}\) is the rejection probability in \textup{(\ref*{eq:p})}
+for independent squared Gaussian norms with the eigenvalues just
+calculated, using \((2\pm\rho_*)/2\) for the original pair and
+\((1\pm\rho_*)/2\) for each permutation. Thus
+\(\pi_{99,0.05}\simeq0.21766\).
+\end{proposition}
+
+\begin{proof}
+We write \(b(t)=e^{-|t|-|t|^\beta}\), \(\omega=1-b(a)^2\), and denote the
+two population-centred exponentials at \(a\) by \(A,D\). As before
+\(\E AD=0\) and
+\[
+ v=\E|AD|^2=\omega^2+2b(a)^2e^{-2a^\beta}(1-e^{-2a}),\qquad
+ p=\E(AD)^2=(b(2a)-b(a)^2)^2 .
+\]
+Replacing \(D\) by an independent copy gives \(v_0=\omega^2,\ p_0=p\).
+The second term of \(v\) is asymptotic to \(4a\), whereas
+\(\omega\sim2(a+a^\beta)\).
+
+For \(0<\beta<1/2\), \(v/v_0\to1\) and
+\(p/v_0\to(1-2^{\beta-1})^2\), by expansion at zero. We divide each
+exponential after centring by \(\sqrt \omega\). The products are now
+bounded by \(4/\omega=O(m^{\beta/8})\), so the preceding cumulant
+estimates for \(\beta=1/2\) apply here as well. The limiting
+covariance matrices for the original observations and their
+permutations coincide, with trace one. The limiting squared norms
+are independent, identically distributed and have no atoms. This
+gives the first assertion. The calculation preceding the proposition
+gives the second.
+
+For \(1/2<\beta\le2\) we have \(\omega^2=o(a)\), \(v\sim4a\) and
+\(|p|\le \omega^2\) by \(|\E A^2|\le \omega\) and \(p=p_0\).
+The covariance matrix of the real and imaginary parts of
+\(AD/\sqrt v\) consequently tends to \(I_2/2\).
+Since \(|AD|\le4\) and \(mv\to\infty\), the Lindeberg condition
+holds for every real linear combination of these two coordinates.
+The correction for sample centring on this scale is
+\(\sqrt{m/v}\,\bar A\bar D=\op(\omega/\sqrt{mv})=\spb(1)\).
+Hence, identifying a complex number with its two real coordinates,
+\[
+             \sqrt{m/v}\,\widehat F_m(a,a)
+                       \law N_2(0,I_2/2).
+\]
+On the other hand each sample variance of the exponentials is
+\(\op(\omega)\), since its expectation is at most \(\omega\). By
+\textup{(\ref*{eq:complexperm})}, conditionally on the observations,
+\[
+ \E_\sigma\left[\frac m v |\widehat F_m^\sigma(a,a)|^2\right]
+            =\op(v_0/v)=\spb(1).
+\]
+For any \(\eps>0\), the conditional probability of exceeding
+\(\eps\) therefore tends to zero in probability by Markov's inequality.
+These probabilities are bounded by one, so their expectations tend to
+zero. As \(B\) is fixed the maximum permuted squared modulus on this
+scale tends to zero in probability. The limiting original
+squared norm is strictly positive almost surely. Thus with probability
+tending to one we have \(p_m=W_{\rm tie}/(B+1)\le\alpha\).
+\end{proof}
+
+\paragraph{Holding the positive location fixed.}
+For \(\beta=1\) we obtained limiting power one. What if we stop
+moving the location? We fix \(a>0\) and let \(m\to\infty\) keeping
+only \((a,a)\).
+In the proof above \(p=p_0=0\). By \textup{(\ref*{eq:zerolimit})}, on dividing
+the limiting squared norms by \(v_0\) we have independent exponentials
+of means \(v/v_0\) for the original and one for each permutation.
+At \(B=99,\ \alpha=0.05\) the original must exceed the fifth largest
+of the 99 others. By the lack of memory of the exponential distribution,
+the successive spacings up to this order statistic are independent
+exponentials of rates \(99,98,\ldots,5\). Taking its Laplace transform
+at \(v_0/v\) gives the limiting rejection probability
+\[
+                   \prod_{j=5}^{99}\frac{j}{j+v_0/v}.
+\]
+For \(a=512^{-1/8}\) and \(a=(2^{24})^{-1/8}\) the values are
+\(6.651\%\) and \(27.303\%\), respectively. Each is a limit at a
+fixed argument. Neither is a finite-sample power in Table~\ref*{tab:moving}.
+
+\paragraph{Simulation of the stable components.}
+To simulate the increment for \(\beta=1/2\) we took independent standard Cauchy and standard normal variables \(C,G\), respectively, and formed \(C/(2G^2)\). Indeed, putting \(I(t)=\E e^{-t^2/(2G^2)}\), differentiating for \(t>0\) and making the substitution \(x=t/y\) in the half-normal integral, we obtain \(I'(t)=-I(t)\). Since \(I(0)=1\), conditioning on \(G\) gives the required characteristic function \(I(\sqrt{|u|})=e^{-\sqrt{|u|}}\). For \(\beta=1/4\), we took another independent standard normal \(G'\) and
+multiplied \(C/(2G^2)\) by \(W_0^2\), where \(W_0=1/(2{G'}^2)\).
+Conditioning on \(G'\) gives \(\exp(-W_0\sqrt{|u|})\). Its mean is
+\(I(|u|^{1/4})=\exp(-|u|^{1/4})\). In simulating very large increments
+of absolute value exceeding \(10^5\) we formed the phases again from
+the component draws using 70 decimal digits before reduction modulo
+\(2\pi\). This preserves the contribution of the common component
+when the independent summand is large.
+
+\subsection{Two locations escaping to infinity}\label{app:large}
+We have seen that a moving location can give consistency even when
+\(F\) vanishes there at every sample size. Can we also lose all power
+above level when \(F\) never vanishes at our locations? We take unit
+increments (\(\delta=1\)) of two standard Brownian motions with
+correlation \(0<r<1\). Then
+\[
+ F(a,\pm a)=e^{-a^2}(e^{\mp ra^2}-1)\ne0\qquad(a>0).
+\]
+We take \(a=m\), or choose \(a\) independently and uniformly on \([m,m+1]\). In either case the power of the test based on the two locations tends to \(\alpha\).
+
+To see what the test can distinguish, we compare the observed phases
+with two independent uniform phases. On the two-dimensional torus
+the law of \((aU,aV)\bmod 2\pi\) has Fourier coefficients
+\[
+ e^{-a^2(k^2+2rk\ell+\ell^2)/2}
+ \le e^{-c a^2(k^2+\ell^2)},\qquad c=(1-r)/2,\quad k,\ell\in\mathbb Z .
+\]
+For \(a\ge1\) the sum of the coefficients excluding the origin is bounded by \(C_r e^{-ca^2}\), where
+\(C_r=\sum_{(k,\ell)\ne(0,0)}e^{-c(k^2+\ell^2-1)}<\infty\).
+By absolute convergence and uniqueness of the Fourier coefficients, the density with respect to uniform probability differs from one by at most \(C_r e^{-ca^2}\). Writing the difference of the two product measures as a telescoping sum we obtain, for \(m\) pairs and \(a\ge m\), the bound \(m C_r e^{-cm^2}\) for their total variation distance. To calculate the statistic and all the ranks we need only these phases and the independent randomisation. For uniform phases the columns are independent and the rejection probability is exactly \(\alpha\). The bound tends to zero uniformly for \(a\ge m\), which proves our assertion for both choices of \(a\).
+
+\section{Proofs for the Gaussian processes}\label{app:gauss}
+
+\subsection{Spaced triples and the two tests}\label{app:approx}
+How accurately must we approximate each column by a Gaussian one?
+For the squared products in \textup{(\ref*{eq:stat})} we need control
+of an average. For the linear sum we need a further factor \(\sqrt m\).
+We obtain it by controlling the error in every direction, then using
+the independence of the columns at \(r=0\).
+
+\begin{proof}[Proof of Lemma~\ref*{lem:rows}]
+We first check how spacing the triples affects the correlation
+matrix \(\Gamma\) of a column of driver differences. Taking the second difference
+in each of the two arguments of \textup{(\ref*{eq:covG})}, we obtain for the
+correlation of two second differences taken \(k\) mesh intervals apart
+\[
+ \gamma_H(k)=
+ -\frac{|k+2|^{2H}-4|k+1|^{2H}+6|k|^{2H}-4|k-1|^{2H}+|k-2|^{2H}}
+       {2(4-2^{2H})}.
+\]
+The fourth difference in the numerator is \(O(|k|^{2H-4})\) as
+\(|k|\to\infty\). Since \(\Gamma_{ij}=\gamma_H(\ell(i-j))\), summing
+absolute values along each row gives
+\[
+ \|\Gamma-I\|_{\rm op}
+ \le 2\sum_{k\ge1}|\gamma_H(k\ell)|=O_H(\ell^{2H-4})=o(1).
+\]
+Hence for all sufficiently large \(n\) the matrix \(\Gamma\) is positive
+definite and \(\|\Gamma^{1/2}-I\|_{\rm op}=o(1)\). Multiplying both
+columns by \(\Gamma^{-1/2}\), we obtain two Gaussian vectors \(a,b\)
+with covariance matrices \(I\) and cross-covariance matrix \(rI\).
+This also holds for \(|r|=1\).
+
+\emph{The approximation of one column.}
+We start with \(r=0\) and one driver \(G\), with \(X_t=f(t,G_t)\).
+To justify a Taylor bound we first reduce to bounded derivatives
+through order two. We fix a sufficiently large \(L\).
+By compactness there is a time interval about \(t_*\) on which \(f\) is
+twice continuously differentiable for \(|x|\le L+2\). We multiply \(f\) by
+a smooth function supported in the interior of this rectangle and equal
+to one on a smaller rectangle containing
+\(\{t_*\}\times[-L-1,L+1]\) in its interior. We extend the product by zero.
+By continuity of the paths, on \(\{|G_{t_*}|\le L\}\) all the required
+values eventually lie in the smaller rectangle almost surely. By choosing
+\(L\) large we make the probability of the exceptional set arbitrarily
+small. Until we remove this restriction we denote the modified function
+and process by \(f,X\) and work \emph{before} dividing by the derivative.
+
+To separate the slope error from the Taylor remainder we represent
+the finitely many readings as
+\(G_t=\langle h_t,Z\rangle\), where \(Z\) is a standard normal vector.
+Writing \(\xi_i=\langle k_i,Z\rangle\), we have
+\(\langle k_i,k_j\rangle=\Gamma_{ij}\). Put \(t_i=j_i/n\) and
+\(A=f_x(t_*,G_{t_*})\). Expanding at \((t_i,G_{t_i})\), we obtain
+\[
+ \widetilde x_i=n^H\Delta^2_{j_i}X/\sigma_H=A\xi_i+e_i+R_i,\qquad
+ e_i=d_i\xi_i,\qquad d_i=f_x(t_i,G_{t_i})-A .
+\]
+The linear term in time cancels. By Taylor's inequality
+\[
+ |R_i|\le C n^H\sum_{j=1}^2(n^{-2}+|G_{t_i+j/n}-G_{t_i}|^2).
+\]
+Using the fourth moments of the increments, \(H\ge1/2\) and \(m/n\to0\),
+we obtain \(\E\|R\|_2^2=O(mn^{-2H})=o(1)\).
+
+How can we show \(\|\E ee^\top\|_{\rm op}=o(1)\) when \(d_i\) and
+\(\xi_i\) depend on the same normal vector? To control \(w^\top e\)
+for a deterministic unit vector \(w\), we introduce
+\(F=\sum_i w_i d_i k_i\). Denoting by \(D\) differentiation with respect
+to \(Z\) and using the Gram matrix of the \(k_i\), we have
+\[
+  \E(\|F\|^2+\|DF\|_{\rm F}^2)
+   \le\|\Gamma\|_{\rm op}\max_i \E(d_i^2+\|Dd_i\|^2)=o(1).
+\]
+Indeed, \(Dd_i=f_{xx}(t_i,G_{t_i})h_{t_i}-f_{xx}(t_*,G_{t_*})h_{t_*}\)
+and \(\|h_t-h_s\|=|t-s|^H\). Since \(\max_i|t_i-t_*|\to0\), the last
+estimate follows by continuity of the paths and boundedness and
+continuity of the derivatives of the modified function.
+
+Since \(w^\top e=Z^\top F\), we subtract the Gaussian integration
+by parts correction and put \(\delta F=Z^\top F-\operatorname{div}F\). By the second-order
+Stein identity \citep[Theorem~2.1]{BZ} we have
+\[
+ \E(\delta F)^2=\E\{\|F\|^2+\operatorname{tr}[(DF)^2]\}
+       \le\E(\|F\|^2+\|DF\|_{\rm F}^2).
+\]
+For smooth \(F\) we obtain the identity by taking \(g=\delta F\) in
+\(\E[(\delta F)g]=\E[F^\top Dg]\), differentiating and applying the
+same formula once more to the individual components. Approximation by
+mollification in each finite dimension gives the result for bounded
+\(C^1\) fields with bounded derivatives. Now, by the definition of \(F\),
+\[
+ w^\top e=\delta F+\sum_i w_i\langle Dd_i,k_i\rangle .
+\]
+To estimate the last sum we take the second difference in one argument
+of \textup{(\ref*{eq:covG})}. For mesh \(1/n\) the second difference of
+\(s\mapsto|s|^{2H}\) is bounded by \(C_H n^{-2H}\). Indeed, by scaling
+we need only consider the second difference with mesh one. On compact
+sets it is bounded by continuity and away from the origin by the bound
+on the second derivative at infinity. Thus
+\(|\langle h_t,k_i\rangle|\le C_H n^{-H}\) uniformly in \(t\).
+It follows that the last sum is \(O(\sqrt m\,n^{-H})=o(1)\).
+Taking the supremum of \(\E(w^\top e)^2\) over all unit vectors \(w\)
+proves our assertion.
+
+\emph{Products of the two columns.}
+We now centre both columns and permute one. With
+\(C=I-\mathbf 1\mathbf 1^\top/m\) and any permutation matrix \(P_\sigma\),
+we write \(P=C P_\sigma C\), so
+\(\|P\|_{\rm op}\le1\). If \(z\) denotes either the normalised Gaussian
+column or the error \(e\) corresponding to the other process, then
+\(z\) is independent of the first error \(e\) and \(\E\|z\|^2=O(m)\).
+Consequently
+\[
+ \E|e^\top Pz/\sqrt m|^2\le
+       \|\E ee^\top\|_{\rm op}\,\E\|z\|^2/m=o(1).
+\]
+The terms containing the Taylor remainders tend to zero in probability
+by the Cauchy--Schwarz inequality. In applying these estimates we take
+the two derivatives at \(t_*\) outside the bilinear forms. We can now
+remove the restriction on \(f,g\) as explained above and divide by the
+original \(A_1,A_2\), since by \textup{(\ref*{eq:slope})} their reciprocals are
+bounded in probability. The estimates hold conditionally on the
+independent permutations, uniformly in their values.
+
+To replace \(\xi=\Gamma^{1/2}a,\eta=\Gamma^{1/2}b\) by \(a,b\)
+we bound the difference \(M=\Gamma^{1/2}P\Gamma^{1/2}-P\). Then \(\|M\|_{\rm op}=o(1)\)
+and by independence
+\[
+ \frac{\E|a^\top M b|^2}{m}
+ =\frac{\|M\|_{\rm F}^2}{m}
+ \le\|M\|_{\rm op}^2=o(1).
+\]
+This proves \textup{(\ref*{eq:lintransfer})} for \(r=0\).
+
+\emph{Fourth moments.}
+For \textup{(\ref*{eq:coupling})} it suffices to consider each process separately.
+By continuity \(\max_i|d_i|=\spb(1)\), and since
+\(m^{-1}\sum_i\xi_i^4=\op(1)\), we have \(m^{-1}\sum_i e_i^4=\spb(1)\).
+Using the eighth moments of the increments in the estimate of the Taylor
+remainder gives \(\max_i\E R_i^4=O(n^{-4H})\) for the modified function.
+Finally, since \(\xi-a=(\Gamma^{1/2}-I)a\), the fourth moment of each
+coordinate of \(\xi-a\) is at most \(3\|\Gamma^{1/2}-I\|_{\rm op}^4\).
+Removing the restriction on the functions and dividing by the original
+derivatives as before, we obtain \textup{(\ref*{eq:coupling})}. This argument
+applies to any \(r\) since the marginal laws remain the same. Jensen's
+inequality gives the corresponding assertion after centring and
+H\"older's inequality then controls the average squared products as in \textup{(\ref*{eq:sqtransfer})}.
+
+\emph{The case of a varying correlation.}
+How do we transfer the bound to \(r_n=O(m^{-1/2})\)?
+For the original functions the error in
+\textup{(\ref*{eq:lintransfer})} depends only on the permutations and on the
+values of each fractional Brownian motion at no more than \(3m+1\) points,
+including \(t_*\). We apply the change of measure to this error. The
+auxiliary event used to restrict the functions need not be determined
+by these observations.
+
+On the range of the common time covariance matrix, of dimension
+\(d\le3m+1\), we apply its inverse square root to each set of observations.
+We obtain \(d\) independent standard normal pairs of correlation \(r_n\)
+and independent permutations. Diagonalising the covariance matrix of
+one pair gives two independent normal variables with variances
+\(1+r_n\) and \(1-r_n\). By integration of the normal densities the
+second moment, under the standard normal law, of the likelihood ratio
+for a centred normal law of variance \(v\in(0,2)\) is
+\([v(2-v)]^{-1/2}\). Consequently the corresponding second moment for
+all the observations used here is
+\[
+ (1-r_n^2)^{-d}=\exp\{O(m r_n^2)\}=O(1).
+\]
+By the Cauchy--Schwarz inequality the probability of each error exceeding
+a fixed positive number in absolute value is therefore at most a constant
+times the square root of the corresponding probability for \(r=0\).
+The latter tends to zero. Summing over the \(B+1\) permutations gives
+\textup{(\ref*{eq:lintransfer})} and completes the proof.
+\end{proof}
+
+\subsection{The rate of detection}\label{app:rate}
+What limits the rate, the unknown transformations or our choice of times?
+We first suppose we can see the drivers themselves at the selected times.
+
+\begin{theorem}\label{th:rate}
+Assume \textup{(\ref*{eq:covG})}--\textup{(\ref*{eq:slope})}, keeping \(f,g,H\) fixed.
+At any finite deterministic set of common observation times let \(d\) be the rank
+of the covariance matrix of the readings of one driver. For every test
+with rejection probability \(\varphi\in[0,1]\) given these observations,
+and \(|r|<1\),
+\begin{equation}\label{eq:gaussbound}
+ |\E_r\varphi-\E_0\varphi|
+ \le \tfrac12\big\{(1-r^2)^{-d}-1\big\}^{1/2}.
+\end{equation}
+The bound applies also to tests of the transformed observations.
+
+For the times used in \textup{(\ref*{eq:rows})} under \textup{(\ref*{eq:window})} the
+following assertions hold.
+\begin{enumerate}
+\item If \(\sqrt m\,r_n\to0\), the difference in \eqref{eq:gaussbound}
+tends to zero for every sequence of tests. If \(\sqrt m\,r_n\) is
+bounded, no sequence of tests with \(\limsup_n\E_0\varphi_n\le\alpha\)
+can have power tending to one.
+\item If \(\sqrt m\,r_n\to h\ne0\) with \(h\) finite, both limiting
+powers in \textup{(\ref*{eq:rankpower})} lie strictly between \(\alpha\) and one.
+If \(\sqrt m\,|r_n|\to\infty\), the power of each test in
+\textup{(\ref*{eq:tests})} tends to one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We multiply by the inverse square root on the range of the covariance
+matrix to recover \(d\) independent standard normal pairs with correlation
+\(r\). To compare the two rejection probabilities we write \(L_r\)
+for their likelihood ratio relative to the law at zero. Diagonalising each pair as in
+the proof of Lemma~\ref*{lem:rows}, we obtain
+\[
+ \E_0 L_r^2=(1-r^2)^{-d},\qquad
+ \E_r L_r^{-2}=\left(\frac{1-r^2}{\sqrt{1-4r^2}}\right)^d
+ \quad (|r|<1/2).
+\]
+The first equality holds for all \(|r|<1\). For the second calculation the two variance ratios are
+\(1/(1+r)\) and \(1/(1-r)\). Since \(\E_0(L_r-1)=0\),
+\[
+ |\E_0[\varphi(L_r-1)]|\le\tfrac12\E_0|L_r-1|.
+\]
+The Cauchy--Schwarz inequality gives \eqref{eq:gaussbound} and also
+\((1-\E_0\varphi)^2\le \E_r(L_r^{-2})(1-\E_r\varphi)\).
+Here \(d\le3m\), even if some of the triples overlap. The logarithms
+of the two second moments are \(O(mr_n^2)\) as \(r_n\to0\), which
+proves (i).
+
+For \(h\ne0\) and \(t>0\) we have
+\(\PP(|N_0+h|>t)>\PP(|N_0|>t)\), as we see by differentiating
+in \(|h|\). Given \(|N_0+h|=t\), the limiting probability of rejection
+by rank is strictly increasing in \(t>0\). Indeed the weights
+\([\alpha(B+1)-k]_0^1\), \(0\le k\le B\), are nonincreasing from one to a
+value less than one, and the binomial success probability decreases
+strictly from one to zero. The binomial average is strictly monotone
+by coupling the trials with the same uniform variables. This proves
+the strict inequalities by Corollary~\ref*{cor:local}.
+
+For the last assertion we show below that,
+for any sequence of correlations,
+\begin{equation}\label{eq:signal}
+ \frac1m\sum_i x_i^\circ y_i^\circ
+   =r_n(1+\spb(1))+\op(m^{-1/2}),\qquad
+ \frac1m\sum_i(x_i^\circ)^2\pr1,\quad
+ \frac1m\sum_i(y_i^\circ)^2\pr1 .
+\end{equation}
+Hence \(mT_m\) tends to infinity in probability if
+\(\sqrt m\,|r_n|\to\infty\), by the first term in \textup{(\ref*{eq:stat})}.
+By \textup{(\ref*{eq:permbound})} each \(mT_m^{(j)}\), \(j>0\), is bounded in
+probability. Since \(B\) is fixed, this proves (ii).
+\end{proof}
+
+Thus \(m^{-1/2}\) is the detection rate for the retained observations.
+On the whole grid \(d\le n\), as the initial values are zero.
+Consequently no test distinguishes \(r_n=o(n^{-1/2})\) from zero.
+For any \(L_n\to\infty\) with \(L_n=o(\sqrt n)\), taking
+\(m=\lfloor n/L_n^2\rfloor\), \(\ell=\lceil L_n\rceil\) in
+\textup{(\ref*{eq:window})} gives the rate \(L_n/\sqrt n\). At \(r_n=c/\sqrt n\),
+however, every choice in \textup{(\ref*{eq:window})} gives limiting power
+\(\alpha\) for both tests. Whether we can attain the rate \(n^{-1/2}\)
+using the whole grid with unknown \(f,g,H\) is a separate question.
+
+\begin{proof}[Proof of \eqref{eq:signal}]
+We allow both \textup{(\ref*{eq:window})} and the fixed spacing of
+Theorem~\ref*{th:adjacent}. In either case the absolute row sums of
+\(\Gamma\) are bounded by \(\sum_{k\in\mathbb Z}|\gamma_H(k)|<\infty\).
+The one-column fourth moment estimates above, stopping before replacing
+\(\xi,\eta\) by \(a,b\), give
+\begin{equation}\label{eq:unwhitened}
+ \frac1m\sum_i\big(|x_i-\xi_i|^4+|y_i-\eta_i|^4\big)=\spb(1).
+\end{equation}
+The means of \(\xi,\eta\) have variances \(O(1/m)\), and each average
+of squares has variance \(2\operatorname{tr}(\Gamma^2)/m^2=O(1/m)\).
+This proves the assertions on the two sample variances.
+
+To estimate the linear sum when \(\sqrt m\,|r_n|\) is large we shall
+work directly with the correlated drivers. We realise both of them
+at the required times as linear functions of a common standard normal
+vector \(Z\), writing \(G^j_t=\langle h^j_t,Z\rangle\),
+\(\xi_i=\langle k_i,Z\rangle,\ \eta_i=\langle l_i,Z\rangle\).
+Then \(\langle k_i,l_i\rangle=r_n\), and by \textup{(\ref*{eq:covG})} the earlier
+estimate for \(|\langle h_t,k_i\rangle|\) applies to either driver and
+either filter vector, uniformly in \(r_n\).
+
+To retain the contribution of the common correlation, we restrict
+\(f,g\) as in the proof of Lemma~\ref*{lem:rows} and set
+\[
+ a_i^*=f_x(t_i,G^1_{t_i}),\qquad b_i^*=g_x(t_i,G^2_{t_i}),\qquad
+ w_i=a_i^*b_i^*\eta_i,\qquad F=m^{-1/2}\sum_i w_i k_i .
+\]
+Since the slopes and their first derivatives are bounded and
+\(\|h^j_{t_i}\|\le1\), we have \(\max_i\E(w_i^2+\|Dw_i\|^2)=O(1)\).
+The Gram matrix bound and the second-order Stein identity give
+\[
+ \E(\delta F)^2
+ \le\frac{\|\Gamma\|_{\rm op}}m\sum_i\E(w_i^2+\|Dw_i\|^2)=O(1).
+\]
+The identity applies also to these fields of at most linear growth
+with derivatives of at most linear growth, by cutting off on expanding
+balls and using Gaussian integrability in each fixed dimension.
+Differentiating \(\eta_i\) gives \(\langle D\eta_i,k_i\rangle=r_n\).
+Consequently
+\[
+ \frac1{\sqrt m}\sum_i a_i^*b_i^*(\xi_i\eta_i-r_n)
+ =\delta F+\frac1{\sqrt m}\sum_i\eta_i
+       \langle D(a_i^*b_i^*),k_i\rangle=\op(1).
+\]
+The last sum with its prefactor is \(\op(\sqrt m\,n^{-H})=\spb(1)\).
+With \(w_i=a_i^*\) in the same calculation we get
+\(m^{-1/2}\sum_i a_i^*\xi_i=\op(1)\), and likewise for \(b_i^*\eta_i\).
+
+By the earlier Taylor bound the two remainders have Euclidean norms
+\(\spb(1)\). Thus on the scale \(m^{-1/2}\) their contributions to the
+sum of products are \(\spb(1)\) by Cauchy--Schwarz, and so is the
+correction for the sample means. Removing the restriction, the average
+of \(a_i^*b_i^*\) differs from \(A_1A_2\) by \(\spb(1)\) by continuity.
+Indeed each marginal law is fixed, so the maximum variation of each
+slope over the shrinking window tends to zero in probability for every
+sequence \(r_n\). Dividing by \(A_1A_2\) is legitimate since its
+reciprocal is bounded in probability by the same marginal argument
+and \textup{(\ref*{eq:slope})}. This proves \eqref{eq:signal}.
+\end{proof}
+
+\subsection{Fixed spacing and the correction for adjacent differences}\label{app:adjacent}
+
+When we keep the spacing fixed, we can still remove the unknown
+slopes. We now have to track the correlations that remain within each
+column and see which of them survive permutation.
+
+\begin{proof}[Proof of Theorem~\ref*{th:adjacent}]
+For fixed \(r\), \eqref{eq:signal} and the boundedness in probability
+of the empirical fourth moments from \eqref{eq:unwhitened} give
+\(T_m\pr r^2\). For \(r_n=O(m^{-1/2})\) the analogue of
+\textup{(\ref*{eq:lintransfer})} before changing the Gaussian covariance to the identity is
+\[
+ m^{-1/2}\sum_i(x_i^\circ y_{\sigma(i)}^\circ-
+                \xi_i^\circ\eta_{\sigma(i)}^\circ)=\spb(1)
+\]
+jointly for our \(B+1\) permutations. Indeed the calculation for
+independent columns in Lemma~\ref*{lem:rows} up to the replacement of
+\(\xi,\eta\) by \(a,b\) uses only boundedness of \(\|\Gamma\|_{\rm op}\),
+the shrinking window and \(\sqrt m\,n^{-H}\to0\). The same likelihood
+argument on at most \(3m+1\) times transfers the error to \(r_n\).
+For squared products we use \eqref{eq:unwhitened} and H\"older's
+inequality as in \textup{(\ref*{eq:sqtransfer})}.
+
+To separate the common signal from the noise we write
+\(\eta=r_n\xi+\sqrt{1-r_n^2}\,z\), where \(\xi,z\) are independent
+with law \(\mathcal N(0,\Gamma)\). We use the permutation
+matrix \(P_j\) with \((P_jz)_i=z_{\sigma_j(i)}\), so \(P_0=I\). Conditionally
+on \(\xi\) and the permutations, the variables
+\(m^{-1/2}\xi^\top P_jz\) are jointly Gaussian with zero means and
+covariances
+\[
+ \frac1m\xi^\top P_j\Gamma P_k^\top\xi
+   =\frac1m\operatorname{tr}(\Gamma P_j\Gamma P_k^\top)
+        +\op(m^{-1/2}).
+\]
+Indeed, conditional on the permutations, symmetrising the matrix of
+the quadratic form gives
+\[
+ \Var\left(m^{-1}\xi^\top P_j\Gamma P_k^\top\xi\mid P_j,P_k\right)
+ \le 2\|\Gamma^{1/2}P_j\Gamma P_k^\top\Gamma^{1/2}\|_{\rm F}^2/m^2
+ \le 2\|\Gamma\|_{\rm op}^4/m .
+\]
+
+For \(j=k=0\) the normalised trace equals
+\[
+ 1+2\sum_{l=1}^{m-1}(1-l/m)\gamma_H(sl)^2\longrightarrow\tau^2.
+\]
+For \(j=k>0\) its diagonal contribution is one. The expected absolute
+value of the remaining part is at most
+\[
+ \frac{(\sum_{i\ne l}|\Gamma_{il}|)^2}{m^2(m-1)}=O(1/m),
+\]
+since a pair of distinct indices is taken uniformly to a pair of
+distinct indices. For \(j\ne k\) we can suppose \(k>0\) by symmetry.
+Given \(P_j\), the expected absolute value of the normalised trace
+is at most \(m^{-2}\sum_{i,l}|(\Gamma P_j\Gamma)_{il}|=O(1/m)\)
+by the absolute row sum bound. Taking expectations of the conditional
+characteristic functions gives independent centred normal limits with
+variances \(\tau^2,1,\ldots,1\).
+
+Further, \(m^{-1}\xi^\top P_j\xi\) tends in probability to one for
+\(j=0\) and to zero otherwise, by \textup{(\ref*{eq:permvar})} and the marginal
+mean and variance bounds above. Multiplication by \(\sqrt m\,r_n\)
+therefore adds \(h\) only to the first normal variable. Centring changes
+each linear sum on this scale by \(\sqrt m\,\bar\xi\bar\eta=\spb(1)\).
+
+Under independence the average of \(\xi_i^2\eta_{\sigma(i)}^2\)
+has expectation one and variance \(O(1/m)\) for every given permutation.
+Indeed for indices \(i,l\) the covariance of the squared products is
+\(2a+2b+4ab\), where \(a=\Gamma_{il}^2\) and
+\(b=\Gamma_{\sigma(i)\sigma(l)}^2\). Summing gives \(O(m)\).
+Convergence to one transfers to \(r_n\) by the likelihood bound,
+and centring has no effect on the limit by H\"older's inequality.
+Substitution in \textup{(\ref*{eq:stat})} gives \textup{(\ref*{eq:adjlimit})}.
+The rank and cutoff calculations are those of Corollary~\ref*{cor:local}.
+When \(\tau>1\) and \(h=0\), \(|\tau N_0|>|N_0|\) almost surely,
+giving the strict increase in the rejection probabilities as in the
+proof of Theorem~\ref{th:rate}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref*{cor:adjcorrect}]
+We estimate the scaling exponent without knowing the slope by
+comparing the two meshes \(1/n,2/n\). Applying the one-column
+calculation of Lemma~\ref*{lem:rows} gives
+\[
+ n^{2H}Q(U)/m\pr A_1^2\sigma_H^2,\qquad
+ n^{2H}Q(U^{[2]})/(m-2)\pr 2^{2H}A_1^2\sigma_H^2 .
+\]
+Indeed the two sets of starting points lie in the same shrinking
+interval. For the second mesh the normalised correlations at lag \(k\)
+are \(\gamma_H(k/2)\), using the same formula at real arguments.
+They are absolutely summable by the fourth difference estimate.
+Thus the Gaussian mean tends to zero in probability and the variance
+of the average square is \(O(1/m)\). The Taylor and fourth moment
+estimates are unchanged apart from constant factors.
+
+The common random factor is positive almost surely, proving consistency
+of \(\widehat H\). The fourth difference estimate is uniform on compact
+subintervals of \([1/2,1)\), so that the series in \textup{(\ref*{eq:adjtau})}
+is locally uniformly convergent. Hence \(\widehat\tau^2\pr\tau^2(H,1)\).
+In the proof of \textup{(\ref*{eq:adjlimit})} the first squared term comes from
+the linear sum and the remaining term tends to one. Dividing only
+that squared term by \(\widehat\tau^2\) gives the asserted powers.
+For the last claim apply \eqref{eq:signal}, valid also for fixed \(s\),
+and \textup{(\ref*{eq:permbound})} as in Theorem~\ref{th:rate}.
+\end{proof}
+
+Can we count on exact level for a finite mesh? We take
+\(m=4,\ n=10,\ B=1,\ \alpha=1/2\) and independent Brownian drivers.
+We choose polynomials \(p,q\) whose four retained second differences are
+\((1,-1,0,0)\) and \((0,0,1,-1)\), respectively. We may prescribe two
+initial values, recover the others by recursion and interpolate.
+We set \(f(t,x)=p(t)+\eps x,\ g(t,x)=q(t)+\eps x\) with \(\eps>0\).
+As \(\eps\downarrow0\), the corrected observed statistic tends to zero
+since \(\widehat\tau^2\ge1\). The uncorrected permuted statistic has
+a positive limit whenever the two supports overlap, an event of
+probability \(5/6\). Thus the upper limit of the rank rejection
+probability is at most \(1/6\), and the cutoff rejection probability
+tends to zero.
+
+\subsection{Attaining the power bound}\label{app:efficient}
+
+\begin{proof}[Completion of the proof of Theorem~\ref*{th:efficiency}]
+In the paper we bounded the power obtainable from the drivers
+themselves. We now construct tests from the observed paths that
+attain that bound.
+
+\emph{Adjacent observations.}
+How much do we lose by adding \(\lambda_m\) to the diagonal? We
+first suppose we know \(H\), write \(\Gamma=\Gamma(H)\) and
+\(M_0=M(H)=(\Gamma+\lambda_m I)^{-1}\), and show that
+\begin{equation}\label{eq:whitetrace}
+ m^{-1}\operatorname{tr}\{(\Gamma M_0)^p\}\longrightarrow1,\qquad p=1,2.
+\end{equation}
+By \textup{(\ref*{eq:spectralid})}, stationarity of the increments and scaling,
+for any \(w\in\R^m\) we have
+\[
+ w^\top\Gamma w
+ =\frac{C_H}{2\sigma_H^2}\int_\R
+    \left|\sum_{j=1}^m w_j e^{\ii jt}\right|^2
+       (2-2\cos t)^2 |t|^{-1-2H}\dd t
+ \ \ge\ c_H \|L_m w\|_2^2,\qquad c_H>0,
+\]
+where \((L_m w)_j=2w_j-w_{j-1}-w_{j+1}\), \(w_0=w_{m+1}=0\).
+For the inequality we restrict the integral to \([-\pi,\pi]\), bound
+the weight below by \(\pi^{-1-2H}\), and apply Parseval's identity,
+dropping the two outer coefficients. The sine vectors with entries
+\(\sin(jl\pi/(m+1))\), \(1\le j\le m\), give the eigenvalues
+\(2-2\cos(l\pi/(m+1))\), \(1\le l\le m\), of \(L_m\).
+By the variational principle the \(l\)-th smallest eigenvalue of
+\(\Gamma\) is at least \(c'_H(l/(m+1))^4\).
+Hence at most \(O_H(m\eps^{1/4})\) eigenvalues are below \(\eps\).
+The remaining eigenvalues \(t\) satisfy
+\(1\ge t/(t+\lambda_m)\ge\eps/(\eps+\lambda_m)\).
+Letting \(m\) tend to infinity and then \(\eps\) to zero proves
+\eqref{eq:whitetrace}.
+
+To account for estimating \(H\), we compare \(\widehat M=M(\widehat H)\) with \(M_0\).
+We use \(x,y,\xi,\eta\) as in Lemma~\ref*{lem:rows}, now with
+adjacent differences. For arbitrary
+\(r_n\), the marginal estimates give
+\begin{equation}\label{eq:whiterates}
+ m^{-1/2}(\|x-\xi\|_2+\|y-\eta\|_2)=\op(b_m),
+ \qquad |\widehat H-H|=\op(b_m).
+\end{equation}
+Indeed, after the restriction to bounded derivatives in the proof of
+Lemma~\ref*{lem:rows}, the maximal change of either spatial derivative
+is \(\op((m/n)^H)\) by the mean value theorem, stationary increments,
+self-similarity and continuity of the driver. The root mean square
+Taylor remainder is \(\op(n^{-H})\) on both meshes. The averages of
+the standardised Gaussian squares on either mesh are
+\(1+\op(m^{-1/2})\), by the variance estimates of
+Corollary~\ref*{cor:adjcorrect}, and their sample means are
+\(\op(m^{-1/2})\) for the unsquared readings. Thus, by
+Cauchy--Schwarz and the contraction property of centring,
+\(Q(U^{[2]})/Q(U)=2^{2H}(1+\op(b_m))\) with probability tending to one.
+Here and below we remove the restriction before dividing by the
+slopes. Their reciprocals are bounded in probability, even when the
+correlation varies. Taking logarithms and projecting onto the
+specified interval, which eventually contains \(H\), proves
+\eqref{eq:whiterates}.
+
+On a compact neighbourhood of \(H\) in \([1/2,1)\) with upper endpoint
+\(H'<1\), the derivatives \(\partial_u\gamma_u(j)\) are uniformly
+summable in \(j\). For \(j\ge3\), four successive applications of
+the fundamental theorem of calculus to the fourth difference of
+\(t^{2u}\) and its \(u\)-derivative give a bound
+\(C j^{2H'-4}(1+\log j)\). The remaining terms are smooth, with
+\(0^{2u}\) identically zero. Thus the absolute row sum bound gives
+\(\|\Gamma(\widehat H)-\Gamma\|_{\rm op}=\op(b_m)\).
+Both inverses have norm at most \(1/\lambda_m\). The identity
+\(\widehat M-M_0=\widehat M(\Gamma-\Gamma(\widehat H))M_0\) yields
+\[
+ \|\widehat M-M_0\|_{\rm op}=\op(b_m/\lambda_m^2)=\spb(1).
+\]
+Since \(\Gamma(\widehat H)\widehat M=I-\lambda_m\widehat M\), its distance in
+operator norm from \(\Gamma M_0\) tends to zero in probability.
+Both are contractions, so \eqref{eq:whitetrace} gives \(q_m(\widehat H)\pr1\).
+In particular, \(q_m(\widehat H)>0\), since the preceding spectral lower bound
+holds at every admissible Hurst parameter.
+
+\emph{The mixed product.}
+We estimate the inverse from the same data that enter the product.
+To separate the errors by column we put \(r=r_n\), \(s=\sqrt{1-r^2}\),
+and write
+\[
+ \frac{x^\top\widehat M y-\xi^\top M_0\eta}{\sqrt m}
+ = w^\top y+\xi^\top v,\qquad
+ w=\frac{\widehat M x-M_0\xi}{\sqrt m},\quad
+ v=\frac{M_0(y-\eta)}{\sqrt m}.
+\]
+By \eqref{eq:whiterates}, \(\|\xi\|_2=\op(\sqrt m)\), and the
+inverse bounds,
+\(\|w\|_2=\op(b_m/\lambda_m+b_m/\lambda_m^2)=\spb(1)\)
+and \(\|v\|_2=\op(b_m/\lambda_m)=\spb(1)\).
+The vector \(v\) depends on the second driver alone. Given this
+driver, \(\xi\) has mean \(r\eta\) and covariance \(s^2\Gamma\).
+Consequently \(\xi^\top v=\spb(1+\sqrt m\,|r|)\), by conditional
+Chebyshev's inequality and \(\|\eta\|_2=\op(\sqrt m)\).
+
+For the first term, \(w\) depends on the first driver alone. We realise
+\(G^2=rG^1+sG^0\) with \(G^0\) independent of \(G^1\), and let
+\(\zeta\) be the standardised second differences of \(G^0\).
+Before dividing by \(A_2\) we have, for the restricted function \(g\),
+\[
+ \frac{n^H V_i}{\sigma_H}
+ =d_i(r\xi_i+s\zeta_i)+R_i,\qquad d_i=g_x(t_i,G^2_{t_i}),
+ \qquad \|R\|_2=\spb(1).
+\]
+The terms in \(r\xi_i\) and \(R_i\), summed against \(w_i\), are
+\(\spb(1+\sqrt m\,|r|)\) by Cauchy--Schwarz. To handle the remaining
+term fix \(G^1\). In the Gaussian representation of \(G^0\) write
+\(\zeta_i=\langle k_i,Z\rangle\) and \(G^0_{t_i}=\langle h_{t_i},Z\rangle\).
+For \(F=\sum_i w_i d_i k_i\) we have
+\[
+ \sum_i w_i d_i\zeta_i
+ =\delta F+s\sum_i w_i g_{xx}(t_i,G^2_{t_i})
+                     \langle h_{t_i},k_i\rangle .
+\]
+As in the proof of Lemma~\ref*{lem:rows}, the second moment of
+\(\delta F\) given \(G^1\) is bounded by
+\(C\|\Gamma\|_{\rm op}\|w\|_2^2\), since \(d_i\) and their derivatives
+in \(Z\) are uniformly bounded. The last sum is bounded in absolute
+value by \(C\sqrt m\,n^{-H}\|w\|_2\). Thus the left side tends to
+zero in probability, first restricting to \(\|w\|_2\le\eps\) and
+then letting \(\eps\downarrow0\). Removing the restriction on \(g\)
+and dividing by \(A_2\) proves
+\[
+ m^{-1/2}x^\top\widehat M y=m^{-1/2}\xi^\top M_0\eta+\spb(1+\sqrt m\,|r|).
+\]
+
+In an orthonormal eigenbasis of \(\Gamma\), we divide each coordinate
+of \(\xi,\eta\) by the square root of its eigenvalue \(t_i'>0\).
+This gives independent pairs \((a_i,b_i)\) with standard normal
+marginals and \(\E a_i b_i=r\). The leading term is therefore
+\(m^{-1/2}\sum_{i=1}^m p_i a_i b_i\), where \(p_i=t_i'/(t_i'+\lambda_m)\).
+Its mean is \(\sqrt m\,r\,m^{-1}\sum_i p_i\) and its variance is
+\((1+r^2)m^{-1}\sum_i p_i^2=(1+r^2)q_m(H)^2\), since
+\(\E a_i^2 b_i^2=1+2r^2\). Both averages of weights tend to one
+by \eqref{eq:whitetrace}. For \(\sqrt m\,r\to h\) the centred sum
+converges to a standard normal by Lyapunov's theorem, since the
+weights are bounded and the fourth moments of the products are
+uniformly bounded. If \(\sqrt m\,|r|\to\infty\), division of the
+leading term by \(\sqrt m\,r\) gives convergence to one in probability.
+Finally, \(\|x\|_2\|y\|_2/m\pr1\) by \eqref{eq:whiterates}, and taking
+absolute values removes the signs of \(A_1,A_2\). This proves (i).
+
+\emph{Spaced Brownian observations.}
+To exploit the gaps between triples we include every successive
+increment. We write \(\xi_i',\eta_i'\) for the Brownian increments
+divided by the square roots of the lengths of the \(k\) intervals in
+\textup{(\ref*{eq:allreturns})}. These are independent pairs of standard normal
+variables with correlation \(r\). After restricting the functions,
+Taylor's formula gives
+\[
+ D_i^X=a_i^*\xi_i'+R_i^X,\qquad
+ D_i^Y=b_i^*\eta_i'+R_i^Y,
+\]
+where the slopes are evaluated at the left endpoints and
+\(\E[(R_i^X)^2+(R_i^Y)^2]\le C(s_i-s_{i-1})\).
+Thus the two remainder norms are \(\spb(1)\) since \(s_k-s_0\to0\).
+Their contributions to \(k^{-1/2}(D^X)^\top D^Y\) are \(\spb(1)\).
+
+The weights \(u_i=a_i^*b_i^*-a_1^*b_1^*\) are measurable at \(s_{i-1}\).
+Since \(\xi_i'\eta_i'-r\) is centred and independent of the past there,
+\[
+ \E\left[\left(k^{-1/2}\sum_i u_i(\xi_i'\eta_i'-r)\right)^2\right]
+ =\frac{1+r^2}{k}\sum_i\E u_i^2\longrightarrow0 .
+\]
+Indeed the maximum slope change tends to zero in probability by
+continuity and the fixed marginal laws, and the restricted slopes
+are bounded. Also \(k^{-1}\sum_i a_i^*b_i^*=A_1A_2+\spb(1)\), and
+\(\|D^X\|_2^2/k=A_1^2+\spb(1)\), with the analogous estimate for \(Y\),
+by the law of large numbers for squared Gaussian increments. These
+statements extend to the original functions by the same restriction
+argument. Consequently
+\[
+ \frac{(D^X)^\top D^Y}{\sqrt k\, A_1 A_2}
+ =\sqrt k\,r+\frac1{\sqrt k}\sum_i(\xi_i'\eta_i'-r)
+       +\spb(1+\sqrt k\,|r|).
+\]
+The centred sum is bounded in probability for every sequence of
+correlations and converges to a standard normal for \(r\to0\).
+Using \(k/m\to3\) and taking absolute values proves (ii).
+\end{proof}
+
+\subsection{Calculation with the two resolutions}\label{app:twores}
+\begin{proof}[Proof of Theorem~\ref*{th:twores}]
+\emph{Step 1. Conditioning on the coarser grid.}
+What information do we gain when we insert the midpoints?
+In cell \(i\), \(0\le i<n\), we write \(h_i,k_i\) for the bivariate
+increments over the successive halves. On the coarse grid, including time one, we know
+\(d_i=h_i+k_i\). Inserting the midpoint reveals \(e_i=h_i-k_i\).
+Under the jointly Gaussian model \textup{(\ref*{eq:covG})} with \(H=1/2\),
+\(X=G^1,\ Y=G^2,\ |r|<1\), the half-cell increments are independent
+with identical covariance matrices. Hence \(\E[e_i d_j^\top]=0\)
+for all \(i,j\), including \(i=j\). By joint Gaussianity the \(e_i\)
+are independent of the whole coarse grid. They are mutually independent
+centred Gaussian vectors with covariance
+\(n^{-1}\left(\begin{smallmatrix}1&r\\r&1\end{smallmatrix}\right)\).
+Let \(x_i=X_{i/n}-\bar X_n,\ y_i=Y_{i/n}-\bar Y_n\).
+Inserting the midpoints gives
+\begin{align*}
+ n(A_n-A_{2n})
+  &=-\tfrac12\sum_i(x_i h_i^Y+y_i h_i^X+h_i^Xh_i^Y)
+      +\frac1{4n}\Big(\sum_i h_i^X\Big)\Big(\sum_i h_i^Y\Big),\\
+ \sum_i (x_i d_i^Y+y_i d_i^X)&=C_n(X,Y)-\sum_i d_i^Xd_i^Y .
+\end{align*}
+The last term in the first line tends to zero in probability. The sums
+of products of the \(d\)'s and of the \(h\)'s converge in \(L^2\)
+to \(r\) and \(r/2\), respectively, by independence across cells.
+Substituting \(2h_i=d_i+e_i\) in the linear terms, we obtain
+\[
+ n(A_n-A_{2n})=-\tfrac14 C_n(X,Y)
+               -\tfrac14\sum_i(x_i e_i^Y+y_i e_i^X)+\spb(1).
+\]
+The same calculation, using either path twice, gives the two variance
+expansions. In particular \(n(M_n-M_{2n})=\op(1)\), since the
+conditional variances of the linear sums are bounded in probability.
+
+Almost surely \(D_XD_Y>A^2\). Equality would require an affine
+relation between continuous paths, and their two bivariate increments
+on the two halves of \([0,1]\) would be collinear, an event of
+probability zero. The Hessian of \(\operatorname{corr}\) is bounded in a neighbourhood
+of the limiting triple almost surely. Taylor expansion at \(M_n\) gives
+\begin{align*}
+ &n(\rho_n-\rho_{2n})-\mu_n\\
+ &\quad=-\frac{1}{4\sqrt{D_{X,n}D_{Y,n}}}
+ \sum_i\left\{\left(y_i-\frac{A_nx_i}{D_{X,n}}\right)e_i^X
+       +\left(x_i-\frac{A_ny_i}{D_{Y,n}}\right)e_i^Y\right\}+\spb(1).
+\end{align*}
+For the two coefficients inside the braces the mean squares are
+\(D_{Y,n}(1-\rho_n^2),D_{X,n}(1-\rho_n^2)\), and the mean product
+is \(-A_n(1-\rho_n^2)\). Thus the leading term has conditional
+variance \(s_{n,r}^2\) and is conditionally Gaussian. For \(n\ge3\)
+the coarse determinant is positive almost surely by the same
+noncollinearity argument. Division by \(s_{n,r}\) makes the leading
+term standard normal and independent of the coarse grid. The polygonal
+interpolation on that grid converges uniformly to the pair of paths
+almost surely. This proves the joint convergence in
+\(\R\times C([0,1])^2\) by independence and Slutsky's lemma.
+As \(s_{n,r}^2/s_{n,0}^2=1-2rA_n/(D_{X,n}+D_{Y,n})\), this also
+proves \textup{(\ref*{eq:twores})}.
+
+\emph{Step 2. Rotation of the two motions.}
+To isolate the dependence on \(r\) in \textup{(\ref*{eq:twores})} we use
+the independent standard Brownian motions \(P=(X+Y)/\sqrt{2(1+r)}\)
+and \(Q=(X-Y)/\sqrt{2(1-r)}\). We write \(A(P,Q)\) for their
+time covariance. With the following choice of \(T\) we obtain
+\[
+ T=\frac{D_P-D_Q}{D_P+D_Q},\qquad
+ 1-\frac{2rA}{D_X+D_Y}=\frac{1-r^2}{1+rT}.
+\]
+The law of \(T\) is symmetric, is independent of the parameter \(r\)
+and satisfies \(|T|<1\) almost surely. The limit as \(|r|\uparrow1\)
+follows by bounded convergence. Further, rotating \(P,Q\) through \(\theta\)
+preserves their law and the sum of their time variances. The difference
+of the variances becomes
+\((D_P-D_Q)\cos(2\theta)+2A(P,Q)\sin(2\theta)\) for a suitable
+orientation. Squaring and averaging over \([0,2\pi]\) gives
+\[
+ \E T^2=\E\frac{(D_P-D_Q)^2+4A(P,Q)^2}{2(D_P+D_Q)^2}\le\tfrac12 .
+\]
+
+\emph{Step 3. Averaging the normal tails.}
+To use the symmetry of \(T\) we expand in the reciprocal variance.
+We put \(L(t)=\mathcal T_z(1/t)\) for \(t>0\). The function
+\(-L'(t)=z(2\pi t)^{-1/2}\exp(-z^2t/2)\) has derivatives of alternating
+signs by the product rule. Thus \(L^{(2j)}(t)>0\), \(j\ge1\).
+We expand \(L(t+trT)\) at \(t=(1-r^2)^{-1}\). The Taylor series converges
+absolutely and uniformly in \(|T|\le1\), as is seen by expanding
+the two factors in the derivative on a closed interval of radius
+\(|r|t<t\). The odd terms have mean zero and \(\E T^{2j}\le1/2\)
+for \(j\ge1\). Summing the even terms at \(T=\pm1\) gives, for \(x=r^2\),
+\begin{equation}\label{eq:mixturebound}
+  2\Pi(r)\le \mathcal T_z(1-x)+\tfrac12\{\mathcal T_z(1+r)+\mathcal T_z(1-r)\}.
+\end{equation}
+
+\emph{Step 4. The five per cent critical value.}
+For \(x\ge1/2\) the right side of \eqref{eq:mixturebound} is at most
+\(\{3\mathcal T_z(1/2)+\mathcal T_z(2)\}/2<0.093\).
+For \(0<x\le1/2\), translating the normal tail integral at \(z\)
+by \(z/\sqrt{1-x}-z\) gives
+\[
+ \mathcal T_z(1-x)\le0.05\exp\{-z^2 x/[2(1-x)]\}\le0.05(1-1.5x).
+\]
+The second inequality follows by comparing logarithmic derivatives,
+since \(z^2/2>1.9\) and
+\(1.9(1-1.5x)\ge1.5(1-x)^2\) on this interval. Indeed the
+difference is concave and positive at both endpoints.
+Next,
+\[
+ \mathcal T_z''(v)=\frac{w^{5/2}(w-3)e^{-w/2}}{2\sqrt{2\pi}\,z^4},
+ \qquad w=z^2/v .
+\]
+For \(w\ge3\) the numerator has maximum at \(5+\sqrt{10}\).
+For \(1\le v\le2\) we need only consider \(w\le z^2\).
+Consequently \(\mathcal T_z''(v)<0.225\) on \(0<v\le1\) and
+\(\mathcal T_z''(v)<0.05\) on \(1\le v\le2\). Taylor's inequality at one,
+applied separately on the two sides, now gives
+\[
+ \frac{\mathcal T_z(1+r)+\mathcal T_z(1-r)}2
+ \le 0.05+\frac{0.225+0.05}{4}x<0.05+0.075x .
+\]
+Substitution in \eqref{eq:mixturebound} proves the strict inequality.
+
+For completeness, the bounds used above follow from
+\(1.959<z<1.961,\ \mathcal T_z(1/2)<0.006,\ \mathcal T_z(2)<0.167\).
+To check these inequalities, we integrate the Taylor polynomials of
+\(e^{-t^2/2}\) through powers 32 and 33 of \(t^2/2\), which give
+upper and lower bounds, respectively, over \([0,u]\) for
+\(u=1.959,1.961,2.77,1.385\). We multiply by
+\(\sqrt{2/\pi}\in(0.797884,0.797886)\) and subtract from one.
+For the curvature bounds we use \(8.1622<5+\sqrt{10}<8.1623\)
+and bound \(e^{w/2}\) below by its polynomial of degree 19 at zero.
+These rational comparisons are included in
+\repfile{test_two_resolutions.py}{\texttt{test\_two\_resolutions.py}}.
+\end{proof}
+
+\paragraph{The endpoint convention.}
+If we move one sum from left to right endpoints, the resulting
+error may be of the same order as \(\rho_n-\rho_{2n}\).
+To calculate it we write \(\bar X,\bar Y\) for the limiting time
+means, \(s_0=\lim_n s_{n,0}\) and \(C(X,Y)=\lim_n C_n(X,Y)\).
+
+In the displayed formulae (1.2)--(1.3) of \citet{EVY}, version~1,
+the covariance uses right endpoints and the variances use left
+endpoints. For the right covariance
+\(A_n^R\) we have, exactly,
+\[
+ A_n^R-A_n=\frac{C_n(X,Y)}{n}-\frac{X_1Y_1}{n^2}.
+\]
+Indeed each mean changes by the terminal value divided by \(n\).
+Changing only the covariance in \(M_n\), we put
+\(\rho_n^M=A_n^R/\sqrt{D_{X,n}D_{Y,n}}\). Then
+\[
+ n\{(\rho_n^M-\rho_{2n}^M)-(\rho_n-\rho_{2n})\}
+ \longrightarrow C(X,Y)/(2\sqrt{D_XD_Y})\quad\text{a.s.}
+\]
+Changing \(M_n\) to the mixed triple in the gradient and scale leaves
+their limits unchanged. For this convention we do not reject if the
+formula has a nonpositive denominator or variance. The probability
+of such a record tends to zero. At \(r=0\) the mixed statistic tends
+in law to
+\[
+ N+\frac{C(X,Y)}{2s_0\sqrt{D_XD_Y}} .
+\]
+Conditionally on \(X\), the pair \((Y_1,\bar Y)\) is a nonsingular
+normal vector and \(X_1\ne0\) almost surely. The shift is therefore
+nonzero almost surely. A nonzero shift of a standard normal increases
+the probability of exceeding \(z\) in absolute value. Thus with mixed
+endpoints we reject under independence with probability above \(0.05\)
+in the limit. We use left endpoints throughout Theorem~\ref*{th:twores}.
+For \(H>1/2\) even the scale of the endpoint term changes under the
+normalisation \(n^{H+1/2}\) of \citep[Proposition~1.5]{EVY}.
+We make no assertion about the power of that fractional analogue.
+
+\section{The counters and the accuracy of the readings}\label{app:exp}
+
+Unless indicated otherwise we use 5,000 independent records per
+setting, nominal level \(5\%\) and \(B=99\) permutations. Within
+each comparison we use the same observations and, for randomised ranks,
+the same permutations and uniform draw to break ties. The
+conservative upper bound in Proposition~\ref{prop:certified} uses
+no tie breaker. We link the \repfile{EXPERIMENTS.md}{designs and seeds} and
+\repfile{TABLES.md}{code and output for each table} on GitHub.
+For \(N\) trials we calculate the Monte Carlo standard error of a rejection percentage as \(100\sqrt{\widehat p(1-\widehat p)/N}\). For the difference of two percentages we take \(100s_D/\sqrt{N}\), where \(s_D\) denotes the sample standard deviation of the paired differences of the rejection indicators. A Monte Carlo entry of \(100.00\ (0.00)\) means that we rejected in every trial. The accompanying files give the counts and paired comparisons. We use binary64 arithmetic for ordinary calculations. Rounding
+can affect how we handle ties. The certified comparison in
+Proposition~\ref{prop:certified} uses integer bounds instead.
+
+\subsection{Two rings of the clock}\label{app:misses}
+How did we obtain \(62.76\%\) for the common clock in Table~\ref*{tab:mc}? In 1,847 realisations there were no jumps. All the values of the statistic were then equal and we rejected independence 86 times by randomisation. Thus the unconditional rejection percentage is \(100(86+3052)/5000=62.76\). Given at least one arrival we rejected in 3,052 of 3,153 realisations, or \(96.80\%\). This leaves 101 misses. In \emph{94 of these} there were two jumps in different intervals and the products of their coordinates had opposite signs. In two realisations there was only one jump and in five there were two jumps in the same interval.
+
+To see why this happens we repeated the calculation with exactly the same marks, permutations and uniform random variables. Multiplication of the centred increments by 128 allows us to make all comparisons with integers. We also calculated \(T_m(2)\), having chosen the weight \(w=2\) after examining the 101 cases.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Shared clock in Table~\ref*{tab:mc}. A miss counts a nonrejection on a record with at least one latent common jump. Weight two is exploratory.}\label{tab:misses}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{\(w=1\)}&\(w=2\)\\
+\cmidrule(lr){3-4}\cmidrule(l){5-5}
+Realised jumps&Records&Reject&Miss&Reject\\
+\midrule
+None&1,847&86&---&86\\
+One&1,809&1,807&2&1,807\\
+Two in the same cell&8&3&5&3\\
+Two cells, equal products&461&461&0&461\\
+Two cells, opposite products&453&359&94&453\\
+Three or more&422&422&0&422\\
+\midrule
+Total&5,000&3,138&101&3,232\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Suppose that the two products are of opposite signs. Interchanging the columns, changing their signs and ordering the intervals if necessary, we obtain the columns of Example~\ref*{ex:two},
+\[
+ (1,-1,0,\ldots,0),\qquad (1,1,0,\ldots,0).
+\]
+The denominator of \(T_m(w)\) is the same for any permutation. The numerator for the original arrangement is \(2w(1-2/m)^2\). If after permutation precisely one of the two nonzero entries of the second column coincides in position with a nonzero entry of the first, the numerator becomes
+\[
+ 1+w[(1-2/m)^2+4/m^2].
+\]
+Subtracting the original numerator we obtain \(1-w(1-4/m)\), which is positive for \(w=1\). If both positions coincide we obtain a tie. If neither coincides the numerator is \(8w/m^2\), which is smaller for \(m=128\).
+
+To find how often a permutation prevents rejection at \(w=1\), we denote by \(K\) the number of permutations giving a larger value and by \(L\) the number giving the same value. Choosing the two positions out of \(m\) we see that \((K,L,99-K-L)\) has the multinomial distribution with 99 trials and probabilities
+\[
+ q=\frac{4(m-2)}{m(m-1)},\quad t=\frac{2}{m(m-1)},\quad 1-q-t .
+\]
+We miss the common jumps whenever \(K\ge5\). The probability of this event is \(0.193976\). Taking into account the ties as well, we obtain from \textup{(\ref*{eq:p})} the conditional probability of a miss
+\[
+ \PP\{K+W_{\rm tie}(1+L)>5\}
+ =\E\{[1-(5-K)/(1+L)]_0^1\}\simeq0.195030 ,
+\]
+where \([x]_0^1=\min(1,\max(0,x))\). The probability of exactly two jumps is \(e^{-1}/2\). Given two jumps, they fall in different intervals with probability \(1-1/128\) and their products have opposite signs with probability \(1/2\). Consequently in 5,000 realisations we expect
+\[
+ 5000e^{-1}(1-1/128)\times0.195030/4\simeq89.0
+\]
+misses of this kind.
+
+In the case of one jump we obtain a tie only if the jump returns to its original interval. Thus \(L\sim\mathrm{Bin}(99,1/128)\) and the conditional probability of a miss is \(\E(1-5/(1+L))_+\simeq0.000206\). This gives about 0.38 such misses in 5,000 realisations.
+
+Suppose again that there are two opposite products, and put \(w=2\). The difference \(1-w(1-4/m)\) is now negative. As we see from Table~\ref{tab:misses}, we reject in all 94 cases previously missed in this group and retain every previous rejection. The gain is 1.88 percentage points (paired SE 0.19). We use this calculation only to illustrate the effect of the weight. It gives no optimality property of \(w=2\). If we were to choose the smaller of the two \(p\)-values we would have to calibrate the resulting test afresh.
+
+\paragraph{The effect of observing the counters on a grid.}
+For the common clock of rate one the continuous-observation bound
+\textup{(\ref*{eq:power})} is \(65.0515\%\). Using only complete cancellation in
+\textup{(\ref*{eq:gridbound})} gives \(65.0173\%\). By
+Theorem~\ref{th:enhanced} the optimal power on the grid lies between
+\(64.948915054\%\) and \(64.948915417\%\).
+The loss due to observing 128 increments in place of the whole path is
+therefore about \(0.103\) percentage points.
+
+For comparison we applied the test in the proof of the lower bound
+in \eqref{eq:finitebounds} to the very same records, keeping the
+randomisation \(W_{\rm tie}\) in the case of a zero column. We rejected 3,234 times
+out of 5,000, or \(64.68\%\). Compared with \(T_m\) we gained 96
+rejections and lost none, a difference of \(1.92\) percentage points
+(paired SE \(0.19\)). This test uses the parity of the counter increments.
+Its power in \eqref{eq:finitebounds} is calculated from their distribution.
+The improved rule in Theorem~\ref{th:enhanced} made exactly the same
+decisions on these 5,000 paths. In fact \eqref{eq:enhanced} predicts
+only \(0.0044\) additional rejections on average in a sample of this
+size. We need the probability calculation to distinguish the two rules.
+For \(w=1\) the chief reason for missing a common jump in this experiment
+is the ordering of the permuted values calculated above.
+
+\subsection{The error in the power expansion}\label{app:gridsim}
+How accurately can we predict power from just two terms? For \(\lambda=1,\ \alpha=0.05\) we denote by
+\(P_n^{(2)}\) the continuous-observation power less the two explicit
+terms on the right of \textup{(\ref*{eq:gridloss})}. In Table~\ref{tab:gridloss}
+we compare \(P_n^{(2)}\) with the power \(L_n^+\) in \eqref{eq:enhanced}
+and the upper bound \(U_n\) in \eqref{eq:finitebounds}. We use the series
+bounds of Theorem~\ref{th:finite} and \(e^{-1}=\exp(1/2)^{-2}\).
+We calculate the interval in the last column before rounding the other columns. It encloses the error for the unknown optimum.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Power at the common clock. Bounds are rounded outwards and
+the approximation to the nearest displayed digit.}\label{tab:gridloss}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(n\)&\(L_n^+\)&\(U_n\)&\(P_n^{(2)}\)&\(n^3(P_n^*-P_n^{(2)})\)\\
+\midrule
+80    &0.648872489301&0.648872504117&0.648872478189&\([0.00568,0.01328]\)\\
+128   &0.649489150540&0.649489154166&0.649489147848&\([0.00564,0.01325]\)\\
+256   &0.650002214659&0.650002215114&0.650002214325&\([0.00561,0.01323]\)\\
+512   &0.650258466386&0.650258466444&0.650258466345&\([0.00559,0.01322]\)\\
+1,024 &0.650386522056&0.650386522064&0.650386522051&\([0.00558,0.01322]\)\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Rounding the observations}\label{app:rounding}
+Can a rounding error alone make us reject? We take two deterministic
+paths \(X_t=Y_t=t\), independent because both are constant as random
+elements. At the exact levels
+all increments are constant and \(p_n=W_{\rm tie}\). If instead we store \(i/1000\)
+in binary64 and then subtract, we obtain nine distinct increments, identical
+in both columns. The statistic becomes
+\[
+        T_n=1+\frac{\sum_i u_i^4}{(\sum_i u_i^2)^2}\simeq1.14846 .
+\]
+The size of the common errors has disappeared. With 99 permutations the
+unchecked procedure rejected in all 100 trials using independent randomisations.
+For \(t^2/2\) the \repfile{precision_diagnostics.py}{diagnostic} uses raw
+second differences of triples sharing an endpoint and gives the same count.
+We omit the factor \(n\) in \eqref{eq:tent}, which preserves ranks in
+exact arithmetic. The constants \(1/n\) and \(1/n^2\) gave ties throughout
+and four randomised rejections each.
+
+\paragraph{What if the increment really does vary?}
+We might hope to detect the problem simply by checking for a
+constant column. To see why this can fail we take the independent L\'evy processes
+\[
+       X_t=t+2^{-p}N_t,\qquad Y_t=t+2^{-p}N'_t
+\]
+with independent Poisson clocks of rate five. A check for a constant
+column asks whether the intervals about all its increments have a point
+in common. For binary64 levels \(x_i\) we used radii
+\(4\sum_{k=i-1}^{i}(\epsilon |x_k|+\eta)\), where \(\epsilon=2^{-52}\)
+and \(\eta=2^{-1074}\), with a common power-of-two rescaling
+and an extra subnormal unit per rescaled level. We flag a column whose recorded increments vary if these intervals still have a common point.
+A single genuine jump may clear this check. The intervening drift can
+still give essentially the same rounding errors in both columns.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Drift and small jumps. Counts in 1,000 records for each jump size
+at \(n=2002\), \(B=99\), \(\alpha=0.05\). After \(p\), the first two columns count
+refusals and rejections using only the diagnostic. The last three
+count rejections with directly supplied increments or with the upper
+rank bound of Proposition~\ref{prop:certified}.}\label{tab:near_drift}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Independent clocks}&Same clock\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}
+\(p\)&Refused&Rejected&Direct&Upper bound&Upper bound\\
+\midrule
+49&12&961&46&0&13\\
+45&12&11&46&6&993\\
+40&12&31&46&6&993\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For Table~\ref{tab:near_drift} we rounded each exact rational level and
+each exact rational increment separately to the nearest binary64 value.
+We reused the clocks at each \(p\) and used
+the first clock twice for the last column. It rang in 993 records.
+At \(p=49\) the diagnostic admitted 988 null records and the rank
+rejected in 961 of them. In particular the distortion persists even
+when we divide by all 1,000 records. With independently computed increments
+the rejection proportion was \(4.6\%\) (Monte Carlo standard error
+\(0.66\) percentage points).
+
+\paragraph{A lower bound on the distortion.}
+Can we prove that this distortion persists beyond the simulations? We take \(p=49\), \(n=100001\) and put \(\delta=2^{-49}\).
+Even if all arithmetic after storage is exact, the probability that
+both columns pass this diagnostic and the test rejects exceeds \(0.937\).
+We restrict attention to at most ten arrivals per clock and at least one in the
+first 80,000 cells of each. The probability is at least
+\[
+  \left(\sum_{k=0}^{10}e^{-5}5^k/k!-e^{-5\cdot80000/n}\right)^2>.937001 .
+\]
+Each interior grid point is at distance at least \(1/(2^{17}n)>10\delta\)
+from the adjacent powers of two, since \(n\) is odd and \(1/n>2^{-17}\).
+A shift of at most ten jumps preserves the spacing, of which \(\delta\)
+is an integer multiple. There are no halfway ties and the terminal
+level is exactly representable. Hence the stored levels are
+\(\operatorname{RN}(i/n)+\delta N_{i/n}\) and similarly for \(Y\),
+where \(\operatorname{RN}\) denotes rounding to nearest. In units of
+\(\delta\) the centred increments are \(e+J-\bar J\) in the first
+column and \(e+J'-\bar J'\) in the second, with cell counts \(J,J'\) and
+\[
+ e_i=\frac{\operatorname{RN}(i/n)-\operatorname{RN}((i-1)/n)-1/n}{\delta},
+ \qquad \sum_i e_i=0,\qquad |e_i|\le 1/16 .
+\]
+The last 50,000 differences are multiples of \(2^{-53}\).
+Since \(2^{53}\bmod n=49156<n/2\), we have
+\(D=\sum_i e_i^2\ge50000(49156/(16n))^2>47.19\).
+We subtract \(1/n\) from each increment interval and divide by \(\delta\).
+An early jump has lower endpoint at least \(1-1/16-.801\), whereas
+a zero count among the first eleven cells has upper endpoint at most
+\(1/16+.001\), since \(4\epsilon/\delta=1/2\).
+Thus both columns pass. By nonnegativity of the counts the dot product
+in these units is at least \(D-20/16-100/n\), and each squared norm
+is at most \(D+100+20/16\). The squared correlation alone exceeds .095.
+Nonrejection requires at least five competing permutations.
+By \textup{(\ref*{eq:permbound})} and Markov's inequality its conditional probability
+is at most \(\binom{99}{5}\{(1/n+1/(n-1))/.095\}^5<3\cdot10^{-11}\),
+which proves the assertion.
+
+\paragraph{An upper bound for the rank.}
+We recommend supplying independently resolved increments or filtered
+readings. The ordinary program accepts exact integer levels up to \(2^{50}\) in absolute value.
+For floating levels it returns no \(p\)-value unless the user explicitly
+assumes that the differences can be resolved. Computing them separately
+from the same rounded levels would leave the difficulty unchanged.
+If each exact level was rounded just once to nearest, can we still
+reject safely? We count every permutation that might equal or exceed
+the observed score for some compatible data.
+For comparison, \citet{BB} maximise a \(p\)-value over a confidence
+set for a nuisance parameter. Here the set is determined by guaranteed
+rounding bounds on the data, and we use the same permutations for all compatible records.
+
+\begin{proposition}\label{prop:certified}
+For the statistic \textup{(\ref*{eq:stat})} on L\'evy increments, let \(L_0\)
+be a lower bound on the observed numerator and \(U_j\) upper bounds on
+the permuted numerators, valid for every compatible pair of paths, in
+common units. Then
+\[
+        p^+=\frac{1+\#\{1\le j\le B: U_j\ge L_0\}}{B+1}
+\]
+satisfies \(\PP(p^+\le\alpha)\le\alpha\) under independence.
+\end{proposition}
+\begin{proof}
+The denominator is permutation invariant. Every permutation scoring
+at least as high as the original must be counted. If the denominator
+vanishes all the numerators vanish and \(p^+=1\).
+Thus \(p^+\ge p_n\) on the exact observations with the same permutations
+for every tie breaker. We conclude by Lemma~\ref*{lem:perm}.
+\end{proof}
+
+In \repfile{transport_path_test.py}{\texttt{certified\_levy\_test}} we enclose a stored binary level by half
+the larger adjacent spacing on either side, using the last finite spacing
+at the extreme. This covers the true level under rounding to nearest. These endpoints are dyadic rationals. For each column
+we form intervals for \(n(x_i-x_{i-1})-(x_n-x_0)\) by interval arithmetic.
+We rescale each column separately so its largest absolute endpoint is
+\(K=\lfloor((2^{63}-1)/n)^{1/4}\rfloor\), rounding lower endpoints
+down and upper endpoints up to integers. This common scaling across
+permutations does not affect their order. For each product in the numerator we take the least and greatest of the four endpoint products and add the resulting intervals. To square an interval we use
+the least and greatest squared values on it, including zero when
+appropriate. We use exact rational arithmetic for all conversions to integers. Sums of squared products fit in signed 64-bit integers
+since \(nK^4\le2^{63}-1\). We square the sum of products and perform
+the final addition with arbitrary precision integers. As the last
+column of Table~\ref{tab:near_drift} illustrates, the guarantee can
+come at a considerable cost in power.
+
+\section{Fixed-step experiments}\label{app:freqsim}
+We now leave the counters running and ask how much difference our
+choice of frequencies makes on a finite record. We keep the simulation
+conventions of Section~\ref{app:exp}. Each time we add another
+nonoverlapping increment to our \(m\) pairs, we extend the record by
+one step.
+
+\subsection{Comparison of three tests}
+Do eight locations give us more power than six? We take \(m=128\)
+increments of length \(\delta=1\) and compare the two Fourier
+statistics for \textup{(\ref*{eq:six})} and \textup{(\ref*{eq:eight})}. Whenever the
+fourth moments exist we also try the one-sided test based on
+\(\dhat_{22}\). On each pair of paths we use the same permutations and the same uniform random variable to resolve ties. Thus within each line of Table~\ref{tab:long} we change only the statistic. In passing from Table~\ref*{tab:mc} to Table~\ref{tab:long} we change the time interval as well.
+
+For the first two examples we take the counters jumping at rate one, first with separate clocks and then with a common clock. For the third we retain the realisations of the second example and double the size of each jump of the second counter. Finally we take two standard Brownian motions with correlation \(0.30\). By Theorem~\ref*{th:four} the covariances of the squares of the centred unit increments are, respectively,
+\[
+  0,\qquad 1,\qquad 4,\qquad 2(0.30)^2=0.18 .
+\]
+In the first two examples the marginal distributions coincide and so do all the moments of total degree at most three.
+
+\begin{table}[!htbp]
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{6pt}
+\centering
+\caption{Fixed-step rejection rates (\%) and Monte Carlo SE in parentheses. The last column gives the paired difference in percentage points, six pairs minus eight. A dash indicates that the moment criterion is inapplicable.}\label{tab:long}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Six pairs & Eight pairs & \(\dhat_{22}\) & Difference\\
+\midrule
+Separate clocks & 5.24 (0.32) & 5.16 (0.31) & 5.20 (0.31) & \(+0.08\) (0.27)\\
+Common clock & 99.78 (0.07) & 94.90 (0.31) & 87.92 (0.46) & \(+4.88\) (0.30)\\
+Common clock, \(2Y\) & 100.00 (0.00) & 99.86 (0.05) & 87.92 (0.46) & \(+0.14\) (0.05)\\
+Brownian, \(r=0.30\) & 47.50 (0.71) & 63.34 (0.68) & 25.30 (0.61) & \(-15.84\) (0.53)\\
+\addlinespace
+Cauchy, independent & 5.36 (0.32) & 4.74 (0.30) & --- & \(+0.62\) (0.33)\\
+Cauchy, shared & 21.34 (0.58) & 20.28 (0.57) & --- & \(+1.06\) (0.53)\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With a common clock and jumps of unit magnitude, we obtain 4,989, 4,745 and 4,396 rejections, respectively. In 244 realisations only the first of the two Fourier tests rejects independence, and in none does only the second reject. For the Brownian motions of correlation \(0.30\) we obtain 18 and 810 such realisations, respectively. We have changed both the number and the positions of the frequencies. These two comparisons run in opposite directions. The minimum in Theorem~\ref*{th:long} gives no ordering of the powers for a given sample size.
+
+Let us compare the second and third lines of Table~\ref{tab:long}. On replacing \(Y\) by \(2Y\) we multiply \(\dhat_{22}\) by four for the original sample and for every permutation. Consequently its rank remains the same. In \textup{(\ref*{eq:F})} the same change of units replaces \(v\) by \(2v\), which may change the power of either Fourier test. For instance, after doubling the jumps we obtain 5,000 rejections with six pairs. The estimated standard error is then zero. If \(p\) denotes the true rejection probability, the probability of 5,000 rejections is \(p^{5000}\). Hence an exact one-sided \(95\%\) lower confidence bound for \(p\) is \(0.05^{1/5000}\simeq0.999401\).
+
+\Needspace{7\baselineskip}
+\subsection{Cauchy processes}
+What can we compare when the increments have no mean? We take
+four independent standard symmetric Cauchy processes \(L^1,L^2,L^3,L^4\),
+each with characteristic function \(\exp(-t|u|)\) at time \(t\).
+To keep the marginal laws fixed as we introduce a common component,
+we form the pairs
+\[
+ (L^1+L^3,L^2+L^4),\qquad (L^1+L^3,L^2+L^3).
+\]
+The processes in the first pair are independent. In the second pair they have a common component, while the marginal laws remain the same. For a unit increment of the second pair we obtain
+\[
+ \phi(u,v)=\exp\{-|u|-|v|-|u+v|\},\qquad
+ F(a,-a)=e^{-2a}-e^{-4a}>0\quad(a>0).
+\]
+We cannot form the population-centred squares in \textup{(\ref*{eq:four})}.
+With equal positive frequencies we get \(F(a,a)=0\), since
+\(|a+a|=2a\). Reversing just one sign allows us to detect the common
+component directly.
+
+For the last two lines of Table~\ref{tab:long} we simulated the independent unit increments of the four Cauchy processes and applied the two Fourier tests. In the case of a common component we obtained 1,067 and 1,014 rejections with six and eight pairs, respectively. Although both tests are consistent for each fixed dependent law, their powers in this example at \(m=128\) are modest.
+
+\subsection{An example requiring the sixth location}\label{sec:lattice}
+We shall construct two dependent processes for which the first five pairs in \(\mathcal E_6\) give exactly the same values of \(F\) as in the case of independence. We order the pairs by increasing \(a\), taking the positive sign first.
+
+To make the first four comparisons vanish by periodicity we take
+\(x=2\pi,\ y=2\pi/\sqrt2\). We let the counters jump together at
+rate one. To cancel the fifth comparison we allow the signs of a
+jump \((\eps x,\eta y)\) to be correlated. We put
+\[
+        \PP(\eps=e,\eta=f)=\tfrac14(1+\rho ef),\qquad e,f\in\{-1,1\}.
+\]
+The successive marks are independent of one another and of the clock. Each marginal sign is fair. To obtain independent processes we retain the same marginals and use independent clocks.
+
+We take unit increments. For \(a=1\) the first exponential is constant, and for \(a=\sqrt2\) the second exponential is constant. Thus the first four empirical discrepancies vanish for any permutation. To calculate the remaining two we put
+\[
+ t=\sqrt3 x,\quad u=\sqrt3 y,\quad c=\cos t,\quad d=\cos u,\quad
+ L=(1-c)(1-d).
+\]
+Taking expectation over the four possible marks at \((\sqrt3,\pm\sqrt3)\) we obtain \(cd\mp\rho\sin t\sin u\) for the mean of the exponential. Hence by the compound Poisson formula
+\begin{equation}\label{eq:stress}
+ F_\pm=F(\sqrt3,\pm\sqrt3)=
+ e^{c+d-2}\{\exp(L\mp\rho\sin t\sin u)-1\}.
+\end{equation}
+If the signs are independent, i.e. \(\rho=0\), we obtain \(0.219763\) for each discrepancy to six decimal places and \(0.096592\) for the sum of their squared moduli.
+
+To make the fifth discrepancy vanish we put
+\[
+                    \rho_*=\frac{L}{\sin t\sin u}\simeq-0.954722 .
+\]
+To check that this is a possible correlation we put \(p=\pi(2-\sqrt3)\), \(q=\pi(\sqrt{3/2}-1)\). Then \(\rho_*=-\tan p\tan q\). Both \(p,q\) are positive and \(p+q<\pi/2\) since \(\sqrt3-\sqrt{3/2}>1/2\). Therefore \(|\rho_*|<1\). Substituting in \eqref{eq:stress} we obtain \(F_+=0\) and
+\[
+                        F_-=e^{c+d-2}(e^{2L}-1)\simeq0.780520 .
+\]
+Thus the first five values of \(F\) vanish, as required in the example illustrating Theorem~\ref*{th:long}. The fifth empirical discrepancy can still vary from sample to sample.
+
+\Needspace{8\baselineskip}
+In \textup{(\ref*{eq:longscore})} we take successively the first four, the first five and all six locations. For comparison, on each realisation we draw \(A\) independently and uniformly on \([1,2]\) and use the pair of frequencies \((A,\pm A)\) for the original observations and all their permutations. We use the same data, permutations and tie breaker in the four calculations. We work with integer net jump counts and put the first four empirical discrepancies equal to zero by periodicity, thus retaining the exact ties. We calculate the fifth empirical discrepancy from the observations.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Lattice jumps. Rejection percentages over 5,000 trials per row, with Monte Carlo SE in percentage points. The last column uses one random block.}\label{tab:lattice}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Clocks and signs & \(m\) & Four & Five & Six & Random\\
+\midrule
+Separate clocks & 32 & 4.84 (0.30) & 4.96 (0.31) & 5.06 (0.31) & 4.94 (0.31) \\
+ & 128 & 5.24 (0.32) & 5.42 (0.32) & 5.10 (0.31) & 4.92 (0.31) \\
+ & 512 & 4.96 (0.31) & 4.74 (0.30) & 4.74 (0.30) & 4.36 (0.29) \\
+\addlinespace
+Common, \(\rho=0\) & 32 & 5.34 (0.32) & 40.90 (0.70) & 60.22 (0.69) & 23.56 (0.60) \\
+ & 128 & 5.04 (0.31) & 89.52 (0.43) & 99.54 (0.10) & 50.42 (0.71) \\
+ & 512 & 4.96 (0.31) & 100.00 (0.00) & 100.00 (0.00) & 70.62 (0.64) \\
+\addlinespace
+Common, \(\rho=\rho_*\) & 32 & 4.74 (0.30) & 13.20 (0.48) & 100.00 (0.00) & 62.70 (0.68) \\
+ & 128 & 4.92 (0.31) & 10.96 (0.44) & 100.00 (0.00) & 77.64 (0.59) \\
+ & 512 & 5.46 (0.32) & 10.34 (0.43) & 100.00 (0.00) & 88.42 (0.45) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With four locations all the scores are equal and the decision depends entirely on the uniform random variable \(W_{\rm tie}\). With five locations at \(\rho=\rho_*\) and \(m=128\) we obtain 548 rejections. Adding the sixth location we obtain 5,000, a paired difference of \(89.04\) percentage points (SE \(0.44\)). In the former case there is no reason to expect a rejection percentage of \(5\%\). Although the mean contrast vanishes, the increment columns are dependent and the argument giving the null distribution of the permutation rank no longer applies. For each fixed alternative the test using \((A,\pm A)\) is consistent. Its power for a given \(m\) depends on the law chosen for \(A\).
+
+We can also make all six values of \(F\) arbitrarily small without changing the rate of common jumps. Indeed, we take independent signs, keep \(y\) fixed and put \(x=2\pi k\), choosing integers \(k\) for which both \(k\sqrt2\) and \(k\sqrt3\) approach integers as in the proof of Theorem~\ref*{th:long}. Then each discrepancy in \(\mathcal E_6\) tends to zero. The theorem gives pointwise separation for the exact real frequencies. Replacing them by binary floating-point numbers cannot preserve their irrational ratios exactly.
+
+\subsection{The choice of sign for known marginals}\label{sec:simknown}
+If we know the marginals, can we predict which sign to use? As in
+\eqref{eq:cancelknown} we add a standard Brownian motion to each
+rate-one counter with jumps \(\pm1\). We may choose \(a=\pi/2\) in
+advance, since neither jump size is a multiple of \(2\pi/a\).
+We first use independent Brownian motions and separate clocks. We
+then let the clocks coincide, keep the jump signs independent and vary
+the Brownian correlation \(r\). The marginal laws stay the same.
+
+For increments of length \(\delta=1/4\) both marginal characteristic functions at \(\pm a\) are equal to \(\exp\{-\delta(a^2/2+1)\}\). Hence for the common clock we have
+\begin{equation}\label{eq:knownsim}
+ F(a,\pm a)=e^{-\delta(a^2+2)}
+       \big\{\exp[\delta(1\mp ra^2)]-1\big\}.
+\end{equation}
+For \(r=0\) both values are \(0.092964\) to six decimal places. Putting \(r_*=4/\pi^2\) we obtain zero exactly for the positive sign and \(0.212332\) for the negative sign. Replacing \(r_*\) by \(-r_*\) interchanges the two values. Thus for either choice of sign we can make the discrepancy vanish while retaining the given marginals.
+
+To the simulated Brownian increments we add independently the sums of the Poisson marks. We use the known marginal laws only in choosing \(a\). We centre empirically in all three statistics and use common permutations and a common tie breaker. At \(r_*\) and \(m=128\) we obtain 494 rejections for \((a,a)\) and 4,924 for \((a,\pm a)\), a gain of \(88.60\) percentage points (paired SE \(0.45\)). In this particular example the negative sign alone gives slightly higher power still. A choice based on the marginal laws alone would give the same sign for \(r_*\) and \(-r_*\).
+
+\subsection{Completion of a Cartesian product}\label{sec:simgrid}
+What do we gain by completing the last block of the grid?
+We put \(b=\sqrt2\) and remove \((b,\pm b)\) from \(\mathcal E_8\).
+We call the three remaining blocks \(G_6\) and restore the two
+locations one at a time, writing
+\[
+ G_7=G_6\cup\{(b,b)\},\qquad
+ \mathcal E_8=G_7\cup\{(b,-b)\}.
+\]
+Identifying \((u,v)\) with \((-u,-v)\) in the product \(\{-1,1,b\}\times\{-1,1,b\}\) we obtain precisely \(G_7\). Observe that \(G_6\) differs from \(\mathcal E_6\).
+
+We take the signed Poisson processes of Section~\ref{sec:lattice} with both jump magnitudes equal to \(h=4\pi\) and use unit increments. In every pair of \(G_6\) one frequency has magnitude \(1\). The corresponding exponential is constant and the empirical discrepancy vanishes for every permutation. Putting \(t=bh\) and \(c=\cos t\) we obtain for the common clock
+\[
+ F(b,\pm b)=e^{2c-2}
+     \big\{\exp[(1-c)^2\mp\rho\sin^2 t]-1\big\}.
+\]
+Since \(0<2\pi(3-2\sqrt2)<\pi/2\) we have \(0<c<1\). We can therefore put
+\[
+ \rho_G=\frac{1-c}{1+c}\simeq0.357709 .
+\]
+Then \(F(b,b)=0\) and \(F(b,-b)\simeq0.258821\). Thus all seven discrepancies in \(G_7\) vanish. The two-by-three product \(\{1,b\}\times\{-1,1,b\}\) gives the same empirical score as \(G_7\) here, since the omitted location contributes zero for every sample.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Cartesian comparison. Rejection percentages (Monte Carlo SE in percentage points). The last column uses one block with scale \(\pi/(2h)=1/8\) chosen from the known jump magnitude.}\label{tab:grid}
+\fontsize{9.3}{11.6}\selectfont
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Clocks & \(m\) & \(G_6\) & \(G_7\) & \(\mathcal E_8\) & \(\mathcal E_6\) & Known block \\
+\midrule
+Separate & 32 & 4.94 (0.31) & 5.54 (0.32) & 5.08 (0.31) & 4.98 (0.31) & 5.14 (0.31) \\
+ & 128 & 4.68 (0.30) & 5.00 (0.31) & 4.90 (0.31) & 5.22 (0.31) & 4.44 (0.29) \\
+ & 512 & 5.10 (0.31) & 4.66 (0.30) & 4.86 (0.30) & 4.54 (0.29) & 4.86 (0.30) \\
+\addlinespace
+Shared, \(\rho=0\) & 32 & 4.90 (0.31) & 26.36 (0.62) & 37.06 (0.68) & 100.00 (0.00) & 64.14 (0.68) \\
+ & 128 & 5.02 (0.31) & 61.70 (0.69) & 87.02 (0.48) & 100.00 (0.00) & 99.64 (0.08) \\
+ & 512 & 5.02 (0.31) & 98.86 (0.15) & 100.00 (0.00) & 100.00 (0.00) & 100.00 (0.00) \\
+\addlinespace
+Shared, \(\rho_G\) & 32 & 4.78 (0.30) & 13.52 (0.48) & 65.42 (0.67) & 100.00 (0.00) & 80.76 (0.56) \\
+ & 128 & 5.22 (0.31) & 12.66 (0.47) & 99.60 (0.09) & 100.00 (0.00) & 100.00 (0.00) \\
+ & 512 & 5.34 (0.32) & 12.22 (0.46) & 100.00 (0.00) & 100.00 (0.00) & 100.00 (0.00) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In calculating Table~\ref{tab:grid} we put a term equal to zero only when the corresponding marginal exponential is constant. At \(\rho_G\) and \(m=128\) the addition of \((b,-b)\) increases the number of rejections from 633 to 4,980, a difference of \(86.94\) percentage points (paired SE \(0.48\)). The six pairs of \(\mathcal E_6\) include the scale \(\sqrt3\), at which we detect the common jumps. Comparing this example with the Brownian example of Table~\ref{tab:long}, we again see that either of the two tests may have the greater power.
+
+\subsection{Five locations for a given distribution of jumps}\label{sec:siminterp}
+In the example of Table~\ref{tab:lattice} four of the equalities followed from periodicity. We now give a different construction. We first fix the distribution of the jumps and then find five locations at which \(F\) vanishes. In Section~\ref{sec:simsixjumps} we shall fix the five locations first and use only six jumps.
+
+We let the processes jump together at rate one and give equal
+probabilities to the eight jump vectors
+\[
+           \pm(2\pi,y),\qquad y\in L=\{1,2,3,-4\}.
+\]
+The sign multiplies both coordinates. We solve \textup{(\ref*{eq:interp})} for the frequencies. For \(j=1,\ldots,4\) we put
+\[
+ \begin{aligned}
+ v_j&=(-1)^{j+1}j\pi/5, & C_j&=\sum_{y\in L}(1-\cos v_j y),\\
+ D_j&=\sum_{y\in L}\sin(v_j y), & u_j&=1+\pi^{-1}\arctan(D_j/C_j).
+ \end{aligned}
+\]
+Here \(C_j>0\) for each \(j\). At \((1,1)\) the first exponential is constant. Taking the mean of the real part of the mixed integrand at \((u_j,v_j)\) and using the half-angle formula we obtain
+\[
+ \tfrac14\{(1-\cos 2\pi u_j) C_j-\sin(2\pi u_j)D_j\}=0 .
+\]
+The imaginary part has mean zero by reflection. We denote by \(L_5\) the set consisting of \((1,1)\) and the four pairs \((u_j,v_j)\). It contains no block and the five discrepancies vanish for every length of the time interval.
+
+To reveal the common jumps we complete just one block,
+\(L_6=L_5\cup\{(u_1,-v_1)\}\). Since \(D_1=2\sin(2\pi/5)>0\), changing the sign of \(v_1\) gives a strictly positive mixed exponent. For unit increments we obtain \(F(u_1,-v_1)\simeq0.277579\).
+
+We take unit increments and, under the null hypothesis, independent processes with the same marginals. We omit only the terms with constant exponentials. For the dependent processes at \(m=128\) we obtain 530 rejections with \(L_5\) and 4,999 with \(L_6\), a gain of \(89.38\) percentage points (paired SE \(0.44\)). We have constructed \(L_6\) for this particular law. For \(\mathcal E_6\) the same choice of frequencies works for all the laws under consideration.
+
+\subsection{Two Cartesian products of the same size}\label{sec:simresidues}
+We now hold the number of locations fixed at eight and vary one
+frequency. With \(b=\sqrt2\) we put
+\(G(w)=\{1,b\}\times\{1,-1,b,w\}\) and compare \(G(1+b)\) with \(G(2-b)\). The two unpaired second frequencies have equal residues modulo one in the first product and opposite residues in the second. By Proposition~\ref{prop:gridclass}(ii) the second product separates.
+
+We return to the rate-one signed jumps of Section~\ref{sec:lattice}, this time with \(x=10\pi,\ y=2\pi\). For independent processes we take separate clocks. For a common clock we put
+\[
+  t=bx,\qquad u=by,\qquad
+  \rho=\tan(t/2)\tan(u/2)\simeq0.821976 .
+\]
+Indeed, \(5b-7,b-1>0\) and their sum \(6b-8<1/2\). The reduced arguments of the tangents are therefore positive with sum less than \(\pi/2\), giving \(0<\rho<1\). Substituting these phases in \eqref{eq:stress} we obtain \(F(b,b)=0\) and \(F(b,-b)\simeq0.062159\) for unit increments.
+
+The empirical discrepancies vanish at all pairs containing a frequency of magnitude one. Moreover, every increment of the second process belongs to \(2\pi\mathbb Z\). Hence \(1+b\) gives the same exponential as \(b\), and \(2-b\) the same exponential as \(-b\). Thus for any permutation we have
+\[
+ \begin{aligned}
+ S_m(G(1+b))&=2|\widehat F_m(b,b)|^2,\\
+ S_m(G(2-b))&=S_m(\mathcal E_8)=\sum_{\pm}|\widehat F_m(b,\pm b)|^2 .
+ \end{aligned}
+\]
+We use these identities on the integer jump counts, retaining the random empirical contribution of \((b,b)\).
+
+For the dependent processes at \(m=512\) we obtain 4,712 rejections with the separating product and 314 with the other product. On changing from equal to opposite residues we gain 4,403 rejections and lose five. The equality of the scores for \(G(2-b)\) and \(\mathcal E_8\) in this example follows from the particular lattice of jumps.
+
+\subsection{Compound Poisson processes with given marginals}\label{sec:simpure}
+Can one sign still fail when there is no Brownian term to offset
+the jumps? We take the compound Poisson marginals of
+Theorem~\ref*{th:known}, \(a=\pi/6\) and unit increments. We start
+with independent processes. To introduce dependence we put \(k=\ell=3\) in \textup{(\ref*{eq:purecancel})}. Both phases are \(\pi/2\), giving \(\rho=1\). The jumps of magnitude three occur at the same times with the same signs. The clocks for magnitudes one and two remain separate.
+
+At either frequency \(\pm a\) the marginal characteristic functions are equal to \(e^{-c}\), where \(c=(5-\sqrt3)/6\). The mixed exponents for the two signs are \(0\) and \(2/3\), respectively. Hence
+\[
+          F(a,a)=0,\qquad F(a,-a)=e^{-2c}(e^{2/3}-1)\simeq0.318862 .
+\]
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Fixed compound Poisson marginals. Rejection percentages (Monte Carlo SE in percentage points). The block sums the two single-sign scores.}\label{tab:pure}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Magnitude three & \(m\) & Positive & Negative & Block\\
+\midrule
+Separate & 32 & 5.46 (0.32) & 4.86 (0.30) & 4.92 (0.31) \\
+ & 128 & 4.86 (0.30) & 4.90 (0.31) & 4.52 (0.29) \\
+ & 512 & 5.18 (0.31) & 4.98 (0.31) & 5.00 (0.31) \\
+\addlinespace
+Shared & 32 & 13.54 (0.48) & 91.48 (0.39) & 87.30 (0.47) \\
+ & 128 & 13.38 (0.48) & 100.00 (0.00) & 100.00 (0.00) \\
+ & 512 & 13.50 (0.48) & 100.00 (0.00) & 100.00 (0.00) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+How do we recognise an exact tie? The exponentials take their values
+among the twelfth roots of unity. Twice each root has real and imaginary
+parts in \(\mathbb Z[\sqrt3]\). We can therefore write
+\(16m^4 S=p+q\sqrt3\) with \(p,q\) integers for each score \(S\)
+and compare the scores exactly.
+
+For the dependent pair at \(m=32\) we see from Table~\ref{tab:pure} that the use of both signs gives \(73.76\) percentage points more than the positive sign alone (SE \(0.63\)) and \(4.18\) points less than the negative sign alone (SE \(0.36\)). Changing the sign of the second process leaves its marginal law unchanged and interchanges the roles of the two signs.
+
+\subsection{Frequencies increasing with the number of observations}\label{sec:simdrift}
+Can randomising a large frequency restore the power we lose in
+Supplement~\ref{app:large}? We take unit increments of the two
+Brownian motions, first with \(r=0\) and then with \(r=0.6\). For
+the block \((a,\pm a)\) we compare \(a=1\) with \(a=m\). We repeat
+the comparison drawing \(a\) uniformly on \([1,2]\) or \([m,m+1]\),
+respectively. We draw independently once per pair of paths and keep
+that draw for all permutations.
+
+For \(r=0.6\) the rejection percentages in the two cases with increasing scales remain close to the nominal level. For \(m=128\) we gain \(94.82\) percentage points (SE \(0.31\)) by taking \(1\) in place of \(m\), and \(89.32\) points (SE \(0.45\)) by drawing from \([1,2]\) in place of \([m,m+1]\).
+
+\subsection{Six jump vectors for five given locations}\label{sec:simsixjumps}
+In Section~\ref{sec:siminterp} we chose the jump law first. We now
+reverse the order. We seek six jump vectors that conceal dependence
+at the five prescribed locations
+\[
+ P_5=\{(1,1),(\sqrt2,\sqrt3),(\sqrt3,-\sqrt5),
+                  (\sqrt5,\sqrt7),(\sqrt7,-\sqrt2)\}.
+\]
+The ratio of the magnitudes at any two of these locations is irrational
+in each coordinate. We keep the indicated order and add the opposite sign
+at the fifth location, giving \(P_6=P_5\cup\{(\sqrt7,\sqrt2)\}\).
+
+We let the process jump at rate one with jumps \(\pm(44\pi,y)\). Let the respective probabilities of the ordinates \(y=u,-3,v\) before reflection be \(p,1-p-r,r\), each probability being divided equally between the two signs. The first discrepancy vanishes by periodicity. We denote by \(g\) the vector of the last four components of \textup{(\ref*{eq:jumpvector})}. We have to find \(z=(p,r,u,v)\) such that
+\[
+       f(z)=p g(44\pi,u)+(1-p-r)g(44\pi,-3)+r g(44\pi,v)=0.
+\]
+Starting Newton's iteration at \((0.34,0.56,3.03,-14.16)\) we obtain the approximate solution
+\[
+ \begin{aligned}
+ (p_0,r_0)&=(0.337267456787234,\ 0.561874699194382),\\
+ (u_0,v_0)&=(3.030269863413543,\ -14.163008494006291).
+ \end{aligned}
+\]
+
+In Supplement~\ref{app:cert} we verify the existence and uniqueness of an exact zero within \(10^{-12}\) of \(z_0\) in maximum norm. At this zero the five discrepancies vanish for every duration. Let us compute the sign of the real mixed exponent at the sixth location. Changing the sign in the fifth equation reverses the sign of the product of sines. The expectation of the product of the two \(1-\cos\) factors is strictly positive, as we see already from the term corresponding to \(-3\). Hence the sixth mixed exponent is strictly positive.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Five prescribed pairs and a six-jump alternative. Rejection percentages with Monte Carlo SE in percentage points.}\label{tab:sixjumps}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Clocks & \(m\) & \(P_5\) & \(P_6\) & \(\mathcal E_6\)\\
+\midrule
+Independent & 32 & 5.90 (0.33) & 5.80 (0.33) & 4.80 (0.30) \\
+ & 128 & 4.88 (0.30) & 5.24 (0.32) & 5.68 (0.33) \\
+\addlinespace
+Shared & 32 & 13.92 (0.49) & 99.42 (0.11) & 94.42 (0.32) \\
+ & 128 & 12.06 (0.46) & 100.00 (0.00) & 100.00 (0.00) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the calculation in Table~\ref{tab:sixjumps} we take unit increments and the printed values of \(z_0\) in binary64 arithmetic. Under independence we use independent copies of the marginal drivers. At the exact decimal values we have \(\|f(z_0)\|_\infty<2.1\cdot10^{-14}\). The sixth pair gives \(F\simeq0.571121\). At \(m=128\) for the dependent processes we obtain 603 rejections with five pairs and 5,000 with six pairs, a gain of \(87.94\) percentage points (SE \(0.46\)). Only the first empirical discrepancy of \(P_5\) vanishes identically. As in Section~\ref{sec:lattice}, cancellation of the population discrepancies under dependence need not give the null distribution of the permutation rank.
+
+\subsection{Verification of the example with six jump vectors}\label{app:cert}
+A small residual in Section~\ref{sec:simsixjumps} leaves open the
+possibility that no exact zero exists nearby. To prove that there is
+one, we turn the equation \(f(z)=0\) into a fixed point problem on
+the closed cube \(Q\) of radius \(10^{-12}\) about the printed
+\(z_0\) in the maximum norm. We keep the same coordinate order.
+Throughout \(Q\) the probabilities are positive and the three ordinates
+are distinct and nonzero. To make \(z\mapsto z-Mf(z)\) a contraction,
+we use the following approximate inverse of the Jacobian at \(z_0\),
+\[
+ M=10^{-3}\begin{pmatrix}
+ 751&488&27&36\\-490&-588&-99&-394\\-107&734&564&-417\\-468&631&-409&318
+ \end{pmatrix}.
+\]
+Writing \(G(y)=g(44\pi,y)\), we have
+\[
+ Df(z)=\big[G(u)-G(-3),\ G(v)-G(-3),\ pG'(u),\ rG'(v)\big].
+\]
+Using interval arithmetic with outward rounding in \repfile{six_jumps.py}{\texttt{six\_jumps.py}}, we obtain \(\|f(z_0)\|_\infty<2.1\cdot10^{-14}\) and
+\[
+  \|M f(z_0)\|_\infty<10^{-14},\qquad
+  \sup_{z\in Q}\|I-M Df(z)\|_\infty<0.003
+\]
+where for matrices we take the induced norm. Since \(10^{-14}+0.003\cdot10^{-12}<10^{-12}\), the mapping \(z\mapsto z-M f(z)\) takes \(Q\) into itself and is a contraction. The last inequality also implies that \(M Df(z_0)\), and hence \(M\), is invertible. Consequently the unique fixed point of this mapping in \(Q\) is a zero of \(f\).
+
+\paragraph{Details of the calculation.}
+We round the two endpoints of each interval outwards to multiples of \(10^{-32}\). We use integer square roots to bound the square roots and calculate \(\pi\) by Machin's formula
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\).
+To enclose \(\arctan(1/q)\) we add \([0,1/(49q^{49})]\) to the sum of the first 24 terms of its alternating series. From the four first phases we subtract \(2\pi\) multiplied by \(31,38,49,58\), respectively. We divide each of the resulting arguments and each of the second phases by 64. Their absolute values now do not exceed one. We calculate both sines and cosines by Taylor's formula up to degree 24 with error at most \(1/25!\), followed by six doublings of the angle.
+
+For the derivative at signed frequencies \(a,b\) we use
+\[
+ G_j'(y)=b\{(1-\cos(44\pi a))\sin(by)-\sin(44\pi a)\cos(by)\}.
+\]
+For each entry we take the larger of the absolute values of the two endpoints. Summing these bounds along each row and taking the largest sum gives the matrix bound above. We have used only integer operations in this verification. In the simulations we use the centre \(z_0\) of the cube.
+
+\subsection{The limiting case of the one-location criterion}\label{sec:simboundary}
+Let us compare the cases of strict inequality and equality in \eqref{eq:onecriterion}. For \(H=2,3\) we take two compound Poisson processes of rate one with jump magnitudes \(1,\ldots,H\) and fair signs. We assign rate \(1/3\) to magnitude one and divide the remaining \(2/3\) equally among the other magnitudes. In the case of dependence we let the jumps of magnitude one occur simultaneously with identical signs. All other clocks are independent. Under the null hypothesis we take independent processes with the given marginals. We put \(\delta=1/3\), \(a=2\pi/(H+1)\) and compare \((a,a)\) with \((a,\pm a)\).
+
+For \(A=B=\{1,\ldots,H\}\) we have \(\kappa(A)=1/(H+1)\). Indeed, consider the \(H+1\) points \(0,u,\ldots,Hu\) on the circle of circumference \(2\pi\). Two of them are at distance at most \(2\pi/(H+1)\), and for \(u=a\) the points are equally spaced. Hence the largest sum in \eqref{eq:onecriterion} is \(4\pi/3\) for \(H=2\) and \(\pi\) for \(H=3\).
+
+Only the common clock enters the mixed exponents, which per unit time are \(\{(1-\cos a)^2\mp\sin^2 a\}/3\). For either sign we obtain the marginal exponent
+\[
+ \psi_H(a)=\tfrac13(\cos a-1)+\tfrac2{3(H-1)}\sum_{j=2}^H(\cos(ja)-1).
+\]
+Denoting by \(d\) the mixed exponent per unit time we have \(F=e^{2\psi_H(a)/3}(e^{d/3}-1)\). Thus the two discrepancies are approximately \((0.066719,0.145538)\) for \(H=2\) and \((0,0.102305)\) for \(H=3\). At equality the first discrepancy is exactly zero.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{One location and a block above the threshold (\(H=2\)) and at equality (\(H=3\)). Rejection percentages with Monte Carlo SE in percentage points.}\label{tab:margin}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrr@{}}
+\toprule
+\(H\)& Unit jumps & \(m\) & One location & Block \\
+\midrule
+2 & Independent & 128 & 4.36 (0.29) & 4.88 (0.30) \\
+ &  & 512 & 5.06 (0.31) & 4.54 (0.29) \\
+\addlinespace
+2 & Shared & 128 & 36.38 (0.68) & 78.96 (0.58) \\
+ &  & 512 & 87.56 (0.47) & 99.98 (0.02) \\
+\addlinespace
+3 & Independent & 128 & 5.12 (0.31) & 4.60 (0.30) \\
+ &  & 512 & 4.54 (0.29) & 4.56 (0.30) \\
+\addlinespace
+3 & Shared & 128 & 8.72 (0.40) & 49.90 (0.71) \\
+ &  & 512 & 8.58 (0.40) & 98.12 (0.19) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+As in Table~\ref{tab:pure} we use integer arithmetic with twelfth roots of unity to preserve ties. Comparing the two tests in Table~\ref{tab:margin} for the dependent processes at \(m=512\) we obtain a gain from using both signs of \(12.42\) percentage points (paired SE \(0.47\)) in the case of strict inequality and \(89.54\) points (SE \(0.43\)) at equality. Thus even when one pair determines independence, taking a second pair may increase the power for a given number of observations.
+
+\paragraph{The largest common jump rate.}
+For \(H=3\) the marginal laws are those of Theorem~\ref*{th:known}. Let us verify the bound on the common jump rate for a different pair, \((2\pi/3,\pi/2)\). Evaluating twice the real integrand at all \(6^2\) signed jump pairs with coefficients in \(\mathbb Z[\sqrt3]\) we obtain 24 strictly positive values and 12 zeros. The zeros occupy precisely the rows \(x=\pm3\). The total marginal rate of these rows is \(1/3\), which bounds the common rate when the discrepancy vanishes. Assigning rate \(1/6\) to each of \((3,3),(-3,-3)\) and placing the remaining measures on the axes, we attain this bound. Indeed the first exponential equals one at both common jumps. The enumeration gives the upper bound at this particular pair, while the construction in Theorem~\ref*{th:known} guarantees the same rate for every proposed pair.
+
+\subsection{One sign at each pair of magnitudes}\label{sec:simno}
+What happens if we drop one location from the eight in
+\eqref{eq:unpaired}? With \(h=\sqrt2\) we keep only
+\(\mathcal D_7=\mathcal D_8\setminus\{(h+1,h+1)\}\).
+To make \(F\) vanish at all seven locations despite dependence,
+we take unit increments and a rate-one common clock with marks
+\[
+ (4\pi S,2\pi T/h),\qquad
+ \PP(S=e,T=f)=(1+\rho ef)/4,\qquad
+ \rho=-\tan(2\pi h)\tan(\pi/h).
+\]
+At \((h,-h-1)\) the sum of the absolute reduced phases is \((8-5h)\pi<\pi\), giving \(|\rho|<1\). For the independent processes we use separate rate-one clocks with fair signs. In both cases we add to the second process independent fair jumps \(\pm\pi/h\) at rate one.
+
+For the four pairs of \(E(1,2)\) the first exponential is constant. For the second frequency \(\pm h\) the second exponential is one on the common jumps. At the remaining pair \((h,-h-1)\) the mixed exponent vanishes by our choice of \(\rho\), as in \textup{(\ref*{eq:purecancel})}. This proves the required equalities on \(\mathcal D_7\). At the omitted pair the product of sines changes sign and we obtain \(F\simeq0.313923\). For the Cartesian product \(\mathcal D_9\) we also have \(F(h,1)\simeq0.093480\). The additional clock on the second axis affects the empirical scores while preserving the zeros of the mixed exponent.
+
+Whenever a permuted score was within \(10^{-12}\) of the observed one we compared the integer Laurent coefficients of \(m^4 S_m\) in \(e^{\ii\pi/h}\). All these comparisons gave exact ties. For the dependent pair at \(m=128\), restoring the eighth location gives a gain of \(93.98\) percentage points (SE \(0.34\)). At \(m=32\) the test with nine locations in a Cartesian product rejects \(3.82\) points less often than that with eight locations (SE \(0.52\)). The minimum numbers of locations specify how many suffice to determine independence for all laws. The power for a particular law also depends on which locations we use.
+
+
+
+\subsection{Two rates of approach to the origin}\label{app:shrinksim}
+How quickly can we lower the frequencies and still distinguish the
+common clock from independent noise? We take the counters of
+Example~\ref*{ex:counters} with rate two and add to each an independent
+symmetric Cauchy process of scale \(1/5\) per unit time, independent
+also of the counters. In the control we use separate clocks.
+To compare the discrepancy with the permuted fluctuations at unit
+steps, we put \(c=1-\cos a\), \(b=\exp(-a/5-2c)\) for \(a>0\).
+With a common clock we have
+\[
+ F(a,\pm a)=b^2(\exp(2c^2)-1),\qquad
+ V=1-b^2,\qquad
+ \sqrt m\, F(a,\pm a)/V\sim (5/4)\sqrt m\,a^3
+ \quad(a\downarrow0).
+\]
+Here \(V\) is the marginal variance of a character. Thus the displayed
+ratio grows for \(a=m^{-1/8}\) and decreases to zero for \(a=m^{-1/4}\).
+
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Rejection percentages at \((a,\pm a)\), with \(a=m^{-\gamma}\).
+The last column gives the paired difference in percentage points for
+the common clock, with its standard error.}\label{tab:shrinksim}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Separate clocks}&\multicolumn{2}{c}{Common clock}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\(m\)&\(\gamma=1/8\)&\(\gamma=1/4\)&\(\gamma=1/8\)&\(\gamma=1/4\)&Difference (SE)\\
+\midrule
+128&4.60&5.28& 9.30&7.18& 2.12 (0.44)\\
+512&5.24&5.52&13.04&7.18& 5.86 (0.51)\\
+2,048&5.62&5.26&20.22&6.56&13.66 (0.59)\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At \(m=2048\) the two ratios are \(0.868\) and \(0.101\), respectively.
+They describe the size of the population discrepancy relative to the
+permuted fluctuations. The ratio alone does not determine power, as
+Table~\ref*{tab:moving} illustrates. The example compares two specified
+scales at one law. The necessity in Theorem~\ref*{th:moving} requires
+a construction for \emph{every} sequence violating \textup{(\ref*{eq:sharpshrink})}.
+
+\subsection{One moving location with finite moments}\label{app:singlemomentsim}
+Why approach the origin at unequal rates in Theorem~\ref*{th:singlemoment}?
+We take unit increments of a compound Poisson process of rate one.
+At each ring we choose \((1,1)\) with probability \(7/8\) and
+\((\sqrt7,-\sqrt7)\) with probability \(1/8\), then multiply the vector
+by an independent fair sign. We make fresh independent choices at
+each ring. The logarithm of the characteristic function of an
+increment is the characteristic function of a jump minus one.
+Thus the mixed cumulants of the increment are the corresponding
+mixed moments of a jump. Since \(d_{22}\) is the mixed cumulant of
+orders \(2,2\) plus \(2d_{11}^2\), we get
+\[
+ d_{11}=\tfrac78-\tfrac78=0,\qquad
+ d_{31}=d_{13}=\tfrac{7-49}{8}=-\tfrac{21}{4},\qquad
+ d_{22}=\tfrac{7+49}{8}=7.
+\]
+The jumps are bounded and symmetric about the origin, so we can
+expand through degree five with a remainder of order six. We obtain
+\[
+ R(u,v)=-\tfrac78 uv(u-v)^2+O\big((|u|+|v|)^6\big).
+\]
+At \(u=v=a\) the entire fourth-degree term disappears. At
+\(u=a,\ v=a/\log(1/a)\) we get
+\(R(u,v)\sim-7a^4/(8\log(1/a))\) as \(a\downarrow0\).
+This calculation leaves open what a diagonal test could learn from
+higher orders.
+
+\paragraph{A comparison without fourth-order cancellation.}
+How much power do we gain or lose in finite samples? We take unit
+increments of the two rate-one counters, replacing the Cauchy noise
+by \(1/5\) times a standard Brownian motion in each coordinate.
+We take the motions independent of one another and of the clocks and
+marks. We write
+\(s(t)=1-\cos t\) and \(b(t)=\exp(-s(t)-t^2/50)\). With a common clock,
+\[
+ F(u,v)=b(u)b(v)\{\exp(s(u)s(v))-1\}.
+\]
+Thus \(F(u,v)\sim u^2v^2/4\) as \(u,v\to0\) off the axes. In the control,
+with separate clocks, \(F=0\).
+
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Rejection percentages in 5,000 trials per setting. The single point is
+\((a,a/\log(1/a))\) and the two points are \((a,\pm a)\), with \(a=m^{-1/8}\).
+The last column gives two minus one at a common clock in percentage
+points, with paired standard error.}\label{tab:singlemoment}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Separate clocks}&\multicolumn{2}{c}{Common clock}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\(m\)&One&Two&One&Two&Difference (SE)\\
+\midrule
+128  &4.48&4.78&28.70&21.00&\(-7.70\) (0.700)\\
+512  &5.36&5.38&35.78&28.88&\(-6.90\) (0.809)\\
+2,048&5.14&5.16&44.08&50.46&6.38 (0.890)\\
+4,096&5.02&4.98&48.50&77.14&28.64 (0.835)\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At \(m=128\) the second coordinate of the single point is \(0.899\)
+and \(a=0.545\). At \(m=4096\) these values are \(0.340\) and \(0.354\).
+Thus Table~\ref{tab:singlemoment} compares two choices of arguments as
+well as two numbers of points. The ordering of their powers reverses
+although both procedures are consistent at this alternative.
+
+\subsection{Fixed and moving locations in the Cauchy example}\label{app:fixedmoving}
+Finally we ask whether the comparison in Table~\ref*{tab:moving}
+persists for shorter records. We also examined \(m=32\) and \(128\).
+We \repfile{moving_pairs_results.txt}{report all five scores}, including
+the negative location by itself and the fixed block at scale one.
+At \(m=128\) replacing the six fixed pairs by \((a,\pm a)\) increases the
+rejection percentage by \(67.26\) points for \(\beta=1\) and \(19.74\)
+for \(\beta=1/2\) (paired SE \(0.71,0.92\)). The comparison reverses for
+\(\beta=1/4\). We now lose \(10.64\) points (SE \(0.90\)).
+For a common component entering with the same sign, \((a,-a)\) alone
+does better than the moving pair at this sample size. Theorem~\ref*{th:moving}
+gives no ordering of powers for a fixed \(m\).
+
+\section{Experiments with Gaussian paths}\label{app:gausssim}
+How close do we come to the Gaussian limits with a few dozen
+differences? We use \textup{(\ref*{eq:hermite})} except when we compare the
+Brownian levels themselves. For ranks we follow Section~\ref{app:exp}.
+For the two resolutions and the efficient tests we use analytic cutoffs.
+
+\subsection{The choice of second differences}
+We first compare the two rules in Corollary~\ref*{cor:local}. With
+\(B=99,\ \alpha=0.05\) we reject by rank when at most four permuted
+values exceed our score in the limit. Integrating \(\PP(K\le4\mid N_0)\)
+over \(N_0\) for \(h=0,1,2,3\) gives \(5.00,16.59,50.22,83.82\%\),
+respectively. With the Gaussian cutoff we obtain \(5.00,17.01,51.60,85.08\%\).
+
+To isolate the effect of spacing we keep \(m\) fixed within each grid.
+We draw the Gaussian readings at all the times needed for both designs
+from their exact joint law and apply \textup{(\ref*{eq:hermite})}. We use random
+streams independent of those in Table~\ref*{tab:mc}.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Rejection percentages for the power mesh \textup{(\ref*{eq:mesh})} and for uncorrected adjacent ranks. The last entry under independence is the limiting adjacent rank percentage. The alternative has \(r=2/\sqrt m\). The two grids retain 27 and 84 differences.}\label{tab:stride}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{Independent drivers}&\multicolumn{2}{c}{Local alternative}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+&&\multicolumn{2}{c}{Spaced}&\multicolumn{2}{c}{Adjacent rank}&\multicolumn{2}{c}{Spaced}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\(n\)&\(H\)&Rank&Cutoff&Simulated&Limit&Rank&Cutoff\\
+\midrule
+4,096&0.50&4.64&6.26&9.16&10.75&42.84&48.04\\
+&0.75&4.90&6.28&8.06&8.41&45.90&50.96\\
+&0.95&5.22&6.04&6.56&6.85&49.24&54.44\\
+\addlinespace
+65,536&0.50&5.56&5.98&10.58&10.75&46.12&49.04\\
+&0.75&4.66&5.02&7.60&8.41&49.04&51.40\\
+&0.95&4.92&5.20&6.62&6.85&50.42&52.60\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For \(H=0.75\) in Table~\ref{tab:stride} we reduce the null rank
+percentage by \(8.06-4.90=3.16\) points on the smaller grid and
+\(7.60-4.66=2.94\) on the larger by spacing the triples (paired SE
+\(0.48\) in each case). A single percentage has Monte Carlo SE about
+\(0.31\) points near \(5\%\) and \(0.71\) near \(50\%\).
+
+To calculate the limiting adjacent ranks we put
+\(g(x)=\PP\{\mathrm{Bin}(99,2\Phi(-|x|))\le4\}\).
+By Theorem~\ref*{th:adjacent} the adjacent rank limit under independence
+in Table~\ref{tab:stride} is \(\E g(\tau(H,1)N_0)\). For \(H=1/2\)
+it is \(10.75\%\), since \(\tau^2(1/2,1)=3/2\). The uncorrected
+\emph{cutoff} instead gives \(2\Phi(-z_{.975}/\sqrt{3/2})\simeq10.95\%\).
+For \(H=0.75,0.95\) its limits are \(8.53\%,6.92\%\).
+The largest variance inflation in these examples occurs for ordinary
+Brownian motion.
+
+What do we gain by using \textup{(\ref*{eq:adjcorrect})}? At the larger grid we
+repeated the experiment independently 10,000 times at each \(H\), using
+adjacent differences only. For \(H=0.50,0.75,0.95\) the respective
+rejection percentages under independence went from \(10.10,8.24,6.60\)
+to \(5.14,4.76,4.45\). The last value is about 2.7 estimated standard
+errors below \(5\%\). For \(r=2/\sqrt m\) the corrected ranks gave
+\(35.83,40.49,43.33\%\), compared with limiting powers
+\(36.14,40.75,44.53\%\). At equal \(m\) we obtain \(50.22\%\) in the
+limit with the increasing spacings. More observations fit into a
+given interval if we take adjacent differences. We examine two further rates in Section~\ref{app:ratesim}.
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Window comparison, rank rule. Rejections in percent and paired power gain in percentage points (SE). Both meshes use the same drivers.}\label{tab:windows}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{\(r=0\)}&\multicolumn{2}{c}{\(r=0.25\)}&\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\(n\)&\(H\)&Power mesh&Log mesh&Power mesh&Log mesh&Gain (SE)\\
+\midrule
+4,096&0.50&5.08&5.10&19.42&31.42&12.00 (0.82)\\
+&0.75&5.14&5.36&23.16&38.34&15.18 (0.87)\\
+&0.95&5.08&5.24&23.90&43.00&19.10 (0.88)\\
+\addlinespace
+16,384&0.50&5.02&4.98&35.52&68.40&32.88 (0.92)\\
+&0.75&4.82&4.96&37.98&79.92&41.94 (0.87)\\
+&0.95&5.40&5.66&39.30&86.38&47.08 (0.84)\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We next change the whole window. For the meshes \textup{(\ref*{eq:mesh})} and \textup{(\ref*{eq:logmesh})} the respective values of \((m,\ell)\) are \((27,3),(59,9)\) for \(n=4096\) and \((48,3),(173,10)\) for \(n=16384\). To obtain a uniform permutation for the shorter sample we delete from the longer permutation all labels exceeding the shorter length. Each possible remaining order is equally likely. In this way we compare the two meshes on the same paths. For \(r=0.25\) the logarithmic mesh gives higher power in all the examples of Table~\ref{tab:windows}. With the cutoff the rejection percentages under independence range from 5.18 to \(6.44\%\) over the two meshes. We must therefore allow for different sizes when comparing cutoff powers. As we vary both the number and the spacing of the differences, we cannot isolate either effect here.
+
+\subsection{The number of retained differences and the correction for adjacency}\label{app:ratesim}
+Can we detect a correlation of order \(n^{-1/2}\) if we keep only
+\(m\) differences? For \textup{(\ref*{eq:hermite})} with \(n=65536,\ m=84\)
+we compare independence with three alternatives in Table~\ref{tab:adjdiag}.
+We fix the sample size, locations and permutations within each comparison.
+We generate the drivers at the \(m+2\) times starting at \(1/2\) by
+Cholesky factorisation of the covariance matrix. For each \(r\) we
+form the second driver from the first and an independent copy with
+coefficients \(r,\sqrt{1-r^2}\), reusing the same draws.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Adjacent ranks in 10,000 realisations per row. Each pair of percentages gives the uncorrected rank first and the rank using \textup{(\ref*{eq:adjcorrect})} second.}\label{tab:adjdiag}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\(r=0\)}&\multicolumn{2}{c}{\(2/\sqrt n\)}&\multicolumn{2}{c}{\(2/\sqrt m\)}&\multicolumn{2}{c}{\(m^{-1/4}\)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+\(H\)&Raw&Corrected&Raw&Corrected&Raw&Corrected&Raw&Corrected\\
+\midrule
+0.50&10.10&5.14&10.14&5.21&49.08&35.83&80.34&69.32\\
+0.75& 8.24&4.76& 8.26&4.87&50.91&40.49&83.23&76.10\\
+0.95& 6.60&4.45& 6.53&4.37&49.71&43.33&84.24&79.38\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The paired standard errors of the changes under independence are
+\(0.22,0.18,0.15\) percentage points in order of increasing \(H\).
+As the raw and corrected sizes differ, their power differences include
+this effect. In the second pair of columns we have
+\(\sqrt m\,r=2\sqrt{m/n}\simeq0.072\). At \(H=1/2\) we reject in
+\(5.21\%\) after correction, close to \(5.14\%\) under independence.
+For \(r=2/\sqrt m\) we obtain \(35.83\%\). In the last pair
+\(\sqrt m\,r=m^{1/4}\), which tends to infinity as \(m\) increases.
+The distinction between the two limiting powers follows from
+Theorem~\ref{th:rate} and Corollary~\ref*{cor:adjcorrect}.
+
+How many lags do we need? For both the variance estimate and the
+limiting powers we use 512 positive lags in \textup{(\ref*{eq:adjtau})}. For \(k>2\) the fourth difference
+bound gives \(|\gamma_H(k)|\le C_H^{\rm tail}(k-2)^{2H-4}\), where
+\(C_H^{\rm tail}=|(2H)(2H-1)(2H-2)(2H-3)|/[2(4-2^{2H})]\).
+Thus the omitted tail at the three specified values of \(H\) is at most
+\(2(C_H^{\rm tail})^2(512-2)^{4H-7}/(7-4H)<1.7\cdot10^{-10}\).
+For the random estimate we can use \(C_H^{\rm tail}\le1/2\) throughout
+\(1/2\le H<1\). Indeed, for \(p=2H\), \((p-1)(3-p)\le1\) and
+\(8(1-2^{p-2})\ge4(2-p)\) by convexity. The omitted tail is thus at
+most \(1/(6\cdot510^3)<1.26\cdot10^{-9}\).
+For the limiting ranks we integrate over \([-10,10]\) in the normal
+variable. Doubling the Gauss--Legendre order from 64 to 128 on each
+unit interval changed each probability by less than \(10^{-11}\).
+
+\subsection{The same paths at two resolutions}\label{app:levels}
+We separate two questions about the rule of Theorem~\ref*{th:twores}.
+Does the choice of endpoints affect size? With left endpoints
+throughout, how does power change with \(r\)? We use 20,000
+realisations per setting, drawing \(2n\) independent Gaussian pairs
+of increments with variances \(1/(2n)\) and correlation \(r\).
+We retain every second point on the coarse grid.
+In Table~\ref{tab:resolutions}(a) we use each pair of independent
+paths twice. We change only the covariance endpoints and keep left
+means in \(C_n\) throughout. All mixed variance estimates were positive.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Brownian levels, nominal \(5\%\). In (a) the difference
+is in percentage points with paired standard error. In (b) the
+rejection percentages use left endpoints throughout.}\label{tab:resolutions}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{(a) Independent paths}\\
+\(n\)&Left&Mixed&Difference&SE\\\midrule
+128&5.120&28.265&23.145&0.327\\
+1,024&5.140&27.770&22.630&0.326\\
+4,096&4.880&28.125&23.245&0.327\\\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{(b) Fixed alternatives and an independent control, \(n=1024\)}\\
+\(r\)&0&0.25&0.50&0.75&0.90\\\midrule
+Null scale \(s_{n,0}\)&5.230&4.745&3.260&1.090&0.130\\
+Estimate of \(100\Pi(r)\)&5.000&4.455&2.944&0.979&0.142\\
+True scale \(s_{n,r}\)&5.230&5.285&5.315&5.240&5.150\\\bottomrule
+\end{tabular*}
+\end{table}
+
+At \(n=1024\) the change raises the number of false rejections
+from \(1{,}028\) to \(5{,}554\).
+For panel~(b) we draw fresh independent paths \(X,W\) and use
+\(Y=rX+\sqrt{1-r^2}\,W\) for each \(r\). In the second line we estimate the limiting probability by averaging
+\(\mathcal T_z\) in \textup{(\ref*{eq:twores})} with coarse sample moments in place
+of time integrals. In the last line we check the calculation using
+the true correlation in the scale, which is unavailable for testing. At \(r=0.90\) the rule with
+the null scale rejects only 26 times out of 20,000. This illustrates the decrease
+predicted by Theorem~\ref*{th:twores}.
+
+\Needspace{32\baselineskip}
+\subsection{The use of all the selected observations}\label{app:effsim}
+We take \(n=65536,\ m=84\) and \(r=h/\sqrt m\) in \textup{(\ref*{eq:hermite})}.
+Within each row of Table~\ref{tab:alleff} we use the same observations.
+For spacing \(\ell=4\) we simulate Brownian increments to 252
+observation times, including the increment from zero to the first.
+We calculate \(J_m\) from the 251 returns of the transformed paths
+between those times.
+For adjacent triples we simulate 86 levels by Cholesky factorisation
+of their covariance matrix. We use the same 84 second differences
+for the corrected cutoff, \(W_m\) and \(W_m^*\). For each \(H\) and design we use
+the same two independent drivers at all three values of \(h\),
+forming the second correlated driver as in \textup{(\ref*{eq:covG})} by the
+linear combination with coefficients \(r,\sqrt{1-r^2}\).
+\begin{table}[!htbp]
+\centering\small\setlength{\belowcaptionskip}{5pt}
+\caption{Rejection percentages with normal cutoffs at level \(0.05\)
+in 20,000 replications per row. The base test uses \(mT_m\) for spaced
+triples and \(m\widetilde T_m\) for adjacent triples. The last simulated column
+uses \(J_m\) and \(W_m^*\), respectively. The middle column \(W_m\)
+omits division by \(q_m(\widehat H)\). The last two columns give limiting powers
+in percent.}\label{tab:alleff}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+&&&\multicolumn{3}{c}{Simulated}&\multicolumn{2}{c}{Limit}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Triples&\(H\)&\(h\)&Base&\(W_m\)&\(J_m\) or \(W_m^*\)&Base&\(J_m\) or \(W_m^*\)\\\midrule
+Spaced &0.50&0&5.470&---&5.075&5.000&5.000\\
+&&1&16.675&---&37.615&17.008&40.997\\
+&&2&49.035&---&88.100&51.601&93.373\\
+\addlinespace
+Adjacent&0.50&0&5.455&0.065&4.845&5.000&5.000\\
+&&1&13.425&0.540&13.935&12.917&17.008\\
+&&2&37.325&5.630&41.015&37.201&51.601\\
+\addlinespace
+&0.75&0&5.265&0.135&4.960&5.000&5.000\\
+&&1&13.715&1.015&15.050&14.191&17.008\\
+&&2&41.980&8.095&46.630&41.930&51.601\\
+\addlinespace
+&0.95&0&4.825&0.145&4.980&5.000&5.000\\
+&&1&15.000&1.390&16.185&15.279&17.008\\
+&&2&45.970&10.735&49.795&45.801&51.601\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At \(h=2\) we gain \(39.065\) points (paired standard error \(0.362\))
+by using all successive normalised increments for spaced triples.
+For the adjacent triples the increases from the corrected cutoff to
+\(W_m^*\) are \(3.690,4.650,3.825\) points (paired standard errors
+\(0.202,0.199,0.184\)), in order of increasing \(H\).
+The actual rejection percentages under independence also differ,
+so these gains include the effect of unequal test sizes. The averages of \(q_m(\widehat H)\) are
+\(0.607,0.620,0.633\), respectively. For instance, with \(H=1/2\) we reject in \(4.845\%\) of
+independent trials after dividing by \(q_m(\widehat H)\). Omitting
+this division gives \(0.065\%\), although the statistics have the
+same limit.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\begin{thebibliography}{99}
+\bibitem[Bellec and Zhang(2021)]{BZ}
+P.~C. Bellec and C.-H. Zhang (2021).
+\doi{10.1214/20-AOS2005}{Second-order Stein: SURE for SURE and other applications}.
+\emph{Annals of Statistics} \textbf{49}, 1864--1903.
+
+\bibitem[Berger and Boos(1994)]{BB}
+R.~L. Berger and D.~D. Boos (1994).
+\doi{10.1080/01621459.1994.10476836}{P values maximized over a confidence set for the nuisance parameter}.
+\emph{Journal of the American Statistical Association} \textbf{89}, 1012--1016.
+
+\bibitem[Boguslavskaya(2015)]{Atrans}
+E. Boguslavskaya (2015).
+Solving optimal stopping problems for L\'evy processes in infinite horizon via \(A\)-transform.
+Preprint, \arxiv{1403.1816v3}.
+
+\bibitem[Boguslavskaya(2026)]{Foundations}
+E. Boguslavskaya (2026).
+\emph{Stochastic Transport Calculus}. Preprint, \arxiv{2612.43026v1}.
+
+\bibitem[Boguslavskaya and Shishkina(2024)]{BS}
+E. Boguslavskaya and E. Shishkina (2024).
+\doi{10.1007/s13540-024-00343-8}{Fractional Wiener chaos: Part 1}.
+\emph{Fractional Calculus and Applied Analysis} \textbf{27}, 2823--2858.
+
+\bibitem[di Dio and Schm\"udgen(2018)]{DS}
+P.~J. di Dio and K. Schm\"udgen (2018).
+\doi{10.1016/j.jmaa.2017.12.021}{The multidimensional truncated moment problem: Carath\'eodory numbers}.
+\emph{Journal of Mathematical Analysis and Applications} \textbf{461}, 1606--1638. \arxiv{1703.01494}.
+
+\bibitem[Encyclopedia of Mathematics(undated)]{Kron}
+Encyclopedia of Mathematics (undated).
+\href{https://encyclopediaofmath.org/wiki/Kronecker_theorem}{Kronecker theorem}. European Mathematical Society.
+
+\bibitem[Ernst et~al.(2025b)Ernst, Viens and Yan]{EVY}
+P. A. Ernst, F. G. Viens and S. Yan (2025b).
+Tests of independence for pairs of paths of non-stationary Gaussian processes.
+Preprint, \arxiv{2510.23563v1}, 27 October 2025.
+
+\bibitem[Funke and Schmisser(2018)]{FS}
+B. Funke and \'E. Schmisser (2018).
+\doi{10.1051/ps/2018005}{Adaptive nonparametric drift estimation of an integrated jump diffusion process}.
+\emph{ESAIM: Probability and Statistics} \textbf{22}, 236--260.
+
+\bibitem[Janson(1988)]{Janson}
+S. Janson (1988).
+\doi{10.1214/aop/1176991903}{Normal convergence by higher semiinvariants with applications to sums of dependent random variables and random graphs}.
+\emph{Annals of Probability} \textbf{16}, 305--312.
+
+\bibitem[Jurek(2004)]{Jurek}
+Z.~J. Jurek (2004).
+\href{https://arxiv.org/pdf/1307.7253}{The random integral representation hypothesis revisited: new classes of \(s\)-selfdecomposable laws}.
+In \emph{Abstract and Applied Analysis}, Proceedings of the International Conference, Hanoi, 2002. World Scientific, 495--514.
+
+\bibitem[Perarnau and Serra(2025)]{PS}
+G. Perarnau and O. Serra (2025).
+\doi{10.1016/j.cosrev.2025.100798}{The Lonely Runner Conjecture turns 60}.
+\emph{Computer Science Review} \textbf{58}, 100798. \arxiv{2409.20160}.
+
+\bibitem[Polyanskiy and Wu(2025)]{PW}
+Y. Polyanskiy and Y. Wu (2025).
+\doi{10.1017/9781108966351}{\emph{Information Theory: From Coding to Learning}}.
+Cambridge University Press. \href{https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf\#page=154}{Author version, Lemma~7.14}.
+\end{thebibliography}
+\end{document}
+

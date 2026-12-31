@@ -1,0 +1,16 @@
+NumPy 2.0.2 B 99 alpha 0.05 seeds 0 to 99
+Level checks below exercise the constant-column diagnostic with explicit opt-in
+levy n 128 distinct 1 unchecked score 0.0000000000 unchecked p 0.9560017096 direct constant p 0.9560017096
+  unchecked rejections 4 refused level tests 0 direct constant rejections 4 of 100
+integrated_levy n 128 distinct 1 unchecked score 0.0000000000 unchecked p 0.9560017096 direct constant p 0.9560017096
+  unchecked rejections 4 refused level tests 0 direct constant rejections 4 of 100
+levy n 1000 distinct 9 unchecked score 1.1484614554 unchecked p 0.0022028087 direct constant p 0.9560017096
+  unchecked rejections 100 refused level tests 100 direct constant rejections 4 of 100
+integrated_levy n 1000 distinct 38 unchecked score 1.0148567614 unchecked p 0.0008881470 direct constant p 0.9560017096
+  unchecked rejections 100 refused level tests 100 direct constant rejections 4 of 100
+perturbation 2^-52: unresolved
+perturbation 2^-50: unresolved
+perturbation 2^-49: returned, score 1.4898808920
+perturbation 2^-46: returned, score 1.4998392421
+counter common clock False level/direct identical results 100 of 100
+counter common clock True level/direct identical results 100 of 100

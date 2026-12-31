@@ -1,0 +1,27 @@
+NumPy 2.0.2 65536 84 99 10000
+H | tau^2 | tail bound | rank size % | cutoff size % | corrected rank h=2 %
+0.50  1.5000000000  0  10.752475  10.953118  36.144449
+0.75  1.2971632559  4.26e-13  8.406403  8.527247  40.751955
+0.95  1.1632669512  1.67e-10  6.852565  6.918286  44.533248
+Spaced rank / cutoff % for h=0,1,2,3
+0 5.000000000000003 5.000000000000011
+1 16.590586740418605 17.007504575308772
+2 50.219700661764755 51.60052739761751
+3 83.82314401455835 85.08387683270563
+Adjacent rank pairs raw/corrected at r=0, 2/sqrt(m), 2/sqrt(n), m^(-1/4)
+PCG64 [71431, round(100*H)], paths, permutations and tie variables shared
+H 0.5 counts 1010 514 4908 3583 1014 521 8034 6932 percent 10.1 5.14 49.08 35.83 10.14 5.21 80.34 69.32
+corrected minus raw, pp +/- MC SE -4.96 0.217
+corrected minus raw, pp +/- MC SE -13.25 0.339
+corrected minus raw, pp +/- MC SE -4.93 0.217
+corrected minus raw, pp +/- MC SE -11.02 0.313
+H 0.75 counts 824 476 5091 4049 826 487 8323 7610 percent 8.24 4.76 50.91 40.49 8.26 4.87 83.23 76.1
+corrected minus raw, pp +/- MC SE -3.48 0.183
+corrected minus raw, pp +/- MC SE -10.42 0.306
+corrected minus raw, pp +/- MC SE -3.39 0.181
+corrected minus raw, pp +/- MC SE -7.13 0.257
+H 0.95 counts 660 445 4971 4333 653 437 8424 7938 percent 6.6 4.45 49.71 43.33 6.53 4.37 84.24 79.38
+corrected minus raw, pp +/- MC SE -2.15 0.145
+corrected minus raw, pp +/- MC SE -6.38 0.244
+corrected minus raw, pp +/- MC SE -2.16 0.145
+corrected minus raw, pp +/- MC SE -4.86 0.215

@@ -1,0 +1,46 @@
+Python 3.9.6, NumPy 2.0.2
+Seed 20261215, PCG64([seed,row,stream]), stream 0 for data, 1 for ranks.
+B=99, alpha=0.05, randomized=True, trials per row=5000
+Fixed interval. Brownian square and cube, rate-one signed counters.
+ID Model      Parameter       n    T Pairs  Rejected  Rate      MC_SE
+0 gaussian   r=0.0        4096    1    27  253/5000   0.05060   0.00310
+1 gaussian   r=0.5        4096    1    27  3231/5000   0.64620   0.00676
+2 gaussian   r=0.9        4096    1    27  4742/5000   0.94840   0.00313
+3 levy       independent   128    1   128  247/5000   0.04940   0.00306
+4 levy       shared        128    1   128  3138/5000   0.62760   0.00684
+    No common jump: 86/1847
+    At least one common jump: 3052/3153
+Long record. 128 increments of unit duration, paired tests.
+  Method            Rejected    Rate      MC_SE     Percent (SE)
+Row 5  Separate clocks
+  levy_long          262/5000   0.05240   0.00315    5.24% (0.32 pp)
+  levy_long_eight    258/5000   0.05160   0.00313    5.16% (0.31 pp)
+  levy_moment        260/5000   0.05200   0.00314    5.20% (0.31 pp)
+  Six minus eight      +0.08 pp   paired MC SE 0.27 pp   six only 96, comparator only 92
+  Six minus moment     +0.04 pp   paired MC SE 0.44 pp   six only 244, comparator only 242
+Row 6  Common clock
+  levy_long         4989/5000   0.99780   0.00066   99.78% (0.07 pp)
+  levy_long_eight   4745/5000   0.94900   0.00311   94.90% (0.31 pp)
+  levy_moment       4396/5000   0.87920   0.00461   87.92% (0.46 pp)
+  Six minus eight      +4.88 pp   paired MC SE 0.30 pp   six only 244, comparator only 0
+  Six minus moment    +11.86 pp   paired MC SE 0.46 pp   six only 598, comparator only 5
+Row 6  Common clock, second coordinate doubled
+  levy_long         5000/5000   1.00000   0.00000   100.00% (0.00 pp)
+  levy_long_eight   4993/5000   0.99860   0.00053   99.86% (0.05 pp)
+  levy_moment       4396/5000   0.87920   0.00461   87.92% (0.46 pp)
+  Six minus eight      +0.14 pp   paired MC SE 0.05 pp   six only 7, comparator only 0
+  Six minus moment    +12.08 pp   paired MC SE 0.46 pp   six only 604, comparator only 0
+Row 7  Brownian increments, r=0.30
+  levy_long         2375/5000   0.47500   0.00706   47.50% (0.71 pp)
+  levy_long_eight   3167/5000   0.63340   0.00681   63.34% (0.68 pp)
+  levy_moment       1265/5000   0.25300   0.00615   25.30% (0.61 pp)
+  Six minus eight     -15.84 pp   paired MC SE 0.53 pp   six only 18, comparator only 810
+  Six minus moment    +22.20 pp   paired MC SE 0.88 pp   six only 1647, comparator only 537
+Row 8  Cauchy, independent
+  levy_long          268/5000   0.05360   0.00319    5.36% (0.32 pp)
+  levy_long_eight    237/5000   0.04740   0.00301    4.74% (0.30 pp)
+  Six minus eight      +0.62 pp   paired MC SE 0.33 pp   six only 155, comparator only 124
+Row 9  Cauchy, shared component
+  levy_long         1067/5000   0.21340   0.00579   21.34% (0.58 pp)
+  levy_long_eight   1014/5000   0.20280   0.00569   20.28% (0.57 pp)
+  Six minus eight      +1.06 pp   paired MC SE 0.53 pp   six only 375, comparator only 322

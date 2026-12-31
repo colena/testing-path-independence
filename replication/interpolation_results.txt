@@ -1,0 +1,35 @@
+Python 3.9.6, NumPy 2.0.2
+PCG64([20261215, row, m, k]), k=0 data, 1 permutations and tie breaker
+5000 trials, B=99, alpha=0.05
+Jump sizes ±(2π,y), y in 1 2 3 -4 each with probability 1/8.
+Four first frequencies after (1,1): 1.141291156541 0.884289186928 0.909012925803 0.926495853351
+F, common clock, unit step:
+five 0.000000000000 -0.000000000000 0.000000000000 0.000000000000 0.000000000000
+extra 0.277578563753
+E6 0.000000000000 -0.000000000000 0.304469807201 0.407458392265 0.173328616052 0.322910408036
+Row 28, shared=False, order: five five_plus_opposite universal_six
+  m=32 counts 268 244 254
+    % (SE pp) 5.36 (0.32) 4.88 (0.30) 5.08 (0.31)
+    five_plus_opposite minus five -0.48 pp (SE 0.28) discordant 86 vs 110
+    universal_six minus five -0.28 pp (SE 0.44) discordant 234 vs 248
+  m=128 counts 235 233 240
+    % (SE pp) 4.70 (0.30) 4.66 (0.30) 4.80 (0.30)
+    five_plus_opposite minus five -0.04 pp (SE 0.28) discordant 97 vs 99
+    universal_six minus five +0.10 pp (SE 0.42) discordant 223 vs 218
+  m=512 counts 246 253 287
+    % (SE pp) 4.92 (0.31) 5.06 (0.31) 5.74 (0.33)
+    five_plus_opposite minus five +0.14 pp (SE 0.27) discordant 96 vs 89
+    universal_six minus five +0.82 pp (SE 0.43) discordant 254 vs 213
+Row 29, shared=True, order: five five_plus_opposite universal_six
+  m=32 counts 636 3371 4698
+    % (SE pp) 12.72 (0.47) 67.42 (0.66) 93.96 (0.34)
+    five_plus_opposite minus five +54.70 pp (SE 0.72) discordant 2756 vs 21
+    universal_six minus five +81.24 pp (SE 0.57) discordant 4094 vs 32
+  m=128 counts 530 4999 5000
+    % (SE pp) 10.60 (0.44) 99.98 (0.02) 100.00 (0.00)
+    five_plus_opposite minus five +89.38 pp (SE 0.44) discordant 4469 vs 0
+    universal_six minus five +89.40 pp (SE 0.44) discordant 4470 vs 0
+  m=512 counts 601 5000 5000
+    % (SE pp) 12.02 (0.46) 100.00 (0.00) 100.00 (0.00)
+    five_plus_opposite minus five +87.98 pp (SE 0.46) discordant 4399 vs 0
+    universal_six minus five +87.98 pp (SE 0.46) discordant 4399 vs 0

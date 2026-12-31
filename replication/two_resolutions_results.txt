@@ -1,0 +1,12 @@
+NumPy 2.0.2 trials 20000, 5% two-sided
+Counts | percentages | second minus first
+Independent Brownian paths, left then mixed endpoints
+n 128 1024 5653 | 5.120 28.265 | 23.145 (paired SE 0.327) pp undefined 0 0 plug-in shifted Gaussian 27.922%
+n 1024 1028 5554 | 5.140 27.770 | 22.630 (paired SE 0.326) pp undefined 0 0 plug-in shifted Gaussian 27.680%
+n 4096 976 5625 | 4.880 28.125 | 23.245 (paired SE 0.327) pp undefined 0 0 plug-in shifted Gaussian 27.828%
+Fixed correlation, consistent left endpoints, n=1024, null scale
+r=0.00 count=1046 actual 5.230% plug-in 5.000% true scale control 5.230%
+r=0.25 count=949 actual 4.745% plug-in 4.455% true scale control 5.285%
+r=0.50 count=652 actual 3.260% plug-in 2.944% true scale control 5.315%
+r=0.75 count=218 actual 1.090% plug-in 0.979% true scale control 5.240%
+r=0.90 count=26 actual 0.130% plug-in 0.142% true scale control 5.150%
