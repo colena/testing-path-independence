@@ -1,6 +1,6 @@
 # Testing independence from one pair of paths
 
-**Elena Boguslavskaya · Paper II · Revision 17 · Replication package**
+**Elena Boguslavskaya · Paper II · Revision 18 · Replication package**
 
 Suppose two signed counters share a Poisson clock. On a fixed interval the clock may stay silent, however often we look. With a longer record we can ask how often the counters move together. The scripts in this directory let you reproduce both experiments and the comparison with dependent Gaussian observations. They generate their own data.
 
@@ -32,14 +32,14 @@ The full command checks the archived files against [results.sha256](results.sha2
 
 Use `--output PATH` to change the parent of the run directory. The default is one worker. Parallelism is across independent scripts and can require substantially more memory. After installation, reproduction requires no network access.
 
-## Verification of revision 17
+## Verification of revision 18
 
-The runner prints each completed comparison, then writes and verifies the complete `summary.log` at the end of the run. The checks verified the SHA-256 digests of all 20 archived outputs. The doctest and all 99 unit tests passed. For this revision we also reran the moving-frequency, Brownian and Cartesian grid experiments. All three outputs matched the archived files byte for byte. The `--check` option leaves the archived results in place and skips the simulation runs.
+The runner prints each completed comparison, then writes and verifies the complete `summary.log` at the end of the run. The checks verified the SHA-256 digests of all 20 archived outputs. The doctest and all 99 unit tests passed. We regenerated the finite-grid bounds and the moving-frequency results. Both outputs matched the archived files byte for byte. The `--check` option leaves the archived results in place and skips the simulation runs.
 
 ## Read the results
 
-- [Fixed interval](results.txt) reports 3,138 rejections in 5,000 shared-clock trials, including 86 in 1,847 trials with no jump. The 3,052 rejections among 3,153 trials with at least one jump answer a different, conditional question. [Diagnostics](diagnostics.txt) isolates the missed jumps. The weight-two comparison is exploratory.
-- [Longer records](moving_pairs_results.txt) compare fixed and moving Fourier locations. For the shared Cauchy example with β = 1, the positive moving location alone rejected in 6.12% of 5,000 trials at 512 increments. Its theoretical limiting power is 100%. The saved controls and paired comparisons show what changes when the second sign is included.
+- [Fixed interval](results.txt) reports 3,138 rejections in 5,000 shared-clock trials, including 86 in 1,847 trials with no jump. The 3,052 rejections among 3,153 trials with at least one jump answer a different, conditional question. [Diagnostics](diagnostics.txt) isolates the missed jumps. The weight-two comparison is exploratory. The [finite-grid bounds](counter_bounds_results.txt) delimit the best power for the counters in Section 3.3. The exact optimum for a given grid remains an open question.
+- [Longer records](moving_pairs_results.txt) compare fixed and moving Fourier locations. For the shared Cauchy example with β = 1, the positive moving location alone rejected in 6.12% of 5,000 trials at 512 increments. We recalculate the frequency as the number of increments grows. With this rule the power tends to 100%. If we instead hold both frequencies at the value used for 512 increments, the limiting power is 6.651% (Supplement D.3). The saved controls and paired comparisons show what changes when the second sign is included.
 - [Gaussian paths](efficiency_results.txt) compare methods using the same times within each design. With 86 adjacent levels we reweight 84 second differences. With 252 spaced levels we can form 251 returns, including those across gaps. [Adjacent-rank calibration](fixed_stride_results.txt) explains the effect of the variance correction.
 - [Brownian levels on two grids](two_resolutions_results.txt) compare two rejection regions for the same absolute standardised change in correlation. Panel (b) of Table S15 uses left endpoints throughout. At correlation 0.90 the small-change rule rejects 2,101 times in 20,000 trials and the large-change rule 26 times. Under independence their rates on these grids are 4.670% and 5.230%, respectively.
 
@@ -53,4 +53,4 @@ The two lines labelled `Table 5` in [one_point_results.txt](one_point_results.tx
 
 ## Citation
 
-Please cite Elena Boguslavskaya, *Testing independence from one pair of paths*, Paper II, revision 17. Identify the experiment by its script name and include the release or commit of the [replication package](https://github.com/colena/testing-path-independence) that you used.
+Please cite Elena Boguslavskaya, *Testing independence from one pair of paths*, Paper II, revision 18. Identify the experiment by its script name and include the release or commit of the [replication package](https://github.com/colena/testing-path-independence) that you used.

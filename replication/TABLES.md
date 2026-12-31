@@ -2,7 +2,7 @@
 
 [Setup and verification](README.md) · [Designs and seeds](EXPERIMENTS.md) · [Using the procedures](GUIDE.md) · [Supplement (PDF)](../supplement/testing_path_independence_supplement.pdf) · [References](../REFERENCES.md)
 
-These are the table numbers in revision 17 of *Testing independence from one pair of paths*. The programs print the data used to typeset the tables. For instance, to check the first two tables of the paper and the decomposition of missed jumps, run
+These are the table numbers in revision 18 of *Testing independence from one pair of paths*. The programs print the data used to typeset the tables. For instance, to check the first two tables of the paper and the decomposition of missed jumps, run
 
 ```sh
 python3 -B reproduce.py --only experiments diagnostics moving_pairs
@@ -15,7 +15,7 @@ The saved files include more digits, controls and sample sizes than the printed 
 | Where | What to compare | Program | Saved output |
 | --- | --- | --- | --- |
 | 1 · p. 27 | Rows 3–4 for the counters and 0–2 for the transformed Brownian paths. Row 4 splits the 3,138 rejections into 86 with a silent clock and 3,052 with at least one ring. The second program explains the missed rings and compares the parity rule. | [`experiments.py`](experiments.py)<br>[`diagnostics.py`](diagnostics.py) | [`results.txt`](results.txt)<br>[`diagnostics.txt`](diagnostics.txt) |
-| 2 · p. 28 | Rows 80–85 at m = 512. Even rows use independent drivers and odd rows a shared driver. Read the first three columns as positive, both signs and fixed six. The theoretical row comes from Proposition D.2 and the calculation at the top of the output. | [`moving_pairs.py`](moving_pairs.py) | [`moving_pairs_results.txt`](moving_pairs_results.txt) |
+| 2 · p. 28 | Rows 80–85 at m = 512. Even rows use independent drivers and odd rows a shared driver. For each $m$ we set $a_m=m^{-1/8}$. The first column uses $(a_m,a_m)$ alone, the second adds $(a_m,-a_m)$ and the third uses six fixed pairs. The theoretical row comes from Proposition D.2 and the calculation at the top of the output. | [`moving_pairs.py`](moving_pairs.py) | [`moving_pairs_results.txt`](moving_pairs_results.txt) |
 | 3 · p. 29 | Use H = 0.50 and h = 0, 1, 2. In each panel compare the last and first simulated columns on the same observations. We use 251 returns from 252 spaced levels. In the adjacent panel we reweight the same 84 second differences formed from 86 levels. | [`efficiency.py`](efficiency.py) | [`efficiency_results.txt`](efficiency_results.txt) |
 
 The unnumbered table in Section 4 summarises the analytical results. The adjacent-rank comparisons preceding Table 3 come from S12 and S14. Both use different draws from the analytic-cutoff experiment in Table 3.
