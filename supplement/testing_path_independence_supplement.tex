@@ -52,7 +52,7 @@
 
 % The GitHub repository houses the supplement, experiment files and reference guide.
 \newcommand{\repoURL}{https://github.com/colena/testing-path-independence}
-\newcommand{\ghfile}[2]{\href{\repoURL/blob/0a0204693433fbde1141810d056504e64f2203ae/#1}{#2}}
+\newcommand{\ghfile}[2]{\href{\repoURL/blob/b07e865b8973665df7da7fba413a4a4da41bd6e9/#1}{#2}}
 \newcommand{\repfile}[2]{\ghfile{replication/#1}{#2}}
 
 \input{article-labels.tex}
@@ -686,13 +686,24 @@ Theorem~\ref*{th:cart}, taking \(p\le q\) leaves \(p=2\) and
 \(q\in\{2,3,4\}\). The two row magnitudes have irrational ratio.
 
 \emph{The case of eight locations.}
-Let \(N=8\). For \(q=2\) it follows from \textup{(\ref*{eq:gridcount})} that
-\(r=2\) or \(s=2\), which gives case~(i). For \(q=4\) we obtain
-\(r=s=0\), so that either row contains only single signs and the
-one-sign construction in the proof of Theorem~\ref*{th:cart} applies. Finally, for \(q=3\) we have
-\(3r+2s-rs=2\). The only possibility is \(r=0,\ s=1\). In particular
-neither row occurs with both signs. We have thus obtained the form
-of the two factors in~(ii), after omission of zero frequencies.
+For \(q=2\), \textup{(\ref*{eq:gridcount})} gives \(r=2\) or \(s=2\).
+We obtain all four complete blocks, and Theorem~\ref*{th:cart}
+requires both ratios to be irrational. This gives case~(i).
+
+For \(q=4\) we have \(r=s=0\). Write \(a_0,a_1\) for the row
+magnitudes. We annul the first row by taking \(x=kP\), where
+\(P=2\pi/a_0\) and \(k\) is a positive integer. In the remaining row
+\(a_1P/(2\pi)\) is irrational and the four second magnitudes are
+distinct. Since the nonzero ordinates are unrestricted, we can use
+Step~3 of the proof of Theorem~\ref*{th:long} to choose an invertible
+\(4\times4\) sine matrix and solve all four real equations. We give
+each jump and its negative equal weight as in Step~2 to cancel the
+imaginary parts. We thus obtain a dependent compound Poisson pair
+with \(F=0\) at all eight locations, ruling out \(q=4\).
+
+For \(q=3\) we have \(3r+2s-rs=2\), so \(r=0,\ s=1\).
+Neither row occurs with both signs and exactly one second magnitude
+does. This gives the two factors in~(ii).
 
 \emph{Sufficiency of the conditions in~(ii).}
 Suppose \eqref{eq:gridclass} holds and \(F\) vanishes at all the

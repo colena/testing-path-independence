@@ -1,6 +1,6 @@
 # Testing independence from one pair of paths
 
-**Elena Boguslavskaya · Paper II · Revision 16**
+**Elena Boguslavskaya · Paper II · Revision 17**
 
 [Supplement (PDF)](supplement/testing_path_independence_supplement.pdf) · [References](REFERENCES.md) · [Replication instructions](replication/README.md)
 
@@ -8,7 +8,13 @@ In Yule’s experiment, independent paths could have a large sample correlation.
 
 Here we give the supplementary proofs, experimental designs, code and saved results. In the supplement, unlettered theorem and equation numbers refer to the article. Bracketed citations refer to the supplement’s own bibliography.
 
-## Two additional results
+## What changed in Revision 17?
+
+In [Proposition C.2](supplement/testing_path_independence_supplement.pdf#page=11) we now explain why a grid with two row magnitudes and four column magnitudes cannot decide independence from eight joint values. After cancelling the first row, we solve all four remaining equations together by the sine interpolation in Theorem 4.1 of the article. We then reflect the jumps to cancel the imaginary parts.
+
+On page 30 of the article we return to the two counters. We distinguish what we can infer from an hour that ended with both counters at zero from what we can learn by repeating the experiment. The theorem statements, code, tables and archived results are unchanged.
+
+## Two results to look for
 
 In Theorem 4.4 we count the [values required for a fixed list of comparisons](replication/GUIDE.md#counting-the-characteristic-function-values). If we obtain the marginal values ourselves, the minimum is twelve for both unrestricted and Cartesian lists. In the first design we use six joint and six marginal values. In the second we use eight joint and four marginal values. Section C.2 of the supplement explains when an eight-location grid requires a thirteenth value.
 
